@@ -420,14 +420,13 @@ cards:
   emolga-05:
     provider: tcgdex
     upstream_id: bw3-37
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-05.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://assets.tcgdex.net/en/bw/bw3/37/high.webp
-    note: EN Noble Victories 37/101 catalog artwork, language and printed number match
-      archived photo; foil/edition or other finish variant cannot be confirmed from
-      the photo.
+    note: Published page photo visually matches the Noble Victories 37/101 catalogue
+      printing.
   emolga-06:
     provider: doubleholo
     upstream_id: '80641'
@@ -443,36 +442,36 @@ cards:
     provider: doubleholo
     upstream_id: '11522'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-07.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/11522/primary.webp
-    note: English Next Destinies 49/99 reverse-holo catalog image matches art, number
-      and patterned face; actual reverse treatment cannot be authenticated from archived
-      photo.
+    note: Published page photo visibly matches the patterned Next Destinies reverse-holo
+      catalogue image.
   emolga-08:
     provider: doubleholo
     upstream_id: '76599'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    identity_basis: curator visually confirmed printing; DoubleHolo set-name alias
+      differs from registry
+    classification: exact
     asset_path: assets/images/cards/emolga-08.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/76599/primary.webp
-    note: Japanese BKZ 007/018 art and printed BKZ footer match; finish and other
-      variants unverified.
+    note: Published page photo and readable BKZ footer visually confirm the Zekrom-EX
+      Battle Strength Deck 007/018 printing despite the provider set-name alias.
   emolga-09:
     provider: tcgdex
     upstream_id: bw6-45
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-09.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://assets.tcgdex.net/en/bw/bw6/45/high.webp
-    note: EN Dragons Exalted 45/124 catalog artwork, language and printed number match
-      archived photo; foil/edition or other finish variant cannot be confirmed from
-      the photo.
+    note: Published page photo visually matches the Dragons Exalted 45/124 catalogue
+      printing.
   emolga-10:
     provider: doubleholo
     upstream_id: '75142'
@@ -489,7 +488,11 @@ cards:
     asset_path: assets/images/cards/emolga-masterset-03-4.webp
     provider: evidence-crop
     source_path: docs/evidence/2026-09-24/emolga-masterset/emolga_3.webp
-    crop_box: [580, 975, 1115, 1750]
+    crop_box:
+    - 580
+    - 975
+    - 1115
+    - 1750
     reviewed: true
     reviewed_on: '2026-09-24'
     note: Published page photo and catalog support Master Deck Build Box EX 010/046;
@@ -497,14 +500,13 @@ cards:
   emolga-12:
     provider: tcgdex
     upstream_id: bw11-49
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-12.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://assets.tcgdex.net/en/bw/bw11/49/high.webp
-    note: EN Legendary Treasures 49/113 catalog artwork, language and printed number
-      match archived photo; foil/edition or other finish variant cannot be confirmed
-      from the photo.
+    note: Published page photo visually matches the Legendary Treasures 49/113 catalogue
+      printing.
   emolga-13:
     provider: doubleholo
     upstream_id: '75756'
@@ -519,13 +521,13 @@ cards:
   emolga-14:
     provider: tcgdex
     upstream_id: bw11-RC23
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-14.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://assets.tcgdex.net/en/bw/bw11/RC23/high.webp
-    note: English Legendary Treasures RC23/RC25 pink-heart artwork and number match;
-      Radiant Collection foil treatment unverified.
+    note: Published page photo visually matches the Legendary Treasures RC23/RC25
+      catalogue printing.
   emolga-15:
     provider: doubleholo
     upstream_id: '36656'
@@ -541,124 +543,122 @@ cards:
     provider: doubleholo
     upstream_id: '79860'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    identity_basis: curator visually confirmed printing; DoubleHolo set-name alias
+      differs from registry
+    classification: exact
     asset_path: assets/images/cards/emolga-16.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/79860/primary.webp
-    note: Japanese 236/BW-P forest artwork and WCS 2013 stamp match; stamp authenticity
-      and finish unverified.
+    note: Published page photo visibly matches the 236/BW-P forest artwork and Pokemon
+      World Championships stamp despite the provider set-name alias.
   emolga-17:
     provider: tcgdex
     upstream_id: sm4-35
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-17.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://assets.tcgdex.net/en/sm/sm4/35/high.webp
-    note: EN Crimson Invasion 35/111 catalog artwork, language and printed number
-      match archived photo; foil/edition or other finish variant cannot be confirmed
-      from the photo.
+    note: Published page photo visually matches the Crimson Invasion 35/111 catalogue
+      printing.
   emolga-18:
     provider: doubleholo
     upstream_id: '80582'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-18.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/80582/primary.webp
-    note: JP Awakened Heroes 019/050 catalog artwork, language and printed number
-      match archived photo; foil/edition or other finish variant cannot be confirmed
-      from the photo.
+    note: Published page photo visually matches the Japanese Awakened Heroes 019/050
+      catalogue printing.
   emolga-19:
     classification: photo-crop
     asset_path: assets/images/cards/emolga-masterset-05-4.webp
     provider: evidence-crop
     source_path: docs/evidence/2026-09-24/emolga-masterset/emolga_5.webp
-    crop_box: [580, 960, 1115, 1755]
+    crop_box:
+    - 580
+    - 960
+    - 1115
+    - 1755
     reviewed: true
     reviewed_on: '2026-09-24'
-    note: Published page photo and catalog support GX Starter Decks 039/131;
-      small footer not checked in hand.
+    note: Published page photo and catalog support GX Starter Decks 039/131; small
+      footer not checked in hand.
   emolga-20:
     provider: tcgdex
     upstream_id: sm9-46
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-20.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://assets.tcgdex.net/en/sm/sm9/46/high.webp
-    note: EN Team Up 46/181 catalog artwork, language and printed number match archived
-      photo; foil/edition or other finish variant cannot be confirmed from the photo.
+    note: Published page photo visually matches the Team Up 46/181 catalogue printing.
   emolga-21:
     provider: doubleholo
     upstream_id: '71868'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-21.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/71868/primary.webp
-    note: JP Dark Order 009/052 catalog artwork, language and printed number match
-      archived photo; foil/edition or other finish variant cannot be confirmed from
-      the photo.
+    note: Published page photo visually matches the Japanese Dark Order 009/052 catalogue
+      printing.
   emolga-22:
     provider: tcgdex
     upstream_id: swsh7-57
     classification: proxy
     asset_path: assets/images/cards/emolga-22.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://assets.tcgdex.net/en/swsh/swsh7/57/high.webp
-    note: EN Evolving Skies 057/203 catalog artwork, language and printed number match
-      archived photo; foil/edition or other finish variant cannot be confirmed from
-      the photo.
+    note: Published photo matches Evolving Skies 057/203 artwork and number; finish
+      variant remains unverified, and the provider formats the number without a leading
+      zero.
   emolga-23:
     provider: doubleholo
     upstream_id: '69293'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-23.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/69293/primary.webp
-    note: JP Jet-Black Spirit 023/070 catalog artwork, language and printed number
-      match archived photo; foil/edition or other finish variant cannot be confirmed
-      from the photo.
+    note: Published page photo visually matches the Japanese Jet-Black Spirit 023/070
+      catalogue printing.
   emolga-24:
     provider: tcgdex
     upstream_id: swsh12-054
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-24.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://assets.tcgdex.net/en/swsh/swsh12/054/high.webp
-    note: EN Silver Tempest 054/195 catalog artwork, language and printed number match
-      archived photo; foil/edition or other finish variant cannot be confirmed from
-      the photo.
+    note: Published page photo visually matches the Silver Tempest 054/195 catalogue
+      printing.
   emolga-25:
     provider: tcgdex
     upstream_id: S11-038
     classification: proxy
     asset_path: assets/images/cards/emolga-25.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://assets.tcgdex.net/ja/S/S11/038/high.webp
-    note: JP Lost Abyss 038/100 catalog artwork, language and printed number match
-      archived photo; foil/edition or other finish variant cannot be confirmed from
-      the photo.
+    note: Published photo matches Lost Abyss 038/100 artwork and printed number; provider
+      text is localized in Japanese and finish variant remains unverified.
   emolga-26:
     provider: tcgdex
     upstream_id: sv06-069
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-26.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://assets.tcgdex.net/en/sv/sv06/069/high.webp
-    note: EN Twilight Masquerade 069/167 catalog artwork, language and printed number
-      match archived photo; foil/edition or other finish variant cannot be confirmed
-      from the photo.
+    note: Published page photo visually matches the Twilight Masquerade 069/167 catalogue
+      printing.
   emolga-27:
     provider: tcgdex
     upstream_id: SV6-042
@@ -673,57 +673,57 @@ cards:
   emolga-28:
     provider: tcgdex
     upstream_id: sv10.5b-029
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-28.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://assets.tcgdex.net/en/sv/sv10.5b/029/high.webp
-    note: EN Black Bolt 029/086 catalog artwork, language and printed number match
-      archived photo; foil/edition or other finish variant cannot be confirmed from
-      the photo.
+    note: Published page photo visually matches the English Black Bolt 029/086 catalogue
+      printing.
   emolga-29:
     provider: doubleholo
     upstream_id: '44928'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-29.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/44928/primary.webp
-    note: Japanese Black Bolt 032/086 ordinary-print catalog image matches photographed
-      tree artwork and number; do not substitute Master Ball or Poké Ball parallel;
-      finish unverified.
+    note: Published page photo visually matches the Japanese Black Bolt 032/086 catalogue
+      printing.
   emolga-30:
     provider: tcgdex
     upstream_id: sv10.5b-112
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-30.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://assets.tcgdex.net/en/sv/sv10.5b/112/high.webp
-    note: English Black Bolt 112/086 illustration rare art and number match; foil
-      finish obscured by glare in archived photo.
+    note: Published page photo visually matches the English Black Bolt 112/086 illustration-rare
+      catalogue printing.
   emolga-31:
     provider: doubleholo
     upstream_id: '31409'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    identity_basis: curator visually confirmed printing; DoubleHolo set-name alias
+      differs from registry
+    classification: exact
     asset_path: assets/images/cards/emolga-31.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/31409/primary.webp
-    note: Japanese sv11B 116/086 AR matches this photographed Emolga copy; provider
-      image also used for separate Volume I copy; foil finish unverified.
+    note: Published page photo visibly matches the sv11B 116/086 AR catalogue image
+      despite the provider set-name alias.
   emolga-32:
     provider: tcgdex
     upstream_id: xy1-46
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-32.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://assets.tcgdex.net/en/xy/xy1/46/high.webp
-    note: EN XY 46/146 catalog artwork, language and printed number match archived
-      photo; foil/edition or other finish variant cannot be confirmed from the photo.
+    note: Published page photo visually matches the XY 46/146 Emolga EX catalogue
+      printing.
   emolga-33:
     provider: doubleholo
     upstream_id: '75876'
@@ -738,13 +738,13 @@ cards:
   emolga-34:
     provider: tcgdex
     upstream_id: xy1-143
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-34.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://assets.tcgdex.net/en/xy/xy1/143/high.webp
-    note: EN XY 143/146 catalog artwork, language and printed number match archived
-      photo; foil/edition or other finish variant cannot be confirmed from the photo.
+    note: Published page photo visually matches the XY 143/146 Emolga EX catalogue
+      printing.
   emolga-35:
     provider: doubleholo
     upstream_id: '75877'
@@ -761,30 +761,40 @@ cards:
     asset_path: assets/images/cards/emolga-masterset-10-1.webp
     provider: evidence-crop
     source_path: docs/evidence/2026-09-24/emolga-masterset/emolga_10.webp
-    crop_box: [15, 195, 540, 965]
+    crop_box:
+    - 15
+    - 195
+    - 540
+    - 965
     reviewed: true
     reviewed_on: '2026-09-24'
-    note: Published page photo; Chinese stat-style card is not established as an official TCG printing.
+    note: Published page photo; Chinese stat-style card is not established as an official
+      TCG printing.
   emolga-37:
     provider: doubleholo
     upstream_id: '18830'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-37.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/18830/primary.webp
-    note: English Team Up 46/181 reverse-holo provider matches reflective pictured
-      face, art and number; exact reverse treatment unverified.
+    note: Published page photo visibly matches the patterned Team Up reverse-holo
+      catalogue image.
   emolga-38:
     classification: photo-crop
     asset_path: assets/images/cards/emolga-masterset-10-3.webp
     provider: evidence-crop
     source_path: docs/evidence/2026-09-24/emolga-masterset/emolga_10.webp
-    crop_box: [15, 975, 540, 1755]
+    crop_box:
+    - 15
+    - 975
+    - 540
+    - 1755
     reviewed: true
     reviewed_on: '2026-09-24'
-    note: Published page photo; language and printed number visible, authenticity unverified.
+    note: Published page photo; language and printed number visible, authenticity
+      unverified.
   emolga-39:
     provider: tcgdex
     upstream_id: bw2-32
@@ -799,13 +809,13 @@ cards:
     provider: doubleholo
     upstream_id: '26970'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-40.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2026-11-30'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/26970/primary.webp
-    note: English Evolving Skies 057/203 reverse-holo provider matches reflective
-      pictured face, art and number; exact reverse treatment unverified.
+    note: Published page photo visibly matches the patterned Evolving Skies reverse-holo
+      catalogue image.
   emolga-41:
     provider: doubleholo
     upstream_id: '80641'
@@ -824,16 +834,25 @@ cards:
     asset_path: assets/images/cards/emolga-masterset-11-3.webp
     provider: evidence-crop
     source_path: docs/evidence/2026-09-24/emolga-masterset/emolga_11.webp
-    crop_box: [15, 975, 540, 1750]
+    crop_box:
+    - 15
+    - 975
+    - 540
+    - 1750
     reviewed: true
     reviewed_on: '2026-09-24'
-    note: Published page photo; Chinese-language footer and printing not verified in hand.
+    note: Published page photo; Chinese-language footer and printing not verified
+      in hand.
   emolga-43:
     classification: photo-crop
     asset_path: assets/images/cards/emolga-masterset-11-4.webp
     provider: evidence-crop
     source_path: docs/evidence/2026-09-24/emolga-masterset/emolga_11.webp
-    crop_box: [580, 975, 1115, 1750]
+    crop_box:
+    - 580
+    - 975
+    - 1115
+    - 1750
     reviewed: true
     reviewed_on: '2026-09-24'
     note: Published page photo; distinct pocket from page 10; authenticity unverified.
@@ -2194,8 +2213,8 @@ cards:
     - 378
     - 262
     - 714
-    note: Crop from archived photographed page, not proof of exact stamped variant or current position.
-      Published derivative, camera original/capture date unknown.
+    note: Crop from archived photographed page, not proof of exact stamped variant
+      or current position. Published derivative, camera original/capture date unknown.
   bidoof-01:
     classification: photo-crop
     asset_path: assets/images/cards/bidoof-01.webp
@@ -2208,8 +2227,8 @@ cards:
     - 850
     - 300
     - 1180
-    note: Crop from archived photographed page, not proof of exact stamped variant or current position.
-      Published derivative, camera original/capture date unknown.
+    note: Crop from archived photographed page, not proof of exact stamped variant
+      or current position. Published derivative, camera original/capture date unknown.
   bulbasaur-04:
     classification: photo-crop
     asset_path: assets/images/cards/bulbasaur-04.webp
@@ -2222,8 +2241,8 @@ cards:
     - 3
     - 555
     - 315
-    note: Crop from archived photographed page, not proof of exact stamped variant or current position.
-      Published derivative, camera original/capture date unknown.
+    note: Crop from archived photographed page, not proof of exact stamped variant
+      or current position. Published derivative, camera original/capture date unknown.
   bulbasaur-05:
     classification: exact
     asset_path: assets/images/cards/bulbasaur-05.webp
@@ -2232,9 +2251,10 @@ cards:
     provider: doubleholo
     upstream_id: '29664'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/29664/primary.webp
-    note: Pokémon GO artwork logo and flower-garden art match page 4 pocket 1; GO set 001 is different art. PDF
-      SWSH231 candidate was correct, contrary to the preliminary draft note. Reviewed against archived page photo;
-      exact visible printing only, not current placement or in-hand confirmation.
+    note: Pokémon GO artwork logo and flower-garden art match page 4 pocket 1; GO
+      set 001 is different art. PDF SWSH231 candidate was correct, contrary to the
+      preliminary draft note. Reviewed against archived page photo; exact visible
+      printing only, not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   charmeleon-01:
     classification: exact
@@ -2244,9 +2264,9 @@ cards:
     provider: doubleholo
     upstream_id: '6526'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/6526/primary.webp
-    note: Red Fire-type 29/100 with CRYSTAL GUARDIANS artwork stamp matches page 4 pocket 8; yellow Lightning-type
-      30/100 is not this card. Reviewed against archived page photo; exact visible printing only, not current placement
-      or in-hand confirmation.
+    note: Red Fire-type 29/100 with CRYSTAL GUARDIANS artwork stamp matches page 4
+      pocket 8; yellow Lightning-type 30/100 is not this card. Reviewed against archived
+      page photo; exact visible printing only, not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   chimecho-01:
     classification: photo-crop
@@ -2260,8 +2280,8 @@ cards:
     - 965
     - 1035
     - 1348
-    note: Crop from archived photographed page, not proof of exact stamped variant or current position.
-      Published derivative, camera original/capture date unknown.
+    note: Crop from archived photographed page, not proof of exact stamped variant
+      or current position. Published derivative, camera original/capture date unknown.
   clawitzer-01:
     classification: photo-crop
     asset_path: assets/images/cards/clawitzer-01.webp
@@ -2274,8 +2294,8 @@ cards:
     - 502
     - 1035
     - 885
-    note: Crop from archived photographed page, not proof of exact stamped variant or current position.
-      Published derivative, camera original/capture date unknown.
+    note: Crop from archived photographed page, not proof of exact stamped variant
+      or current position. Published derivative, camera original/capture date unknown.
   combusken-01:
     classification: exact
     asset_path: assets/images/cards/combusken-01.webp
@@ -2285,9 +2305,10 @@ cards:
     upstream_id: '6398'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/6398/primary.webp
-    note: HOLON PHANTOMS artwork stamp and reverse field match owner page-7 original pocket 3; distinct from Emerald
-      Combusken. Match reviewed against archived page crop and provider image; no in-hand confirmation of edition
-      or finish beyond visible evidence.
+    note: HOLON PHANTOMS artwork stamp and reverse field match owner page-7 original
+      pocket 3; distinct from Emerald Combusken. Match reviewed against archived page
+      crop and provider image; no in-hand confirmation of edition or finish beyond
+      visible evidence.
   combusken-02:
     classification: exact
     asset_path: assets/images/cards/combusken-02.webp
@@ -2297,9 +2318,10 @@ cards:
     upstream_id: '5560'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/5560/primary.webp
-    note: EMERALD artwork stamp and reverse treatment match owner page-7 original pocket 5; distinct from Holon
-      Phantoms Combusken. Match reviewed against archived page crop and provider image; no in-hand confirmation
-      of edition or finish beyond visible evidence.
+    note: EMERALD artwork stamp and reverse treatment match owner page-7 original
+      pocket 5; distinct from Holon Phantoms Combusken. Match reviewed against archived
+      page crop and provider image; no in-hand confirmation of edition or finish beyond
+      visible evidence.
   comfey-01:
     classification: exact
     asset_path: assets/images/cards/comfey-01.webp
@@ -2308,8 +2330,9 @@ cards:
     provider: doubleholo
     upstream_id: '29910'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/29910/primary.webp
-    note: LOST ORIGIN artwork logo and EN promo illustration match page 3 pocket 1; STAFF candidate differs. Reviewed
-      against archived page photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: LOST ORIGIN artwork logo and EN promo illustration match page 3 pocket 1;
+      STAFF candidate differs. Reviewed against archived page photo; exact visible
+      printing only, not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   delcatty-01:
     classification: exact
@@ -2319,9 +2342,9 @@ cards:
     provider: tcgdex
     upstream_id: smp-SM132
     source_url: https://assets.tcgdex.net/en/sm/smp/SM132/high.webp
-    note: CELESTIAL STORM artwork logo, 90 HP and illustration match page 3 pocket 7; DoubleHolo STAFF-marked scan
-      is not the photo. Reviewed against archived page photo; exact visible printing only, not current placement
-      or in-hand confirmation.
+    note: CELESTIAL STORM artwork logo, 90 HP and illustration match page 3 pocket
+      7; DoubleHolo STAFF-marked scan is not the photo. Reviewed against archived
+      page photo; exact visible printing only, not current placement or in-hand confirmation.
   dialga-02:
     classification: exact
     asset_path: assets/images/cards/dialga-02.webp
@@ -2331,9 +2354,10 @@ cards:
     upstream_id: '7866'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/7866/primary.webp
-    note: PLATINUM stamp and reflective field match owner page-7 original pocket 1; plain and non-stamped reverse
-      scans differ. Match reviewed against archived page crop and provider image; no in-hand confirmation of edition
-      or finish beyond visible evidence.
+    note: PLATINUM stamp and reflective field match owner page-7 original pocket 1;
+      plain and non-stamped reverse scans differ. Match reviewed against archived
+      page crop and provider image; no in-hand confirmation of edition or finish beyond
+      visible evidence.
   ditto-02:
     classification: exact
     asset_path: assets/images/cards/ditto-02.webp
@@ -2342,8 +2366,9 @@ cards:
     provider: doubleholo
     upstream_id: '5888'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/5888/primary.webp
-    note: EX DELTA SPECIES artwork logo on Ditto disguised as Pikachu and Duplicate/Thunderbolt match page 6 pocket
-      1. Reviewed against archived page photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: EX DELTA SPECIES artwork logo on Ditto disguised as Pikachu and Duplicate/Thunderbolt
+      match page 6 pocket 1. Reviewed against archived page photo; exact visible printing
+      only, not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   ditto-03:
     classification: exact
@@ -2353,8 +2378,9 @@ cards:
     provider: doubleholo
     upstream_id: '5889'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/5889/primary.webp
-    note: EX DELTA SPECIES artwork stamp on Ditto disguised as Squirtle and Duplicate/Smash Turn match page 6 pocket
-      5. Reviewed against archived page photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: EX DELTA SPECIES artwork stamp on Ditto disguised as Squirtle and Duplicate/Smash
+      Turn match page 6 pocket 5. Reviewed against archived page photo; exact visible
+      printing only, not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   double-colorless-energy-01:
     classification: photo-crop
@@ -2368,8 +2394,8 @@ cards:
     - 953
     - 984
     - 1350
-    note: Crop from archived photographed page, not proof of exact stamped variant or current position.
-      Published derivative, camera original/capture date unknown.
+    note: Crop from archived photographed page, not proof of exact stamped variant
+      or current position. Published derivative, camera original/capture date unknown.
   dratini-03:
     classification: photo-crop
     asset_path: assets/images/cards/dratini-03.webp
@@ -2382,8 +2408,8 @@ cards:
     - 495
     - 635
     - 886
-    note: Crop from archived photographed page, not proof of exact stamped variant or current position.
-      Published derivative, camera original/capture date unknown.
+    note: Crop from archived photographed page, not proof of exact stamped variant
+      or current position. Published derivative, camera original/capture date unknown.
   dudunsparce-01:
     classification: exact
     asset_path: assets/images/cards/dudunsparce-01.webp
@@ -2393,9 +2419,10 @@ cards:
     upstream_id: '54192'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/54192/primary.webp
-    note: Prize Pack logo matches page 2 pocket 3; printed footer too small in photograph to independently read
-      full number. Match reviewed against archived page crop and provider image; no in-hand confirmation of edition
-      or finish beyond visible evidence.
+    note: Prize Pack logo matches page 2 pocket 3; printed footer too small in photograph
+      to independently read full number. Match reviewed against archived page crop
+      and provider image; no in-hand confirmation of edition or finish beyond visible
+      evidence.
   dusclops-01:
     classification: exact
     asset_path: assets/images/cards/dusclops-01.webp
@@ -2405,8 +2432,9 @@ cards:
     upstream_id: '6548'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/6548/primary.webp
-    note: CRYSTAL GUARDIANS artwork stamp and reverse field match page 2 pocket 9. Match reviewed against archived
-      page crop and provider image; no in-hand confirmation of edition or finish beyond visible evidence.
+    note: CRYSTAL GUARDIANS artwork stamp and reverse field match page 2 pocket 9.
+      Match reviewed against archived page crop and provider image; no in-hand confirmation
+      of edition or finish beyond visible evidence.
   ekans-01:
     classification: exact
     asset_path: assets/images/cards/ekans-01.webp
@@ -2415,8 +2443,9 @@ cards:
     provider: doubleholo
     upstream_id: '6777'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/6777/primary.webp
-    note: DRAGON FRONTIERS artwork logo, delta Fire-type, Bite/Tail Snap match page 6 pocket 4. Reviewed against
-      archived page photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: DRAGON FRONTIERS artwork logo, delta Fire-type, Bite/Tail Snap match page
+      6 pocket 4. Reviewed against archived page photo; exact visible printing only,
+      not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   emolga-02:
     classification: photo-crop
@@ -2430,8 +2459,8 @@ cards:
     - 465
     - 300
     - 798
-    note: Crop from archived photographed page, not proof of exact stamped variant or current position.
-      Published derivative, camera original/capture date unknown.
+    note: Crop from archived photographed page, not proof of exact stamped variant
+      or current position. Published derivative, camera original/capture date unknown.
   garbodor-01:
     classification: photo-crop
     asset_path: assets/images/cards/garbodor-01.webp
@@ -2444,8 +2473,8 @@ cards:
     - 850
     - 610
     - 1180
-    note: Crop from archived photographed page, not proof of exact stamped variant or current position.
-      Published derivative, camera original/capture date unknown.
+    note: Crop from archived photographed page, not proof of exact stamped variant
+      or current position. Published derivative, camera original/capture date unknown.
   glass-trumpet-01:
     classification: exact
     asset_path: assets/images/cards/glass-trumpet-01.webp
@@ -2455,9 +2484,10 @@ cards:
     upstream_id: '78387'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/78387/primary.webp
-    note: Prize Pack logo matches page 2 pocket 2; printed footer too small in photograph to independently read
-      full number. Match reviewed against archived page crop and provider image; no in-hand confirmation of edition
-      or finish beyond visible evidence.
+    note: Prize Pack logo matches page 2 pocket 2; printed footer too small in photograph
+      to independently read full number. Match reviewed against archived page crop
+      and provider image; no in-hand confirmation of edition or finish beyond visible
+      evidence.
   grotle-02:
     classification: exact
     asset_path: assets/images/cards/grotle-02.webp
@@ -2466,8 +2496,9 @@ cards:
     provider: doubleholo
     upstream_id: '7203'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/7203/primary.webp
-    note: Diamond & Pearl artwork stamp and pale green reflective field match page 4 pocket 7. Reviewed against
-      archived page photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: Diamond & Pearl artwork stamp and pale green reflective field match page
+      4 pocket 7. Reviewed against archived page photo; exact visible printing only,
+      not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   horsea-02:
     classification: exact
@@ -2478,9 +2509,10 @@ cards:
     upstream_id: '6381'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/6381/primary.webp
-    note: HOLON PHANTOMS artwork stamp and reverse treatment match page 1 pocket 6; second PDF Horsea has no observed
-      pocket. Match reviewed against archived page crop and provider image; no in-hand confirmation of edition or
-      finish beyond visible evidence.
+    note: HOLON PHANTOMS artwork stamp and reverse treatment match page 1 pocket 6;
+      second PDF Horsea has no observed pocket. Match reviewed against archived page
+      crop and provider image; no in-hand confirmation of edition or finish beyond
+      visible evidence.
   houndoom-05:
     classification: exact
     asset_path: assets/images/cards/houndoom-05.webp
@@ -2490,9 +2522,10 @@ cards:
     upstream_id: '39116'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/39116/primary.webp
-    note: Halloween pumpkin event stamp matches page 2 pocket 1; PDF incorrectly buckets this as Scarlet & Violet
-      34 reverse holo. Match reviewed against archived page crop and provider image; no in-hand confirmation of
-      edition or finish beyond visible evidence.
+    note: Halloween pumpkin event stamp matches page 2 pocket 1; PDF incorrectly buckets
+      this as Scarlet & Violet 34 reverse holo. Match reviewed against archived page
+      crop and provider image; no in-hand confirmation of edition or finish beyond
+      visible evidence.
   mudsdale-01:
     classification: exact
     asset_path: assets/images/cards/mudsdale-01.webp
@@ -2501,9 +2534,10 @@ cards:
     provider: doubleholo
     upstream_id: '30561'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/30561/primary.webp
-    note: Mudsdale name, Sun & Moon Guardians Rising artwork logo and attacks match page 5 pocket 1; preliminary
-      inventory incorrectly called it Houndour. Reviewed against archived page photo; exact visible printing only,
-      not current placement or in-hand confirmation.
+    note: Mudsdale name, Sun & Moon Guardians Rising artwork logo and attacks match
+      page 5 pocket 1; preliminary inventory incorrectly called it Houndour. Reviewed
+      against archived page photo; exact visible printing only, not current placement
+      or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   ivysaur-01:
     classification: exact
@@ -2513,9 +2547,10 @@ cards:
     provider: doubleholo
     upstream_id: '6518'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/6518/primary.webp
-    note: CRYSTAL GUARDIANS artwork logo and reverse treatment match page 4 pocket 6; PDF Prerelease candidate has
-      a different conspicuous mark. Reviewed against archived page photo; exact visible printing only, not current
-      placement or in-hand confirmation.
+    note: CRYSTAL GUARDIANS artwork logo and reverse treatment match page 4 pocket
+      6; PDF Prerelease candidate has a different conspicuous mark. Reviewed against
+      archived page photo; exact visible printing only, not current placement or in-hand
+      confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   latios-04:
     classification: exact
@@ -2526,9 +2561,9 @@ cards:
     upstream_id: '32495'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/32495/primary.webp
-    note: DRAGON VAULT artwork stamp matches owner page-7 original pocket 4; base scan lacks mark. Match reviewed
-      against archived page crop and provider image; no in-hand confirmation of edition or finish beyond visible
-      evidence.
+    note: DRAGON VAULT artwork stamp matches owner page-7 original pocket 4; base
+      scan lacks mark. Match reviewed against archived page crop and provider image;
+      no in-hand confirmation of edition or finish beyond visible evidence.
   leafeon-01:
     classification: photo-crop
     asset_path: assets/images/cards/leafeon-01.webp
@@ -2541,8 +2576,8 @@ cards:
     - 3
     - 262
     - 315
-    note: Crop from archived photographed page, not proof of exact stamped variant or current position.
-      Published derivative, camera original/capture date unknown.
+    note: Crop from archived photographed page, not proof of exact stamped variant
+      or current position. Published derivative, camera original/capture date unknown.
   lucario-03:
     classification: photo-crop
     asset_path: assets/images/cards/lucario-03.webp
@@ -2555,8 +2590,8 @@ cards:
     - 502
     - 686
     - 885
-    note: Crop from archived photographed page, not proof of exact stamped variant or current position.
-      Published derivative, camera original/capture date unknown.
+    note: Crop from archived photographed page, not proof of exact stamped variant
+      or current position. Published derivative, camera original/capture date unknown.
   luvdisc-01:
     classification: exact
     asset_path: assets/images/cards/luvdisc-01.webp
@@ -2565,8 +2600,9 @@ cards:
     provider: doubleholo
     upstream_id: '6606'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/6606/primary.webp
-    note: CRYSTAL GUARDIANS artwork logo and reverse field match page 6 pocket 3. Reviewed against archived page
-      photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: CRYSTAL GUARDIANS artwork logo and reverse field match page 6 pocket 3.
+      Reviewed against archived page photo; exact visible printing only, not current
+      placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   machamp-01:
     classification: exact
@@ -2576,8 +2612,9 @@ cards:
     provider: doubleholo
     upstream_id: '51478'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/51478/primary.webp
-    note: Evolutions PRERELEASE artwork stamp matches page 5 pocket 3; STAFF alternative differs. Reviewed against
-      archived page photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: Evolutions PRERELEASE artwork stamp matches page 5 pocket 3; STAFF alternative
+      differs. Reviewed against archived page photo; exact visible printing only,
+      not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   meganium-01:
     classification: photo-crop
@@ -2591,8 +2628,8 @@ cards:
     - 774
     - 555
     - 1095
-    note: Crop from archived photographed page, not proof of exact stamped variant or current position.
-      Published derivative, camera original/capture date unknown.
+    note: Crop from archived photographed page, not proof of exact stamped variant
+      or current position. Published derivative, camera original/capture date unknown.
   mudkip-03:
     classification: exact
     asset_path: assets/images/cards/mudkip-03.webp
@@ -2602,8 +2639,9 @@ cards:
     upstream_id: '6496'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/6496/primary.webp
-    note: CRYSTAL GUARDIANS artwork stamp and reverse field match page 2 pocket 6. Match reviewed against archived
-      page crop and provider image; no in-hand confirmation of edition or finish beyond visible evidence.
+    note: CRYSTAL GUARDIANS artwork stamp and reverse field match page 2 pocket 6.
+      Match reviewed against archived page crop and provider image; no in-hand confirmation
+      of edition or finish beyond visible evidence.
   oranguru-01:
     classification: exact
     asset_path: assets/images/cards/oranguru-01.webp
@@ -2612,8 +2650,9 @@ cards:
     provider: doubleholo
     upstream_id: '30433'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/30433/primary.webp
-    note: Sun & Moon artwork logo, 120 HP and attacks match page 3 pocket 6. Reviewed against archived page photo;
-      exact visible printing only, not current placement or in-hand confirmation.
+    note: Sun & Moon artwork logo, 120 HP and attacks match page 3 pocket 6. Reviewed
+      against archived page photo; exact visible printing only, not current placement
+      or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   oricorio-01:
     classification: exact
@@ -2623,9 +2662,9 @@ cards:
     provider: tcgdex
     upstream_id: smp-SM19
     source_url: https://assets.tcgdex.net/en/sm/smp/SM19/high.webp
-    note: Sun & Moon Guardians Rising artwork logo, 120 HP, English attacks match page 3 pocket 4; DoubleHolo STAFF
-      scan is not the photo. Reviewed against archived page photo; exact visible printing only, not current placement
-      or in-hand confirmation.
+    note: Sun & Moon Guardians Rising artwork logo, 120 HP, English attacks match
+      page 3 pocket 4; DoubleHolo STAFF scan is not the photo. Reviewed against archived
+      page photo; exact visible printing only, not current placement or in-hand confirmation.
   pansear-01:
     classification: photo-crop
     asset_path: assets/images/cards/pansear-01.webp
@@ -2638,8 +2677,8 @@ cards:
     - 920
     - 995
     - 1284
-    note: Crop from archived photographed page, not proof of exact stamped variant or current position.
-      Published derivative, camera original/capture date unknown.
+    note: Crop from archived photographed page, not proof of exact stamped variant
+      or current position. Published derivative, camera original/capture date unknown.
   passimian-01:
     classification: exact
     asset_path: assets/images/cards/passimian-01.webp
@@ -2648,8 +2687,9 @@ cards:
     provider: doubleholo
     upstream_id: '30647'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/30647/primary.webp
-    note: Sun & Moon logo and Fling/Team Play art match page 5 pocket 2; STAFF alternative differs. Reviewed against
-      archived page photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: Sun & Moon logo and Fling/Team Play art match page 5 pocket 2; STAFF alternative
+      differs. Reviewed against archived page photo; exact visible printing only,
+      not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   passimian-02:
     classification: exact
@@ -2659,8 +2699,9 @@ cards:
     provider: doubleholo
     upstream_id: '30288'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/30288/primary.webp
-    note: Rapid Strike and Chilling Reign artwork logos, Throwing Coach/Fling art match page 5 pocket 4. Reviewed
-      against archived page photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: Rapid Strike and Chilling Reign artwork logos, Throwing Coach/Fling art
+      match page 5 pocket 4. Reviewed against archived page photo; exact visible printing
+      only, not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   pichu-01:
     classification: exact
@@ -2671,9 +2712,10 @@ cards:
     upstream_id: '6895'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/6895/primary.webp
-    note: POWER KEEPERS artwork stamp and reverse treatment match page 1 pocket 3; price label partly covers footer.
-      Match reviewed against archived page crop and provider image; no in-hand confirmation of edition or finish
-      beyond visible evidence.
+    note: POWER KEEPERS artwork stamp and reverse treatment match page 1 pocket 3;
+      price label partly covers footer. Match reviewed against archived page crop
+      and provider image; no in-hand confirmation of edition or finish beyond visible
+      evidence.
   pikachu-08:
     classification: photo-crop
     asset_path: assets/images/cards/pikachu-08.webp
@@ -2686,9 +2728,9 @@ cards:
     - 758
     - 264
     - 1098
-    note: Pokémon GO artwork logo matches, but photographed finish cannot distinguish DoubleHolo 32602 holo from
-      other variants; PDF Holo label is not physical verification. Photograph capture date and current pocket placement
-      unknown.
+    note: Pokémon GO artwork logo matches, but photographed finish cannot distinguish
+      DoubleHolo 32602 holo from other variants; PDF Holo label is not physical verification.
+      Photograph capture date and current pocket placement unknown.
   pikachu-09:
     classification: exact
     asset_path: assets/images/cards/pikachu-09.webp
@@ -2697,8 +2739,9 @@ cards:
     provider: doubleholo
     upstream_id: '8078'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/8078/primary.webp
-    note: PLATINUM artwork stamp and Quick Attack/Volt Tackle art match page 5 pocket 8. Reviewed against archived
-      page photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: PLATINUM artwork stamp and Quick Attack/Volt Tackle art match page 5 pocket
+      8. Reviewed against archived page photo; exact visible printing only, not current
+      placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   pikachu-10:
     classification: exact
@@ -2709,9 +2752,10 @@ cards:
     upstream_id: '54229'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/54229/primary.webp
-    note: Pikachu-shaped 2026 Pokémon Day mark and 051/162 printed footer match owner page-7 original pocket 6.
-      DoubleHolo files scan under Promo 51, not the photographed TEF set; catalogue bucket is not physical printing
-      proof. Match reviewed against archived page crop and provider image; no in-hand confirmation of edition or
+    note: Pikachu-shaped 2026 Pokémon Day mark and 051/162 printed footer match owner
+      page-7 original pocket 6. DoubleHolo files scan under Promo 51, not the photographed
+      TEF set; catalogue bucket is not physical printing proof. Match reviewed against
+      archived page crop and provider image; no in-hand confirmation of edition or
       finish beyond visible evidence.
   piplup-02:
     classification: exact
@@ -2721,8 +2765,9 @@ cards:
     provider: doubleholo
     upstream_id: '8133'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/8133/primary.webp
-    note: PLATINUM artwork stamp, beach art and Water Splash/Headbutt match page 6 pocket 2. Reviewed against archived
-      page photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: PLATINUM artwork stamp, beach art and Water Splash/Headbutt match page 6
+      pocket 2. Reviewed against archived page photo; exact visible printing only,
+      not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   pokemon-ranger-01:
     classification: photo-crop
@@ -2736,8 +2781,8 @@ cards:
     - 9
     - 635
     - 400
-    note: Crop from archived photographed page, not proof of exact stamped variant or current position.
-      Published derivative, camera original/capture date unknown.
+    note: Crop from archived photographed page, not proof of exact stamped variant
+      or current position. Published derivative, camera original/capture date unknown.
   professor-cozmos-discovery-01:
     classification: photo-crop
     asset_path: assets/images/cards/professor-cozmos-discovery-01.webp
@@ -2750,8 +2795,8 @@ cards:
     - 378
     - 555
     - 714
-    note: Crop from archived photographed page, not proof of exact stamped variant or current position.
-      Published derivative, camera original/capture date unknown.
+    note: Crop from archived photographed page, not proof of exact stamped variant
+      or current position. Published derivative, camera original/capture date unknown.
   reshiram-03:
     classification: exact
     asset_path: assets/images/cards/reshiram-03.webp
@@ -2760,9 +2805,10 @@ cards:
     provider: doubleholo
     upstream_id: '78654'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/78654/primary.webp
-    note: 'JOURNEY TOGETHER artwork stamp, 220 HP, Fire Wing/Scorching Fire and printed JTG EN 030/159 match page
-      6 pocket 7; PDF Promo #30 is a catalogue bucket, not printed set. Reviewed against archived page photo; exact
-      visible printing only, not current placement or in-hand confirmation.'
+    note: 'JOURNEY TOGETHER artwork stamp, 220 HP, Fire Wing/Scorching Fire and printed
+      JTG EN 030/159 match page 6 pocket 7; PDF Promo #30 is a catalogue bucket, not
+      printed set. Reviewed against archived page photo; exact visible printing only,
+      not current placement or in-hand confirmation.'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   shellder-01:
     classification: exact
@@ -2772,8 +2818,9 @@ cards:
     provider: doubleholo
     upstream_id: '6762'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/6762/primary.webp
-    note: DRAGON FRONTIERS artwork logo, delta Fighting-type and Shell Grab match page 6 pocket 8. Reviewed against
-      archived page photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: DRAGON FRONTIERS artwork logo, delta Fighting-type and Shell Grab match
+      page 6 pocket 8. Reviewed against archived page photo; exact visible printing
+      only, not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   shroomish-01:
     classification: exact
@@ -2783,8 +2830,9 @@ cards:
     provider: doubleholo
     upstream_id: '5559'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/5559/primary.webp
-    note: Emerald artwork logo and reflective green reverse field match page 4 pocket 4. Reviewed against archived
-      page photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: Emerald artwork logo and reflective green reverse field match page 4 pocket
+      4. Reviewed against archived page photo; exact visible printing only, not current
+      placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   shroomish-02:
     classification: exact
@@ -2794,8 +2842,9 @@ cards:
     provider: doubleholo
     upstream_id: '5326'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/5326/primary.webp
-    note: DEOXYS artwork stamp and Stun Spore/Trip Over match page 6 pocket 6. Reviewed against archived page photo;
-      exact visible printing only, not current placement or in-hand confirmation.
+    note: DEOXYS artwork stamp and Stun Spore/Trip Over match page 6 pocket 6. Reviewed
+      against archived page photo; exact visible printing only, not current placement
+      or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   slowking-01:
     classification: exact
@@ -2806,9 +2855,9 @@ cards:
     upstream_id: '5907'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/5907/primary.webp
-    note: DELTA SPECIES artwork stamp and reverse treatment match owner page-7 original pocket 9. Match reviewed
-      against archived page crop and provider image; no in-hand confirmation of edition or finish beyond visible
-      evidence.
+    note: DELTA SPECIES artwork stamp and reverse treatment match owner page-7 original
+      pocket 9. Match reviewed against archived page crop and provider image; no in-hand
+      confirmation of edition or finish beyond visible evidence.
   snivy-04:
     classification: photo-crop
     asset_path: assets/images/cards/snivy-04.webp
@@ -2821,8 +2870,8 @@ cards:
     - 490
     - 2660
     - 3595
-    note: Owner-supplied HEIC photo crop, event logo and printed number visible; not a pocket photo or
-      in-hand variant confirmation.
+    note: Owner-supplied HEIC photo crop, event logo and printed number visible; not
+      a pocket photo or in-hand variant confirmation.
   solgaleo-01:
     classification: photo-crop
     asset_path: assets/images/cards/solgaleo-01.webp
@@ -2835,8 +2884,9 @@ cards:
     - 51
     - 995
     - 420
-    note: No event stamp can be established on photographed GX; ordinary DoubleHolo 456 is not proof of a specific
-      stamped printing. Photograph capture date and current pocket placement unknown.
+    note: No event stamp can be established on photographed GX; ordinary DoubleHolo
+      456 is not proof of a specific stamped printing. Photograph capture date and
+      current pocket placement unknown.
   squirtle-04:
     classification: exact
     asset_path: assets/images/cards/squirtle-04.webp
@@ -2845,8 +2895,9 @@ cards:
     provider: doubleholo
     upstream_id: '6481'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/6481/primary.webp
-    note: CRYSTAL GUARDIANS artwork stamp and reverse field match page 5 pocket 7; distinct physical copy from page
-      7. Reviewed against archived page photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: CRYSTAL GUARDIANS artwork stamp and reverse field match page 5 pocket 7;
+      distinct physical copy from page 7. Reviewed against archived page photo; exact
+      visible printing only, not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   squirtle-05:
     classification: exact
@@ -2857,9 +2908,10 @@ cards:
     upstream_id: '6481'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/6481/primary.webp
-    note: CRYSTAL GUARDIANS artwork stamp and reverse field match owner page-7 original pocket 2; City Championships
-      stamp does not match. Match reviewed against archived page crop and provider image; no in-hand confirmation
-      of edition or finish beyond visible evidence.
+    note: CRYSTAL GUARDIANS artwork stamp and reverse field match owner page-7 original
+      pocket 2; City Championships stamp does not match. Match reviewed against archived
+      page crop and provider image; no in-hand confirmation of edition or finish beyond
+      visible evidence.
   togepi-02:
     classification: exact
     asset_path: assets/images/cards/togepi-02.webp
@@ -2869,9 +2921,9 @@ cards:
     upstream_id: '6757'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/6757/primary.webp
-    note: DRAGON FRONTIERS artwork stamp and reverse field match owner page-7 original pocket 8. Match reviewed
-      against archived page crop and provider image; no in-hand confirmation of edition or finish beyond visible
-      evidence.
+    note: DRAGON FRONTIERS artwork stamp and reverse field match owner page-7 original
+      pocket 8. Match reviewed against archived page crop and provider image; no in-hand
+      confirmation of edition or finish beyond visible evidence.
   torterra-03:
     classification: exact
     asset_path: assets/images/cards/torterra-03.webp
@@ -2881,9 +2933,9 @@ cards:
     upstream_id: '17322'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/17322/primary.webp
-    note: Pokémon League artwork logo matches page 2 pocket 5; base and reverse scans have no League logo. Match
-      reviewed against archived page crop and provider image; no in-hand confirmation of edition or finish beyond
-      visible evidence.
+    note: Pokémon League artwork logo matches page 2 pocket 5; base and reverse scans
+      have no League logo. Match reviewed against archived page crop and provider
+      image; no in-hand confirmation of edition or finish beyond visible evidence.
   treecko-01:
     classification: exact
     asset_path: assets/images/cards/treecko-01.webp
@@ -2892,8 +2944,9 @@ cards:
     provider: doubleholo
     upstream_id: '17857'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/17857/primary.webp
-    note: Celestial Storm artwork logo and patterned reverse green field match page 4 pocket 5. Reviewed against
-      archived page photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: Celestial Storm artwork logo and patterned reverse green field match page
+      4 pocket 5. Reviewed against archived page photo; exact visible printing only,
+      not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   tyranitar-01:
     classification: photo-crop
@@ -2907,8 +2960,8 @@ cards:
     - 774
     - 860
     - 1095
-    note: Crop from archived photographed page, not proof of exact stamped variant or current position.
-      Published derivative, camera original/capture date unknown.
+    note: Crop from archived photographed page, not proof of exact stamped variant
+      or current position. Published derivative, camera original/capture date unknown.
   tyranitar-02:
     classification: exact
     asset_path: assets/images/cards/tyranitar-02.webp
@@ -2917,8 +2970,9 @@ cards:
     provider: doubleholo
     upstream_id: '26207'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/26207/primary.webp
-    note: PRISMATIC EVOLUTIONS artwork mark and glitter treatment match page 3 pocket 8; unstamped base lacks mark.
-      Reviewed against archived page photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: PRISMATIC EVOLUTIONS artwork mark and glitter treatment match page 3 pocket
+      8; unstamped base lacks mark. Reviewed against archived page photo; exact visible
+      printing only, not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   venusaur-01:
     classification: exact
@@ -2928,8 +2982,9 @@ cards:
     provider: doubleholo
     upstream_id: '43178'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/43178/primary.webp
-    note: Stellar Crown artwork logo and 340 HP ex holo art match page 4 pocket 3. Reviewed against archived page
-      photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: Stellar Crown artwork logo and 340 HP ex holo art match page 4 pocket 3.
+      Reviewed against archived page photo; exact visible printing only, not current
+      placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   vibrava-01:
     classification: exact
@@ -2939,9 +2994,9 @@ cards:
     provider: doubleholo
     upstream_id: '6842'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/6842/primary.webp
-    note: DRAGON FRONTIERS artwork logo, green-wing art and Psychic Wing/Quick Blow match page 6 pocket 9; PDF omitted
-      Vibrava. Reviewed against archived page photo; exact visible printing only, not current placement or in-hand
-      confirmation.
+    note: DRAGON FRONTIERS artwork logo, green-wing art and Psychic Wing/Quick Blow
+      match page 6 pocket 9; PDF omitted Vibrava. Reviewed against archived page photo;
+      exact visible printing only, not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   yanmega-01:
     classification: exact
@@ -2951,8 +3006,9 @@ cards:
     provider: doubleholo
     upstream_id: '30554'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/30554/primary.webp
-    note: Steam Siege artwork logo and shiny field match page 4 pocket 2; STAFF wording not observed on this page.
-      Reviewed against archived page photo; exact visible printing only, not current placement or in-hand confirmation.
+    note: Steam Siege artwork logo and shiny field match page 4 pocket 2; STAFF wording
+      not observed on this page. Reviewed against archived page photo; exact visible
+      printing only, not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   erikas-invitation-01:
     provider: doubleholo

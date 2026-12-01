@@ -6,7 +6,7 @@ English names and recorded card numbers are provided to help locate the physical
 
 A card identified from the owner's scan or photograph and matched to a reviewed exact catalogue image is settled for this queue, but remains distinct from an in-hand check. Its registry confidence stays `photo`; Holding retains the scan/image evidence while removing the unresolved queue label. This checklist covers non-exact images, uncertain identities, medium/limited Holding readings without an exact match, and unverified physical placement. The two Emolga wanted reference prints are unowned and are not entries here. The provisional Stamped Snivy is queued without an invented page-eight pocket. The five Trade cards remain owned; only their separately recorded availability is authoritative. Use a separate sheet for notes if more room is needed; do not edit this generated checklist to record checks.
 
-## Priority review (144)
+## Priority review (122)
 
 ### Volume I (8)
 
@@ -138,7 +138,7 @@ A card identified from the owner's scan or photograph and matched to a reviewed 
 - [ ] English: **Snivy** · Printed: ツタージャ · Number: 034/BW-P (`snivy-04`) · Provisional page 8 · pocket unverified · photo-crop image, stamp/edition verification, physical placement.
   - Verified print / variant, image, location, evidence and date: ______________________________
 
-### Emolga Masterset (42)
+### Emolga Masterset (20)
 
 - [ ] English: **Emolga** · Number: 32/98 (`emolga-44`) · Leaf 1, pocket 1 · proxy image.
   - Verified print / variant, image, location, evidence and date: ______________________________
@@ -146,77 +146,33 @@ A card identified from the owner's scan or photograph and matched to a reviewed 
   - Verified print / variant, image, location, evidence and date: ______________________________
 - [ ] English: **Emolga** · Number: 6/12 (`emolga-04`) · Leaf 1, pocket 4 · proxy image.
   - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Number: 37/101 (`emolga-05`) · Leaf 2, pocket 2 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
 - [ ] English: **Emolga** · Printed: エモンガ · Number: 006/021 (`emolga-06`) · Leaf 2, pocket 3 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Number: 49/99 (`emolga-07`) · Leaf 2, pocket 4 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Printed: エモンガ · Number: 007/018 (`emolga-08`) · Leaf 3, pocket 1 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Number: 45/124 (`emolga-09`) · Leaf 3, pocket 2 · proxy image.
   - Verified print / variant, image, location, evidence and date: ______________________________
 - [ ] English: **Emolga** · Printed: エモンガ · Number: 017/050 (`emolga-10`) · Leaf 3, pocket 3 · proxy image.
   - Verified print / variant, image, location, evidence and date: ______________________________
 - [ ] English: **Emolga** · Printed: エモンガ · Number: 010/046 (`emolga-11`) · Leaf 3, pocket 4 · photo-crop image.
   - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Number: 49/113 (`emolga-12`) · Leaf 4, pocket 1 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
 - [ ] English: **Emolga** · Printed: エモンガ · Number: 041/093 (`emolga-13`) · Leaf 4, pocket 2 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Number: RC23/RC25 (`emolga-14`) · Leaf 4, pocket 3 · proxy image.
   - Verified print / variant, image, location, evidence and date: ______________________________
 - [ ] English: **Emolga** · Printed: エモンガ · Number: 023/020 (`emolga-15`) · Leaf 4, pocket 4 · proxy image.
   - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Printed: エモンガ · Number: 236/BW-P (`emolga-16`) · Leaf 5, pocket 1 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Number: 35/111 (`emolga-17`) · Leaf 5, pocket 2 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Printed: エモンガ · Number: 019/050 (`emolga-18`) · Leaf 5, pocket 3 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
 - [ ] English: **Emolga** · Printed: エモンガ · Number: 039/131 (`emolga-19`) · Leaf 5, pocket 4 · photo-crop image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Number: 46/181 (`emolga-20`) · Leaf 6, pocket 1 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Printed: エモンガ · Number: 009/052 (`emolga-21`) · Leaf 6, pocket 2 · proxy image.
   - Verified print / variant, image, location, evidence and date: ______________________________
 - [ ] English: **Emolga** · Number: 057/203 (`emolga-22`) · Leaf 6, pocket 3 · proxy image.
   - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Printed: エモンガ · Number: 023/070 (`emolga-23`) · Leaf 6, pocket 4 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Number: 054/195 (`emolga-24`) · Leaf 7, pocket 1 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
 - [ ] English: **Emolga** · Printed: エモンガ · Number: 038/100 (`emolga-25`) · Leaf 7, pocket 2 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Number: 069/167 (`emolga-26`) · Leaf 7, pocket 3 · proxy image.
   - Verified print / variant, image, location, evidence and date: ______________________________
 - [ ] English: **Emolga** · Printed: エモンガ · Number: 042/101 (`emolga-27`) · Leaf 7, pocket 4 · proxy image.
   - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Number: 029/086 (`emolga-28`) · Leaf 8, pocket 1 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Printed: エモンガ · Number: 032/086 (`emolga-29`) · Leaf 8, pocket 2 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Number: 112/086 (`emolga-30`) · Leaf 8, pocket 3 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Printed: エモンガ · Number: 116/086 (`emolga-31`) · Leaf 8, pocket 4 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Printed: Emolga EX · Number: 46/146 (`emolga-32`) · Leaf 9, pocket 1 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
 - [ ] English: **Emolga** · Printed: エモンガEX · Number: 023/060 (`emolga-33`) · Leaf 9, pocket 2 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Printed: Emolga EX · Number: 143/146 (`emolga-34`) · Leaf 9, pocket 3 · proxy image.
   - Verified print / variant, image, location, evidence and date: ______________________________
 - [ ] English: **Emolga** · Printed: エモンガEX · Number: 062/060 (`emolga-35`) · Leaf 9, pocket 4 · proxy image.
   - Verified print / variant, image, location, evidence and date: ______________________________
 - [ ] English: **Emolga** · Printed: 电飞鼠 · Number: KD LEV-105 (`emolga-36`) · Leaf 10, pocket 1 · photo-crop image, printing uncertain.
   - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Number: 46/181 (`emolga-37`) · Leaf 10, pocket 2 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
 - [ ] English: **Emolga** · Printed: 电飞鼠 · Number: 041/SM-P (`emolga-38`) · Leaf 10, pocket 3 · photo-crop image.
   - Verified print / variant, image, location, evidence and date: ______________________________
 - [ ] English: **Emolga** · Number: 32/98 (`emolga-39`) · Leaf 10, pocket 4 · proxy image.
-  - Verified print / variant, image, location, evidence and date: ______________________________
-- [ ] English: **Emolga** · Number: 057/203 (`emolga-40`) · Leaf 11, pocket 1 · proxy image.
   - Verified print / variant, image, location, evidence and date: ______________________________
 - [ ] English: **Emolga** · Printed: エモンガ · Number: 006/021 (`emolga-41`) · Leaf 11, pocket 2 · proxy image.
   - Verified print / variant, image, location, evidence and date: ______________________________
