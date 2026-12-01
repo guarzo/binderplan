@@ -87,8 +87,16 @@ def test_home_uses_two_bookshop_shelves_with_approved_faceouts(site):
     faceout_links = re.findall(r'<(?:a|span) class="[^"]*room-shelf-faceout[^"]*"[^>]*data-home-faceout="true"[^>]*>', html)
     assert len(faceout_links) == 2
     assert all("room-shelf-entry--binder" not in link for link in faceout_links)
-    assert re.search(r'data-home-faceout="true"[^>]*href="/gallery/volume-1/"[^>]*>.*audino-01', html, re.DOTALL)
-    assert re.search(r'data-home-faceout="true"[^>]*href="/gallery/touchstones/"[^>]*>.*touchstone_celebi_gold_star', html, re.DOTALL)
+    for href, image_id in (
+        ("/gallery/volume-1/", "audino-01"),
+        ("/gallery/touchstones/", "touchstone_celebi_gold_star"),
+    ):
+        faceout = re.search(
+            rf'<a class="[^"]*room-shelf-faceout[^"]*" data-home-faceout="true" href="{href}"[^>]*>(.*?)</a>',
+            html,
+            re.DOTALL,
+        )
+        assert faceout and image_id in faceout.group(1), (href, image_id)
     stack_markup = re.findall(r'<a class="[^"]*room-slab-stack[^"]*"[^>]*data-shelf-count="(\d+)"[^>]*>(.*?)</a>', html, re.DOTALL)
     assert stack_markup
     for true_count, stack in stack_markup:
@@ -101,8 +109,12 @@ def test_home_uses_two_bookshop_shelves_with_approved_faceouts(site):
 def test_home_shelf_keeps_trade_as_a_sibling_ribbon_and_labels_links_horizontally(site):
     html = (site / "index.html").read_text()
 
-    assert 'class="room-shelf-holding"' in html
-    assert re.search(r'class="room-shelf-holding"[^>]*>.*href="/gallery/holding/"[^>]*>.*</a>\s*<a[^>]*href="/gallery/holding/#leaf-trade"[^>]*>.*room-shelf-trade-ribbon-shape', html, re.DOTALL)
+    assert re.search(
+        r'<span class="room-shelf-holding">\s*<a [^>]*href="/gallery/holding/"[^>]*>.*?</a>\s*'
+        r'<a [^>]*href="/gallery/holding/#leaf-trade"[^>]*>.*?room-shelf-trade-ribbon-shape.*?</a>\s*</span>',
+        html,
+        re.DOTALL,
+    )
     shelf_links = re.findall(r'<a class="[^"]*room-shelf-entry[^"]*"[^>]*>', html)
     assert shelf_links
     assert all("aria-label=" in link for link in shelf_links)

@@ -199,7 +199,8 @@ h1, h2, h3 { text-wrap: balance; }
   right: 0.35rem;
   display: flex;
   justify-content: center;
-  width: 1.35rem;
+  width: 1.5rem;
+  min-width: 1.5rem;
   min-height: 2.8rem;
   padding-top: 0.15rem;
   color: oklch(0.96 0.01 20);
@@ -212,7 +213,7 @@ h1, h2, h3 { text-wrap: balance; }
   z-index: -1;
   inset: 0;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
-  background: linear-gradient(180deg, oklch(0.72 0.14 20), oklch(0.58 0.14 20));
+  background: linear-gradient(180deg, oklch(0.48 0.12 20), oklch(0.36 0.1 20));
 }
 .room-shelf-trade-ribbon-label { writing-mode: vertical-rl; }
 .room-shelf-trade-ribbon:hover { color: oklch(0.96 0.01 20); transform: translateY(-0.28rem); }
@@ -275,12 +276,15 @@ h1, h2, h3 { text-wrap: balance; }
   font: 400 1.05rem/1.15 'DM Serif Display', serif;
   transform: rotate(-4deg);
   transform-origin: 0 100%;
+  scroll-snap-align: start;
+  scroll-margin-inline: 0.5rem;
   transition: transform 0.38s var(--ease-out-expo);
 }
 .room-watchlist small { display: block; margin-top: 0.38rem; color: oklch(0.42 0.03 60); font: 500 0.7rem/1.35 'Source Sans 3', sans-serif; }
 .room-watchlist:hover,
 .room-watchlist:focus-visible { color: oklch(0.22 0.02 80); transform: rotate(-1deg) translateY(-0.35rem); }
 .room-shelf-swipe { display: none; max-width: 1040px; margin: 0.75rem auto 0; color: var(--text-faint); font-size: 0.8rem; }
+.room-shelf-swipe-mobile { display: none; }
 .exhibition-entry--directory.exhibition-entry--pending .exhibition-entry-description { color: var(--text-muted); font-size: 0.94rem; }
 .room-approach {
   display: grid;
@@ -332,6 +336,9 @@ a.exhibition-entry--directory:hover .exhibition-entry-title { color: var(--foil-
   .directory-section { grid-template-columns: 1fr; gap: 0.7rem; }
   .directory-section-intro p { max-width: 60ch; }
 }
+@media (min-width: 641px) and (max-width: 900px) {
+  .room-shelf-swipe { display: block; padding-inline: clamp(0.3rem, 2vw, 1rem); }
+}
 @media (max-width: 640px) {
   .header-inner { padding: 0.55rem 1.25rem 0.35rem; gap: 0.1rem; }
   .site-title { font-size: 1.1rem; }
@@ -371,6 +378,8 @@ a.exhibition-entry--directory:hover .exhibition-entry-title { color: var(--foil-
   .room-shelf-label { height: 2.75rem; }
   .room-watchlist { width: 8.25rem; margin-right: 0.3rem; }
   .room-shelf-swipe { display: block; padding-inline: 1.1rem; }
+  .room-shelf-swipe-mobile { display: inline; }
+  .room-shelf-swipe-wide { display: none; }
   .exhibition-entry--directory { grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.6rem; align-items: center; padding: 0.9rem 0; }
   .exhibition-entry--directory .exhibition-entry-description { grid-column: 1; grid-row: 2; }
   .exhibition-entry--directory::after { grid-column: 2; grid-row: 1 / span 2; }
