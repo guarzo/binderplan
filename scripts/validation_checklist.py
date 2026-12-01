@@ -9,6 +9,7 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
+from PIL import Image
 import yaml
 
 import digital_binder
@@ -25,6 +26,7 @@ PDF_OUTPUT = OUTPUT.with_suffix(".pdf")
 PDF_SOURCE = Path("docs/card-validation-checklist.pdf.sha256")
 COLLECTOR_NUMBER = re.compile(r"\b\d{1,3}/\d{1,3}\b")
 CJK_RUN = re.compile(r"[\u2e80-\u9fff\uf900-\ufaff\u3040-\u30ff\u31f0-\u31ff\uff00-\uffef\uac00-\ud7af]+")
+CARD_IMAGE_LINK = re.compile(r"(!\[[^\]]*\]\()\.\./(assets/[^)]+)(\)\{ width=16mm \})")
 # A photo-confirmed owner card with provisional inclusion but no pocket in a leaf.
 UNPLACED_OWNED = {"snivy-04": ("Stamped Cards", "Provisional page 8 · pocket unverified")}
 
@@ -71,13 +73,16 @@ def collect_review_items(root: Path) -> list[dict]:
                 if not reasons:
                     continue
                 if pocket["placement"]["status"] == "pending":
-                    location = f"Digital page {leaf['physical_leaf']}, slot {pocket['position']} (not a physical pocket claim)"
+                    page = f"Digital page {leaf['physical_leaf']}"
+                    location = f"{page}, slot {pocket['position']} (not a physical pocket claim)"
                 else:
-                    location = f"Leaf {leaf['physical_leaf']}, pocket {pocket['position']}"
+                    page = f"Leaf {leaf['physical_leaf']}"
+                    location = f"{page}, pocket {pocket['position']}"
                 items.append({
                     "id": card_id, "name": card["card_name"] or card["species"],
                     "english_name": card["species"], "number": card["number"] or "", "number_basis": "",
-                    "collection": title, "location": location,
+                    "collection": title, "page": page, "location": location,
+                    "image_path": image["asset_path"],
                     "reasons": reasons,
                     "tier": "priority",
                 })
@@ -89,7 +94,8 @@ def collect_review_items(root: Path) -> list[dict]:
         items.append({
             "id": card_id, "name": card["card_name"] or card["species"],
             "english_name": card["species"], "number": card["number"] or "", "number_basis": "",
-            "collection": title, "location": location,
+            "collection": title, "page": "Provisional page 8", "location": location,
+            "image_path": image["asset_path"],
             "reasons": [f"{image['classification']} image", "stamp/edition verification", "physical placement"],
             "tier": "priority",
         })
@@ -113,12 +119,16 @@ def collect_review_items(root: Path) -> list[dict]:
         if not reasons:
             continue  # Holding 'high' is photo confidence, not a missing in-hand-review state.
         recorded_number = COLLECTOR_NUMBER.search(card["name"]) if not card.get("number") else None
+        page = location.split(",", 1)[0]
+        if page.startswith("Trade top loader"):
+            page = "Trade top loaders"
         items.append({
             "id": card["id"], "name": card["name"],
             "english_name": card["name"].split(" — ", 1)[0],
             "number": card.get("number") or (recorded_number.group() if recorded_number else ""),
             "number_basis": "recorded label; verify" if recorded_number else "",
-            "collection": "Holding binder", "location": location,
+            "collection": "Holding binder", "page": page, "location": location,
+            "image_path": card["image"]["asset_path"],
             "reasons": reasons,
             "tier": "priority",
         })
@@ -127,11 +137,13 @@ def collect_review_items(root: Path) -> list[dict]:
 
 def collect_duplicate_candidates(root: Path) -> list[dict]:
     registry = digital_binder.load_registry(root / "docs/card-registry.md")
+    images = digital_binder.load_yaml(root / "data/card-images.yaml")["cards"]
     pairs = digital_binder.load_registry_module().duplicate_printings(registry.values())
     return sorted(({
         "ids": (left["id"], right["id"]),
         "english_name": left["species"],
         "number": left["number"],
+        "image_paths": (images[left["id"]]["asset_path"], images[right["id"]]["asset_path"]),
     } for left, right in pairs), key=lambda pair: pair["ids"])
 
 
@@ -139,15 +151,13 @@ def render_checklist(items: list[dict], pairs: list[dict]) -> str:
     lines = [
         "# Card validation checklist",
         "",
-        "Owner review of **published, owned cards** whose image, printing, or placement still needs checking. "
-        "Unchecked entries are questions, not evidence of a mistake. This checklist does not change the public collection or establish an in-hand confirmation.",
+        "Printable owner review of **published, owned cards** whose image, printing, or placement still needs checking. "
+        "Each card is pictured where possible and grouped by its binder page. Unchecked entries are questions, not evidence of a mistake; writing an answer does not itself change the public collection.",
         "",
-        "English names and recorded card numbers are provided to help locate the physical copy. "
+        "Use the picture to find the card, answer only the listed unknowns, and write the answer in the space provided. "
         "A number taken only from a Holding display name is flagged for verification; vintage No.xxx can be a printed Pokédex number rather than a collector number. 'Not recorded' is not a new identification. "
-        "For each card, compare the **physical copy** with its gallery image and recorded identity: "
-        "printed name/language, set and number, edition/stamp/foil or finish, and actual page/pocket when noted. "
-        "Record the corrected printing, a photo or source reference, the verification date, and whether the current local image is exact. "
-        "Do not mark an item resolved from a catalogue image alone. Send your completed notes/photos for registry, image, and manifest updates; keep originals archived.",
+        "Where relevant, record the printed language, set and number, edition/stamp/foil or finish, and actual pocket. "
+        "Do not mark an item resolved from a catalogue image alone. Keep the completed sheet and any follow-up photos together for registry, image, and manifest updates.",
         "",
         "A card identified from the owner's scan or photograph and matched to a reviewed exact catalogue image "
         "is settled for this queue, but remains distinct from an in-hand check. Its registry confidence stays "
@@ -157,7 +167,7 @@ def render_checklist(items: list[dict], pairs: list[dict]) -> str:
         "The two Emolga wanted reference prints are unowned and are not entries here. "
         "The provisional Stamped Snivy is queued without an invented page-eight pocket. "
         "The five Trade cards remain owned; only their separately recorded availability is authoritative. "
-        "Use a separate sheet for notes if more room is needed; do not edit this generated checklist to record checks.",
+        "Do not edit this generated source file to record checks.",
         "",
     ]
     for tier, heading in (("priority", "Priority review"),):
@@ -168,18 +178,37 @@ def render_checklist(items: list[dict], pairs: list[dict]) -> str:
             if not entries:
                 continue
             lines.extend((f"### {title} ({len(entries)})", ""))
+            page_groups = {}
             for item in entries:
-                reasons = ", ".join(item["reasons"])
-                label = "Recorded" if title == "Holding binder" else "Printed"
-                printed = f" · {label}: {item['name']}" if item["name"] != item["english_name"] else ""
-                number = item["number"] or "not recorded"
-                if item["number_basis"]:
-                    number += f" ({item['number_basis']})"
-                lines.append(
-                    f"- [ ] English: **{item['english_name']}**{printed} · Number: {number} "
-                    f"(`{item['id']}`) · {item['location']} · {reasons}."
-                )
-                lines.append("  - Verified print / variant, image, location, evidence and date: ______________________________")
+                page_groups.setdefault(item["page"], []).append(item)
+            lines.extend((
+                "| Card | Unknown / answer | Card | Unknown / answer |",
+                "|:--:|:--|:--:|:--|",
+            ))
+            for page, page_entries in page_groups.items():
+                cells = []
+                for item in page_entries:
+                    label = "Recorded" if title == "Holding binder" else "Printed"
+                    printed = f" · {label}: {item['name']}" if item["name"] != item["english_name"] else ""
+                    number = item["number"] or "not recorded"
+                    if item["number_basis"]:
+                        number += f" ({item['number_basis']})"
+                    position = item["location"].split(", ", 1)[-1]
+                    details = (
+                        f"{item['english_name']}{printed} \\newline "
+                        f"Number: {number} · {position} · `{item['id']}` \\newline "
+                        f"Unknown: {', '.join(item['reasons'])}. \\newline "
+                        f"Answer: __________________________"
+                    )
+                    image = f"![{item['english_name']}](../{item['image_path']}){{ width=16mm }}"
+                    cells.append((image, details))
+                if cells:
+                    image, details = cells[0]
+                    cells[0] = (image, f"PAGE: {page} \\newline {details}")
+                for index in range(0, len(cells), 2):
+                    row = list(cells[index:index + 2])
+                    row.extend([("", "")] * (2 - len(row)))
+                    lines.append("| " + " | ".join(part for cell in row for part in cell) + " |")
             lines.append("")
     lines.extend((
         f"## Possible duplicate-printing pairs ({len(pairs)})",
@@ -188,13 +217,21 @@ def render_checklist(items: list[dict], pairs: list[dict]) -> str:
         "or bad catalogue matches. Check the physical cards and current placement before merging IDs or claiming a violation.",
         "",
     ))
+    lines.extend((
+        "| Card 1 | Card 2 | What to check |",
+        "|:--:|:--:|:--|",
+    ))
     for pair in pairs:
         left, right = pair["ids"]
-        lines.extend((
-            f"- [ ] English: **{pair['english_name']}** · Number: {pair['number']} "
-            f"· `{left}` / `{right}` · Compare both physical copies, printing and ownership.",
-            "  - Observed copies / correction, evidence and date: ______________________________",
-        ))
+        left_image, right_image = pair["image_paths"]
+        lines.append(
+            f"| ![{left}](../{left_image}){{ width=16mm }} "
+            f"| ![{right}](../{right_image}){{ width=16mm }} "
+            f"| English: **{pair['english_name']}** · Number: {pair['number']} \\newline "
+            f"`{left}` / `{right}` \\newline "
+            f"- [ ] Compare both physical copies, printing, ownership, and placement. \\newline "
+            f"Answer: ________________________________________________ |"
+        )
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -216,17 +253,32 @@ def build_pdf(root: Path) -> None:
     # XeLaTeX does not automatically fall back to CJK fonts. Scope each printed-script run
     # so the English labels and card numbers retain the main font and remain legible.
     with TemporaryDirectory(prefix="binder-checklist-") as scratch:
-        source = Path(scratch) / "checklist.md"
-        header = Path(scratch) / "fonts.tex"
+        scratch_path = Path(scratch)
+        source = scratch_path / "checklist.md"
+        header = scratch_path / "fonts.tex"
+        image_directory = scratch_path / "images"
+        image_directory.mkdir()
+
+        def pdf_image(match: re.Match) -> str:
+            original = root / match.group(2)
+            destination = image_directory / f"card-{match.start()}.jpg"
+            with Image.open(original) as image:
+                converted = image.convert("RGB")
+                converted.thumbnail((300, 420))
+                converted.save(destination, format="JPEG", quality=86)
+            return f"{match.group(1)}{destination}{match.group(3)}"
+
+        pdf_markdown = CARD_IMAGE_LINK.sub(pdf_image, markdown)
         source.write_text(
-            CJK_RUN.sub(lambda match: r"\begingroup\cjkfont " + match.group() + r"\endgroup{}", markdown),
+            CJK_RUN.sub(lambda match: r"\begingroup\cjkfont " + match.group() + r"\endgroup{}", pdf_markdown),
             encoding="utf-8",
         )
         header.write_text("\\usepackage{fontspec}\n\\newfontfamily\\cjkfont{Droid Sans Fallback}\n", encoding="utf-8")
         result = subprocess.run(
-            ["pandoc", str(source), "--from=markdown+task_lists+raw_tex", "--pdf-engine=xelatex",
+            ["pandoc", str(source), "--from=markdown+raw_html+raw_tex", "--pdf-engine=xelatex",
+             f"--resource-path={root / 'docs'}:{root}",
              "-V", "mainfont=DejaVu Sans", "-V", "monofont=DejaVu Sans Mono",
-             "-V", "papersize=a4", "-V", "geometry:margin=16mm", "-V", "fontsize=9pt",
+             "-V", "papersize=a4", "-V", "geometry:margin=14mm", "-V", "fontsize=8pt",
              f"--include-in-header={header}", "-o", str(root / PDF_OUTPUT)],
             capture_output=True, text=True,
         )
