@@ -68,8 +68,6 @@ def collect_review_items(root: Path) -> list[dict]:
                     reasons.append("printing uncertain")
                 if pocket["placement"]["status"] == "pending":
                     reasons.append("physical placement")
-                if not reasons and card["confidence"] == "photo":
-                    reasons.append("photo-based identity")
                 if not reasons:
                     continue
                 if pocket["placement"]["status"] == "pending":
@@ -81,7 +79,7 @@ def collect_review_items(root: Path) -> list[dict]:
                     "english_name": card["species"], "number": card["number"] or "", "number_basis": "",
                     "collection": title, "location": location,
                     "reasons": reasons,
-                    "tier": "follow-up" if reasons == ["photo-based identity"] else "priority",
+                    "tier": "priority",
                 })
 
     for card_id, (title, location) in UNPLACED_OWNED.items():
@@ -110,7 +108,7 @@ def collect_review_items(root: Path) -> list[dict]:
         classification = card["image"]["classification"]
         if classification != "exact":
             reasons.append(f"{classification} image")
-        if card["identity_confidence"] in {"medium", "limited"}:
+        if classification != "exact" and card["identity_confidence"] in {"medium", "limited"}:
             reasons.append("identity needs in-hand review")
         if not reasons:
             continue  # Holding 'high' is photo confidence, not a missing in-hand-review state.
@@ -122,7 +120,7 @@ def collect_review_items(root: Path) -> list[dict]:
             "number_basis": "recorded label; verify" if recorded_number else "",
             "collection": "Holding binder", "location": location,
             "reasons": reasons,
-            "tier": "follow-up" if reasons == ["photo-based identity"] else "priority",
+            "tier": "priority",
         })
     return items
 
@@ -151,17 +149,18 @@ def render_checklist(items: list[dict], pairs: list[dict]) -> str:
         "Record the corrected printing, a photo or source reference, the verification date, and whether the current local image is exact. "
         "Do not mark an item resolved from a catalogue image alone. Send your completed notes/photos for registry, image, and manifest updates; keep originals archived.",
         "",
-        "**Priority** covers non-exact images, uncertain identities, medium/limited Holding readings, "
-        "and unverified physical placement. **Follow-up** covers registry photo-confidence identities "
-        "with exact images that have not been independently checked in hand. Holding 'high' alone "
-        "does not assert whether an in-hand check has or has not occurred, so it is not queued. "
+        "A card identified from the owner's scan or photograph and matched to a reviewed exact catalogue image "
+        "is settled for this queue, but remains distinct from an in-hand check. Its registry confidence stays "
+        "`photo`; Holding retains the scan/image evidence while removing the unresolved queue label. "
+        "This checklist covers non-exact images, uncertain identities, medium/limited Holding readings without "
+        "an exact match, and unverified physical placement. "
         "The two Emolga wanted reference prints are unowned and are not entries here. "
         "The provisional Stamped Snivy is queued without an invented page-eight pocket. "
         "The five Trade cards remain owned; only their separately recorded availability is authoritative. "
         "Use a separate sheet for notes if more room is needed; do not edit this generated checklist to record checks.",
         "",
     ]
-    for tier, heading in (("priority", "Priority review"), ("follow-up", "In-hand follow-up")):
+    for tier, heading in (("priority", "Priority review"),):
         subset = [item for item in items if item["tier"] == tier]
         lines.extend((f"## {heading} ({len(subset)})", ""))
         for _, title in (*BINDERS, ("holding", "Holding binder")):
