@@ -114,6 +114,15 @@ def test_page_navigation_and_images_are_local(builds):
     assert re.search(r'data-card-name="Dhelmise — Japanese"[^>]*data-card-language="JP"', html)
 
 
+def test_scan_and_exact_image_matches_are_labeled_without_an_in_hand_claim(builds):
+    html = (builds["production"] / "gallery" / "holding" / "index.html").read_text()
+    dhelmise = re.search(
+        r'<button class="binder-pocket"[^>]*data-card-id="holding-p01-02"[^>]*>', html
+    )
+    assert dhelmise is not None
+    assert 'data-identity-confidence="scan and exact image match; not checked in hand"' in dhelmise.group()
+
+
 def test_production_publishes_holding_and_links_to_the_digital_trade_page(builds):
     page = builds["production"] / "gallery" / "holding" / "index.html"
     html = page.read_text()

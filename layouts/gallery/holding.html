@@ -47,6 +47,8 @@
                 {{ else }}
                   {{ $card := .card }}
                   {{ $image := $card.image }}
+                  {{ $identityLabel := $card.identity_confidence }}
+                  {{ if eq $image.classification "exact" }}{{ $identityLabel = "scan and exact image match; not checked in hand" }}{{ end }}
                   {{ $source := resources.Get (strings.TrimPrefix "assets/" $image.asset_path) }}
                   {{ if not $source }}{{ errorf "missing Holding image for %q" $card.id }}{{ end }}
                   {{ $language := $card.language | default "Not catalogued" }}
@@ -68,10 +70,10 @@
                           data-image-note="{{ $image.note | default (cond (eq $image.classification "exact") "Visually reviewed against the owned printing." "Crop of the owned card in the final photograph. Not a verified catalogue scan.") }}"
                           data-placement-status="confirmed"
                           data-sort-status="{{ $card.status }}" data-sort-subsection="{{ $card.subsection }}"
-                          data-identity-confidence="{{ $card.identity_confidence }}"
+                          data-identity-confidence="{{ $identityLabel }}"
                           data-available="false"
                           data-inspector-src="{{ $large.RelPermalink }}"
-                          aria-label="Inspect {{ $card.name }}, {{ $card.status }} · {{ $card.subsection }}, page {{ $page.id }} pocket {{ .position }}; photographed placement, {{ $image.classification }} image; identity {{ $card.identity_confidence }}">
+                          aria-label="Inspect {{ $card.name }}, {{ $card.status }} · {{ $card.subsection }}, page {{ $page.id }} pocket {{ .position }}; photographed placement, {{ $image.classification }} image; identity {{ $identityLabel }}">
                     <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}"
                          alt="{{ $card.name }}{{ if eq $image.classification "exact" }}, reviewed catalogue image{{ else }}, photographed in page {{ $page.id }} pocket {{ .position }}{{ end }}"
                          loading="{{ if lt $index 2 }}eager{{ else }}lazy{{ end }}"
@@ -84,7 +86,7 @@
               <summary>Cards and sort decisions on page {{ $page.id }}</summary>
               <ol>
                 {{ range $page.pockets }}{{ if not .empty }}
-                  <li>Pocket {{ .position }}: {{ .card.name }} · {{ .card.status }} / {{ .card.subsection }} · identity {{ .card.identity_confidence }} · {{ .card.image.classification }} image</li>
+                  <li>Pocket {{ .position }}: {{ .card.name }} · {{ .card.status }} / {{ .card.subsection }} · identity {{ if eq .card.image.classification "exact" }}scan and exact image match; not checked in hand{{ else }}{{ .card.identity_confidence }}{{ end }} · {{ .card.image.classification }} image</li>
                 {{ end }}{{ end }}
               </ol>
             </details>
@@ -100,11 +102,13 @@
               {{ range $holding.top_loaders }}
                 {{ $card := .card }}
                 {{ $image := $card.image }}
+                {{ $identityLabel := $card.identity_confidence }}
+                {{ if eq $image.classification "exact" }}{{ $identityLabel = "scan and exact image match; not checked in hand" }}{{ end }}
                 {{ $source := resources.Get (strings.TrimPrefix "assets/" $image.asset_path) }}
                 {{ if not $source }}{{ errorf "missing Trade image for %q" $card.id }}{{ end }}
                 {{ $thumb := $source }}{{ if gt $source.Width 360 }}{{ $thumb = $source.Resize "360x webp q80" }}{{ end }}
                 <figure data-holding-trade-card="{{ $card.id }}" data-available="true" data-placement="top-loader"
-                        data-identity-confidence="{{ $card.identity_confidence }}" data-classification="{{ $image.classification }}">
+                        data-identity-confidence="{{ $identityLabel }}" data-classification="{{ $image.classification }}">
                   <a href="{{ $source.RelPermalink }}" aria-label="View {{ $image.classification }} image of {{ $card.name }}">
                     <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}"
                          alt="{{ $card.name }}{{ if eq $image.classification "photo-crop" }}, photographed in a top loader{{ end }}" loading="lazy">
@@ -112,7 +116,7 @@
                   <figcaption>
                     <strong>{{ $card.name }}</strong>
                     <span>Trade · actively available</span>
-                    <small>Still owned · top loader · {{ $image.classification }} image · identity {{ $card.identity_confidence }}</small>
+                    <small>Still owned · top loader · {{ $image.classification }} image · identity {{ $identityLabel }}</small>
                     <details class="holding-trade-evidence">
                       <summary>Image evidence</summary>
                       <small>Owner photograph: {{ $image.source_path }}</small>

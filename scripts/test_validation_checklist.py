@@ -24,14 +24,49 @@ def test_priority_items_include_uncertain_images_and_pending_pdf_order():
     assert "proxy image" in items["tate-lizas-training-01"]["reasons"]
     assert items["holding-p01-01"]["tier"] == "priority"
     assert "photo-crop image" in items["holding-p01-01"]["reasons"]
-    assert items["holding-p01-02"]["tier"] == "priority"
+    assert "holding-p01-02" not in items  # Exact image matched to the owned scan settles D7.
     assert "holding-p01-05" not in items  # Holding high is not an in-hand-status field.
     assert items["holding-p09-09"]["location"].startswith("Trade top loader")
-    assert items["dragonite-01"]["tier"] == "follow-up"
+    assert "dragonite-01" not in items  # Scan plus exact image settles the D7 identity question.
     assert "025/BW-P" not in items  # Wanted references are not owned review cards.
     assert items["snivy-04"]["tier"] == "priority"
     assert "physical placement" in items["snivy-04"]["reasons"]
     assert "pocket unverified" in items["snivy-04"]["location"]
+
+
+def test_scan_and_exact_image_matches_leave_the_review_queue():
+    registry = validation_checklist.digital_binder.load_registry(ROOT / "docs/card-registry.md")
+    images = validation_checklist.digital_binder.load_yaml(ROOT / "data/card-images.yaml")["cards"]
+    holding = validation_checklist.digital_binder.load_yaml(ROOT / "data/holding-binder.yaml")
+    items = {item["id"]: item for item in validation_checklist.collect_review_items(ROOT)}
+
+    published_photo_exact = {
+        card_id
+        for binder_id, _ in validation_checklist.BINDERS
+        if binder_id != "emolga-masterset"
+        for leaf in validation_checklist.digital_binder.load_yaml(
+            ROOT / "data/binders" / f"{binder_id}.yaml"
+        )["leaves"]
+        for pocket in leaf.get("pockets", [])
+        if (card_id := pocket.get("card_id"))
+        and registry[card_id]["confidence"] == "photo"
+        and images[card_id]["classification"] == "exact"
+    }
+    holding_cards = [
+        pocket["card"]
+        for page in holding["pages"]
+        for pocket in page["pockets"]
+        if pocket.get("card")
+    ] + [entry["card"] for entry in holding["top_loaders"]]
+    holding_exact = {
+        card["id"] for card in holding_cards
+        if card["image"]["classification"] == "exact"
+    }
+
+    assert len(published_photo_exact) == 76
+    assert published_photo_exact.isdisjoint(items)
+    assert len(holding_exact) == 62
+    assert holding_exact.isdisjoint(items)
 
 
 def test_ci_rejects_stale_owner_checklist():
