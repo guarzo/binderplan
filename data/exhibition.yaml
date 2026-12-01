@@ -2,62 +2,93 @@
 groups:
   - title: Volumes
     note: Reconstructed pages, arranged to be read in sequence.
+    shelf: binders
     collections:
       - title: Volume I
         slug: volume-1
         kind: volume
         description: "Lived Experience: how Pokémon exist in the world"
+        shelf_faceout:
+          card_id: audino-01
       - title: Volume II
         slug: volume-2
         kind: volume
         description: Memory, Presence, and Passage
+        shelf_label: Volume II
   - title: Side collections
     note: Binders and ongoing interests, each with its own focus.
+    shelf: binders
     collections:
       - title: Trainer Full Arts
         slug: waifu
         kind: binder
         description: Japanese trainer cards chosen for illustration and composition
+        shelf_label: Trainer Full Arts
       - title: Stamped Cards
         slug: stamped-cards
         kind: binder
         description: Prerelease, league, and event-stamped cards
+        shelf_label: Stamped
       - title: Emolga Masterset
         slug: emolga-masterset
         kind: binder
         description: One Pokémon across languages and eras
+        shelf_label: Emolga
       - title: Holding binder
         slug: holding
         kind: binder
         description: One hundred photographed pockets and five still-owned Trade cards
+        shelf_label: Holding
+        shelf_foot: "105"
+        shelf_trade:
+          title: Trade · actively available
+          fragment: leaf-trade
       - title: Trade · actively available
         slug: holding
         fragment: leaf-trade
         kind: binder
         description: A digital page of five still-owned, top-loaded cards
+        shelf_hidden: true
   - title: Curated themes
     note: Slab-based selections defined by judgment.
+    shelf: slabs
     collections:
       - title: Definitive Pokémon
         slug: definitive-pokemon
         kind: catalogue
         description: The best versions, chosen with intent
+        shelf_label: Definitive
+        shelf_count: 3
       - title: Touchstones
         slug: touchstones
         kind: catalogue
         description: Moments in the hobby worth remembering
+        shelf_label: Touchstones
+        shelf_count: 7
+        shelf_faceout:
+          image: images/slab-previews/touchstone_celebi_gold_star.webp
+          width: 720
+          height: 1208
       - title: Personal Significance
         slug: personal-significance
         kind: catalogue
         description: Cards with irreplaceable personal meaning
+        shelf_label: Personal
+        shelf_count: 15
   - title: Runs
     note: Collections with a defined outside, even when the pursuit is ongoing.
+    shelf: slabs
     collections:
       - title: Masaki
         slug: masaki
         kind: catalogue
         description: Japanese Communication Evolution promos
+        shelf_label: Masaki
+        shelf_count: 2
+        shelf_target: 5
       - title: Chinese Exclusives
         slug: chinese-exclusives
         kind: catalogue
         description: Releases without an international printing
+        shelf_label: Chinese
+        shelf_count: 6

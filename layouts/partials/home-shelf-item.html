@@ -1,0 +1,93 @@
+{{ $item := .item }}
+{{ $variant := .variant }}
+{{ $available := true }}
+{{ if eq $item.kind "volume" }}
+  {{ $manifest := index site.Data.binders $item.slug }}
+  {{ if not $manifest }}{{ errorf "missing volume manifest for %q" $item.slug }}{{ end }}
+  {{ $available = eq $manifest.publication_status "published" }}
+{{ end }}
+{{ $href := printf "gallery/%s/" $item.slug | relURL }}
+{{ with $item.fragment }}{{ $href = printf "%s#%s" $href . }}{{ end }}
+{{ $label := $item.title }}
+{{ if not $available }}{{ $label = printf "%s, in progress" $label }}{{ end }}
+{{ $class := printf "room-shelf-entry room-shelf-entry--%s room-shelf-entry--%s" $variant $item.slug }}
+{{ if $item.shelf_faceout }}{{ $class = printf "room-shelf-entry room-shelf-entry--%s" $item.slug }}{{ end }}
+{{ if not $available }}{{ $class = printf "%s room-shelf-entry--pending exhibition-entry--pending" $class }}{{ end }}
+
+{{ if $item.shelf_faceout }}
+  {{ $faceoutClass := printf "%s room-shelf-faceout" $class }}
+  {{ if $item.shelf_faceout.card_id }}
+    {{ $cardID := $item.shelf_faceout.card_id }}
+    {{ $card := index (index site.Data.generated "card-registry") $cardID }}
+    {{ if not $card }}{{ errorf "homepage shelf face-out %q has no registry identity" $cardID }}{{ end }}
+    {{ $image := index (index site.Data "card-images").cards $cardID }}
+    {{ if or (not $image) (eq $image.classification "missing") }}{{ errorf "homepage shelf face-out %q needs a reviewed image" $cardID }}{{ end }}
+    {{ $source := resources.Get (strings.TrimPrefix "assets/" $image.asset_path) }}
+    {{ if not $source }}{{ errorf "homepage shelf face-out %q has no image asset" $cardID }}{{ end }}
+    {{ $thumb := $source }}{{ if gt $source.Width 420 }}{{ $thumb = $source.Resize "420x webp q82" }}{{ end }}
+    {{ if $available }}
+      <a class="{{ $faceoutClass }}" data-home-faceout="true" href="{{ $href }}" aria-label="{{ $label }}">
+        <span class="room-binder-cover room-binder-cover--volume"><img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt=""></span>
+        <span class="room-faceout-title"><small>Volume</small>I</span>
+      </a>
+    {{ else }}
+      <span class="{{ $faceoutClass }}" aria-label="{{ $label }}" data-home-faceout="true">
+        <span class="room-binder-cover room-binder-cover--volume"><img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt=""></span>
+        <span class="room-faceout-title"><small>Volume</small>I</span>
+        <span class="room-shelf-pending">In progress</span>
+      </span>
+    {{ end }}
+  {{ else }}
+    {{ $imagePath := $item.shelf_faceout.image | relURL }}
+    {{ if $available }}
+      <a class="{{ $faceoutClass }}" data-home-faceout="true" href="{{ $href }}" aria-label="{{ $label }}">
+        <img class="room-slab-faceout" src="{{ $imagePath }}" width="{{ $item.shelf_faceout.width }}" height="{{ $item.shelf_faceout.height }}" alt="">
+        <span class="room-faceout-caption">{{ $item.shelf_label }}</span>
+      </a>
+    {{ else }}
+      <span class="{{ $faceoutClass }}" data-home-faceout="true" aria-label="{{ $label }}">
+        <img class="room-slab-faceout" src="{{ $imagePath }}" width="{{ $item.shelf_faceout.width }}" height="{{ $item.shelf_faceout.height }}" alt="">
+        <span class="room-faceout-caption">{{ $item.shelf_label }}</span>
+        <span class="room-shelf-pending">In progress</span>
+      </span>
+    {{ end }}
+  {{ end }}
+{{ else if eq $variant "binder" }}
+  {{ if $item.shelf_trade }}
+    <span class="room-shelf-holding">
+      {{ if $available }}
+        <a class="{{ $class }}" href="{{ $href }}" aria-label="{{ $label }}">
+          <span class="room-binder-label">{{ $item.shelf_label }}</span>
+          {{ with $item.shelf_foot }}<span class="room-binder-foot">{{ . }}</span>{{ end }}
+          <span class="room-shelf-full-title">{{ $item.title }}</span>
+        </a>
+        <a class="room-shelf-trade-ribbon" href="{{ printf "gallery/%s/#%s" $item.slug $item.shelf_trade.fragment | relURL }}" aria-label="{{ $item.shelf_trade.title }}"><span class="room-shelf-trade-ribbon-shape" aria-hidden="true"></span><span class="room-shelf-trade-ribbon-label">Trade</span><span class="room-shelf-full-title">{{ $item.shelf_trade.title }}</span></a>
+      {{ else }}
+        <span class="{{ $class }}" aria-label="{{ $label }}">
+          <span class="room-binder-label">{{ $item.shelf_label }}</span>
+          <span class="room-shelf-pending">In progress</span>
+        </span>
+      {{ end }}
+    </span>
+  {{ else if $available }}
+    <a class="{{ $class }}" href="{{ $href }}" aria-label="{{ $label }}">
+      <span class="room-binder-label">{{ $item.shelf_label }}</span>
+      {{ with $item.shelf_foot }}<span class="room-binder-foot">{{ . }}</span>{{ end }}
+      <span class="room-shelf-full-title">{{ $item.title }}</span>
+    </a>
+  {{ else }}
+    <span class="{{ $class }}" aria-label="{{ $label }}">
+      <span class="room-binder-label">{{ $item.shelf_label }}</span>
+      <span class="room-shelf-pending">In progress</span>
+    </span>
+  {{ end }}
+{{ else }}
+  {{ $drawn := $item.shelf_count }}
+  {{ if gt $drawn 10 }}{{ $drawn = 10 }}{{ end }}
+  {{ $countLabel := printf "%d slabs" $item.shelf_count }}
+  {{ with $item.shelf_target }}{{ $countLabel = printf "%d of %d slabs" $item.shelf_count . }}{{ end }}
+  <a class="{{ $class }} room-slab-stack" href="{{ $href }}" aria-label="{{ $item.title }}, {{ $countLabel }}" data-shelf-count="{{ $item.shelf_count }}"{{ with $item.shelf_target }} data-shelf-target="{{ . }}"{{ end }}>
+    {{ range seq $drawn }}<span class="room-slab-case" aria-hidden="true"></span>{{ end }}
+    <span class="room-slab-tag">{{ $item.shelf_label }}<small>{{ if $item.shelf_target }}{{ $item.shelf_count }} of {{ $item.shelf_target }}{{ else }}{{ $countLabel }}{{ end }}</small></span>
+  </a>
+{{ end }}
