@@ -76,7 +76,7 @@ The site is a personal, low-glare place to linger with art. The homepage frames 
 
 **Key Characteristics:** image-first; warm but restrained; navigable like a book; visibly distinct treatment for photographed slabs versus reconstructed binder leaves; factual provenance and physical uncertainty available without pretending a catalogue image is an in-hand check.
 
-The main layout is not an identical grid of cards. Homepage frames, shelf spines, directory rows, two-leaf desktop spreads, single-leaf mobile pages, and whole-slab viewing have different purposes. Do not force slabs into pockets or fabricate physical locations for the Trainer PDF-order sequence or top-loaded Trade cards.
+The main layout is not an identical grid of cards. Homepage frames, a two-shelf bookcase, directory rows, two-leaf desktop spreads, single-leaf mobile pages, and whole-slab viewing have different purposes. Do not force slabs into pockets or fabricate physical locations for the Trainer PDF-order sequence or top-loaded Trade cards.
 
 ## 2. Colors
 
@@ -117,6 +117,10 @@ Depth comes from dark tonal surfaces, lightly outlined page material, the physic
 
 The header is opaque ink, not default glass. Links have a readable hover, active state, and a 2.75rem mobile minimum height. The directory uses typographic rows with descriptions and an outbound arrow; shelf spines are the homepage's more tactile route map. Keyboard focus has a 3px `--foil-cyan` outline with offset. The skip link appears on focus.
 
+### Home bookcase
+
+The homepage continues the warm room into one bookcase with binders above and slab collections below. Volume I and Touchstones are fixed face-out covers chosen in `data/exhibition.yaml`; the remaining binders read as distinct spines, and slab collections read as stacks with no more than ten drawn cases and their true count on the paper tag. Holding carries Trade as a separate ribbon-tab link, never as another book. On phones each shelf remains upright and scrolls sideways with scroll snap, a visible swipe hint, keyboard focus, and the same destinations.
+
 ### Binder leaves and controls
 
 Desktop shows paired physical-sequence leaves; mobile shows one. Pocket grids reflect their actual manifest geometry (3×3 or Emolga 2×2). The arrow control is a 2.75rem circular light surface, clearly separate from card imagery; the current leaf is announced to assistive technology. The inspector is a temporary detailed view with Escape, previous/next, focus restoration, source attribution, image classification and placement context. Keep uncertain states in source records and inspector while checks remain unresolved, not as grounds to invent exact images.
@@ -131,7 +135,7 @@ Slab photographs use a dedicated two-column desktop wall and one-column mobile w
 
 ### States and motion
 
-Use `--ease-out-expo` and `--ease-out-quart` for small hover/position feedback, not bouncing or layout-property animation. Keep `prefers-reduced-motion` effective. Controls have default, hover, focus, disabled and missing-image treatments where applicable. Local reviewed media is required; no visitor-side third-party card-image fetches.
+Use `--ease-out-expo` and `--ease-out-quart` for small hover/position feedback, not bouncing or layout-property animation. Bookcase hover movement is transform-only and returns to the resting pose under `prefers-reduced-motion`. Controls have default, hover, focus, disabled and missing-image treatments where applicable. Local reviewed media is required; no visitor-side third-party card-image fetches.
 
 ## 6. Do's and Don'ts
 

@@ -14,17 +14,35 @@
   <div class="room-bookcase">
     <div class="room-bookcase-intro">
       <h2>On the shelves</h2>
-      <p>Each collection opens a different way of looking.</p>
+      <p>Spines for the shelf, one cover turned out to say what is inside.</p>
     </div>
-    {{ range .Site.Data.exhibition.groups }}
-      <section class="room-shelf" aria-label="{{ .title }}">
-        <h3>{{ .title }}</h3>
-        <div class="room-shelf-books">
-          {{ range .collections }}{{ partial "exhibition-entry.html" (dict "item" . "variant" "shelf") }}{{ end }}
-        </div>
-      </section>
-    {{ end }}
-    <a class="room-watchlist" href="{{ "guides/shopping/" | relURL }}" aria-label="Current Watchlist: cards I am looking for">Current Watchlist <span aria-hidden="true">↗</span></a>
+    <div class="room-bookcase-case">
+      {{ range $shelf := slice "binders" "slabs" }}
+        {{ $shelfLabel := cond (eq $shelf "binders") "Binders" "Slabs" }}
+        <section class="room-shelf room-shelf--{{ $shelf }}" data-home-shelf="{{ $shelf }}" aria-label="{{ $shelfLabel }} shelf">
+          <div class="room-shelf-scroller" role="region" tabindex="0" aria-label="{{ $shelfLabel }} shelf; scroll horizontally to browse">
+            <div class="room-shelf-row">
+              {{ range $.Site.Data.exhibition.groups }}
+                {{ if eq .shelf $shelf }}
+                  {{ range .collections }}
+                    {{ if not .shelf_hidden }}{{ partial "home-shelf-item.html" (dict "item" . "variant" (cond (eq $shelf "binders") "binder" "slab")) }}{{ end }}
+                  {{ end }}
+                {{ end }}
+              {{ end }}
+              {{ if eq $shelf "binders" }}
+                <a class="room-watchlist" href="{{ "guides/shopping/" | relURL }}" aria-label="Current Watchlist: cards I am looking for">
+                  Current watchlist
+                  <small>Cards I am still looking for <span aria-hidden="true">↗</span></small>
+                </a>
+              {{ end }}
+            </div>
+          </div>
+          <div class="room-shelf-lip" aria-hidden="true"></div>
+          <div class="room-shelf-label"><span>{{ $shelfLabel }}</span></div>
+        </section>
+      {{ end }}
+    </div>
+    <p class="room-shelf-swipe">Swipe the shelf <span aria-hidden="true">→</span></p>
   </div>
   {{ partial "card-inspector.html" (dict "id" "home") }}
 </section>

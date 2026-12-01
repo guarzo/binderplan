@@ -1,10 +1,10 @@
 """Rendered-contract checks for the exhibition entry points."""
 
-from html.parser import HTMLParser
-from pathlib import Path
 import re
 import shutil
 import subprocess
+from html.parser import HTMLParser
+from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
 import pytest
@@ -77,6 +77,58 @@ def test_home_shelf_links_holding_and_digital_trade_page(site):
     assert any("/philosophy/" in href for href in links.hrefs if href)
 
 
+def test_home_uses_two_bookshop_shelves_with_approved_faceouts(site):
+    html = (site / "index.html").read_text()
+
+    assert len(re.findall(r'data-home-shelf="', html)) == 2
+    assert 'data-home-shelf="binders" aria-label="Binders shelf"' in html
+    assert 'data-home-shelf="slabs" aria-label="Slabs shelf"' in html
+    assert html.count('data-home-faceout="true"') == 2
+    faceout_links = re.findall(r'<(?:a|span) class="[^"]*room-shelf-faceout[^"]*"[^>]*data-home-faceout="true"[^>]*>', html)
+    assert len(faceout_links) == 2
+    assert all("room-shelf-entry--binder" not in link for link in faceout_links)
+    assert re.search(r'data-home-faceout="true"[^>]*href="/gallery/volume-1/"[^>]*>.*audino-01', html, re.DOTALL)
+    assert re.search(r'data-home-faceout="true"[^>]*href="/gallery/touchstones/"[^>]*>.*touchstone_celebi_gold_star', html, re.DOTALL)
+    stack_markup = re.findall(r'<a class="[^"]*room-slab-stack[^"]*"[^>]*data-shelf-count="(\d+)"[^>]*>(.*?)</a>', html, re.DOTALL)
+    assert stack_markup
+    for true_count, stack in stack_markup:
+        assert stack.count('class="room-slab-case"') == min(int(true_count), 10)
+    assert 'data-shelf-count="15"' in html
+    assert 'data-shelf-target="5"' in html
+    assert 'Swipe the shelf' in html
+
+
+def test_home_shelf_keeps_trade_as_a_sibling_ribbon_and_labels_links_horizontally(site):
+    html = (site / "index.html").read_text()
+
+    assert 'class="room-shelf-holding"' in html
+    assert re.search(r'class="room-shelf-holding"[^>]*>.*href="/gallery/holding/"[^>]*>.*</a>\s*<a[^>]*href="/gallery/holding/#leaf-trade"[^>]*>.*room-shelf-trade-ribbon-shape', html, re.DOTALL)
+    shelf_links = re.findall(r'<a class="[^"]*room-shelf-entry[^"]*"[^>]*>', html)
+    assert shelf_links
+    assert all("aria-label=" in link for link in shelf_links)
+    assert all("writing-mode" not in link for link in shelf_links)
+
+
+def test_home_slab_counts_reconcile_with_owned_gallery_images():
+    exhibition = yaml.safe_load((ROOT / "data" / "exhibition.yaml").read_text())
+    slab_items = {
+        item["slug"]: item
+        for group in exhibition["groups"]
+        if group["shelf"] == "slabs"
+        for item in group["collections"]
+        if not item.get("shelf_hidden")
+    }
+
+    for slug, item in slab_items.items():
+        markdown = (ROOT / "content" / "gallery" / slug / "_index.md").read_text()
+        owned = markdown.split('data-slab-wanted', 1)[0]
+        owned_images = re.findall(r'<img src="\.\./\.\./images/slabs/', owned)
+        assert item["shelf_count"] == len(owned_images), slug
+
+    masaki = slab_items["masaki"]
+    assert masaki["shelf_target"] == 5
+
+
 def test_gallery_directory_links_holding_and_digital_trade_page(site):
     html = (site / "gallery" / "index.html").read_text()
     links = Links()
@@ -101,7 +153,7 @@ def render_with_volume(tmp_path, volume_id, change):
     output = tmp_path / "public"
     result = subprocess.run(
         ["hugo", "--config", f"hugo.toml,{override}", "--destination", str(output)],
-        cwd=ROOT, text=True, capture_output=True,
+        cwd=ROOT, text=True, capture_output=True, check=False,
     )
     return result, output
 
@@ -130,11 +182,15 @@ def test_draft_volume_is_not_a_link_on_home_or_directory(tmp_path):
     result, output = render_with_volume(tmp_path, "volume-2", lambda manifest: manifest.update(publication_status="draft"))
     assert result.returncode == 0, result.stderr
     for path in (output / "index.html", output / "gallery" / "index.html"):
+        html = path.read_text()
         links = Links()
-        links.feed(path.read_text())
+        links.feed(html)
         assert not any("/gallery/volume-2/" in href for href in links.hrefs if href)
-        assert "Volume II" in path.read_text() and "In progress" in path.read_text()
-        assert 'exhibition-entry--volume exhibition-entry--pending' in path.read_text()
+        assert "Volume II" in html and "In progress" in html
+        assert "exhibition-entry--pending" in html
+    home_html = (output / "index.html").read_text()
+    assert 'data-home-shelf="binders"' in home_html
+    assert re.search(r'<span class="[^"]*room-shelf-entry--pending[^"]*"[^>]*aria-label="Volume II, in progress"', home_html)
 
 
 def test_trainer_gallery_is_the_public_digital_binder(site):

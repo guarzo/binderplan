@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-09-25T18:31:33.720480+00:00",
+  "generatedAt": "2026-12-01T00:00:00+00:00",
   "title": "Design System: Pokémon Art Collection",
   "extensions": {
     "colorMeta": {
@@ -330,6 +330,14 @@
   },
   "components": [
     {
+      "name": "Home bookcase shelf",
+      "kind": "nav",
+      "refersTo": "home-bookcase",
+      "description": "Two lamplit shelves with fixed face-outs, upright binders, slab stacks, and a Trade ribbon attached to Holding",
+      "html": "<section class=\"ds-home-shelf\" aria-label=\"Binders shelf\"><div class=\"ds-home-shelf-row\"><a href=\"#\">Volume I</a><a href=\"#\">Holding</a></div></section>",
+      "css": ".ds-home-shelf { overflow-x:auto; scroll-snap-type:x proximity; border-inline:.8rem solid var(--room-wood); background:var(--room-wall); } .ds-home-shelf-row { display:flex; align-items:flex-end; gap:.8rem; }"
+    },
+    {
       "name": "Directory entry",
       "kind": "nav",
       "refersTo": "directory-entry",
@@ -372,7 +380,7 @@
   ],
   "narrative": {
     "northStar": "A quiet exhibition under lamplight",
-    "overview": "**Creative North Star: \"A quiet exhibition under lamplight\"**\n\nThe site is a personal, low-glare place to linger with art. The homepage frames actual collection cards on a dim wall and places volumes and collections on tactile shelves; the directory is a quieter finding aid. Both paths lead toward the artwork, never a dashboard of metrics. The published site and `PRODUCT.md` are the authority if this descriptive document drifts.\n\n**Key Characteristics:** image-first; warm but restrained; navigable like a book; visibly distinct treatment for photographed slabs versus reconstructed binder leaves; factual provenance and physical uncertainty available without pretending a catalogue image is an in-hand check.\n\nThe main layout is not an identical grid of cards. Homepage frames, shelf spines, directory rows, two-leaf desktop spreads, single-leaf mobile pages, and whole-slab viewing have different purposes. Do not force slabs into pockets or fabricate physical locations for the Trainer PDF-order sequence or top-loaded Trade cards.",
+    "overview": "**Creative North Star: \"A quiet exhibition under lamplight\"**\n\nThe site is a personal, low-glare place to linger with art. The homepage frames actual collection cards on a dim wall and places volumes and collections in one tactile two-shelf bookcase; the directory is a quieter finding aid. Both paths lead toward the artwork, never a dashboard of metrics. The published site and `PRODUCT.md` are the authority if this descriptive document drifts.\n\n**Key Characteristics:** image-first; warm but restrained; navigable like a book; visibly distinct treatment for photographed slabs versus reconstructed binder leaves; factual provenance and physical uncertainty available without pretending a catalogue image is an in-hand check.\n\nThe main layout is not an identical grid of cards. Homepage frames, a two-shelf bookcase, directory rows, two-leaf desktop spreads, single-leaf mobile pages, and whole-slab viewing have different purposes. Do not force slabs into pockets or fabricate physical locations for the Trainer PDF-order sequence or top-loaded Trade cards.",
     "keyCharacteristics": [
       "image-first",
       "warm but restrained",
