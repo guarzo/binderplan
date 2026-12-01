@@ -78,6 +78,13 @@ def test_rendered_checklist_groups_pictured_cards_by_binder_page():
     assert "![Porygon-Z Lv.X](../assets/images/holding/holding-p01-01.webp){ width=16mm }" in markdown
     assert "Unknown:" in markdown
     assert "Answer:" in markdown
+    rows = [line for line in markdown.splitlines() if line.startswith("| ![")]
+    for row in rows:
+        page_labels = [label for label in ("PAGE: Leaf 1", "PAGE: Leaf 2", "PAGE: Leaf 3", "PAGE: Leaf 4") if label in row]
+        assert len(page_labels) <= 1
+    duplicate_section = markdown.split("## Possible duplicate-printing pairs", 1)[1]
+    assert "<br>" not in duplicate_section
+    assert "\\newline" in duplicate_section
 
 
 def test_ci_rejects_stale_owner_checklist():

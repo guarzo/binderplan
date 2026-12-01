@@ -185,7 +185,6 @@ def render_checklist(items: list[dict], pairs: list[dict]) -> str:
                 "| Card | Unknown / answer | Card | Unknown / answer |",
                 "|:--:|:--|:--:|:--|",
             ))
-            collection_cells = []
             for page, page_entries in page_groups.items():
                 cells = []
                 for item in page_entries:
@@ -206,11 +205,10 @@ def render_checklist(items: list[dict], pairs: list[dict]) -> str:
                 if cells:
                     image, details = cells[0]
                     cells[0] = (image, f"PAGE: {page} \\newline {details}")
-                collection_cells.extend(cells)
-            for index in range(0, len(collection_cells), 2):
-                row = list(collection_cells[index:index + 2])
-                row.extend([("", "")] * (2 - len(row)))
-                lines.append("| " + " | ".join(part for cell in row for part in cell) + " |")
+                for index in range(0, len(cells), 2):
+                    row = list(cells[index:index + 2])
+                    row.extend([("", "")] * (2 - len(row)))
+                    lines.append("| " + " | ".join(part for cell in row for part in cell) + " |")
             lines.append("")
     lines.extend((
         f"## Possible duplicate-printing pairs ({len(pairs)})",
@@ -229,9 +227,9 @@ def render_checklist(items: list[dict], pairs: list[dict]) -> str:
         lines.append(
             f"| ![{left}](../{left_image}){{ width=16mm }} "
             f"| ![{right}](../{right_image}){{ width=16mm }} "
-            f"| English: **{pair['english_name']}** · Number: {pair['number']}<br>"
-            f"`{left}` / `{right}`<br>"
-            f"- [ ] Compare both physical copies, printing, ownership, and placement.<br>"
+            f"| English: **{pair['english_name']}** · Number: {pair['number']} \\newline "
+            f"`{left}` / `{right}` \\newline "
+            f"- [ ] Compare both physical copies, printing, ownership, and placement. \\newline "
             f"Answer: ________________________________________________ |"
         )
     return "\n".join(lines).rstrip() + "\n"
