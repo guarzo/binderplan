@@ -69,6 +69,17 @@ def test_scan_and_exact_image_matches_leave_the_review_queue():
     assert holding_exact.isdisjoint(items)
 
 
+def test_rendered_checklist_groups_pictured_cards_by_binder_page():
+    items = validation_checklist.collect_review_items(ROOT)
+    markdown = validation_checklist.render_checklist(items, validation_checklist.collect_duplicate_candidates(ROOT))
+    assert all(item["image_path"] and Path(item["image_path"]).is_file() for item in items)
+    assert "PAGE: Leaf 1 \\newline" in markdown
+    assert "PAGE: Photographed page 7133 \\newline" in markdown
+    assert "![Porygon-Z Lv.X](../assets/images/holding/holding-p01-01.webp){ width=16mm }" in markdown
+    assert "Unknown:" in markdown
+    assert "Answer:" in markdown
+
+
 def test_ci_rejects_stale_owner_checklist():
     workflow = (ROOT / ".github/workflows/hugo.yml").read_text()
     assert "python scripts/validation_checklist.py --check" in workflow
@@ -82,9 +93,13 @@ def test_checklist_is_complete_deduplicated_and_generated_from_live_records():
     pairs = validation_checklist.collect_duplicate_candidates(ROOT)
     assert len(pairs) == 7
     assert ("emolga-01", "emolga-31") in [pair["ids"] for pair in pairs]
+    assert all(len(pair["image_paths"]) == 2 for pair in pairs)
+    assert all(Path(path).is_file() for pair in pairs for path in pair["image_paths"])
     expected = validation_checklist.render_checklist(items, pairs)
-    assert expected.count("- [ ] ") == len(items) + len(pairs)
-    assert "English: **Bulbasaur**" in expected
+    assert expected.count("![") == len(items) + (2 * len(pairs))
+    assert expected.count("- [ ] ") == len(pairs)
+    assert all(f"`{item['id']}`" in expected for item in items)
+    assert "Bulbasaur · Printed:" in expected
     assert "Printed: フシギダネ" in expected
     assert "Number: No.001" in expected
     assert "Number: 93/130 (recorded label; verify)" in expected
