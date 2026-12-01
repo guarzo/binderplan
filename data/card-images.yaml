@@ -103,17 +103,15 @@ cards:
     provider: evidence-crop
     source_path: docs/evidence/2026-09-22/owner-supplied-card-images/bulbasaur-corocoro.webp
   bulbasaur-03:
-    provider: doubleholo
-    upstream_id: '3029'
-    usage_basis: Owner-authorized DoubleHolo card catalog image.
     classification: exact
     asset_path: assets/images/cards/bulbasaur-03.webp
     reviewed: true
-    reviewed_on: '2026-09-23'
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/3029/primary.webp
-    note: '2026-09-23 finish inspection: curator-approved DoubleHolo 3029 selected
-      over same-score 3088 Reverse Holo; archived leaf and TCGdex ecard1-95 show the
-      non-reverse Expedition 95 printing.'
+    reviewed_on: '2026-12-01'
+    provider: tcgdex
+    upstream_id: ecard1-95
+    source_url: https://assets.tcgdex.net/en/ecard/ecard1/95/high.webp
+    note: Higher-resolution Expedition 95/165 image visually matches the archived
+      owned printing and the previously approved non-reverse DoubleHolo image.
   celebi-01:
     provider: tcgdex
     upstream_id: neo3-16
@@ -445,10 +443,11 @@ cards:
     classification: exact
     asset_path: assets/images/cards/emolga-07.webp
     reviewed: true
-    reviewed_on: '2026-11-30'
+    reviewed_on: '2026-12-01'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/11522/primary.webp
-    note: Published page photo visibly matches the patterned Next Destinies reverse-holo
-      catalogue image.
+    note: Local derivative removes the black side framing from the previously reviewed
+      patterned Next Destinies 49/99 image; card artwork and printing are unchanged
+      (source crop box [48, 0, 399, 500]).
   emolga-08:
     provider: doubleholo
     upstream_id: '76599'
@@ -1009,11 +1008,10 @@ cards:
     classification: exact
     asset_path: assets/images/cards/golem-02.webp
     reviewed: true
-    reviewed_on: '2026-09-22'
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/46001/small.webp
-    note: DoubleHolo 46001 primary image returned 404 during approval; approved candidate
-      0 asset uses the same DoubleHolo record small image URL after visual variant
-      check against the archived leaf.
+    reviewed_on: '2026-12-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/46001/large.webp
+    note: Higher-resolution large DoubleHolo 46001 image visually matches the archived
+      Japanese 048/080 printing.
   greavard-01:
     provider: tcgdex
     upstream_id: sv01-214
