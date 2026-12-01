@@ -28,7 +28,7 @@ The column is left as recorded rather than rewritten: `first_seen` is provenance
 
 **Validate with:** `python scripts/check-registry.py docs/card-registry.md`
 
-**Confidence scope for Emolga masterset:** `photo` means the published photo and catalogue comparison support the recorded set/number identity; it does not mean the card was checked in hand, authenticated, or identified to a particular holographic variant or finish. `uncertain` remains for entries whose product or set identity is unresolved. No exact scans have been approved.
+**Confidence scope for Emolga masterset:** `photo` means the published photo and catalogue comparison support the recorded set/number identity; it does not mean the card was checked in hand, authenticated, or identified to a particular holographic variant or finish. `uncertain` remains for entries whose product or set identity is unresolved. Some catalogue images have been visually approved as `exact` printing matches from the published scans; `proxy` and `photo-crop` records preserve cases where the visible finish or product identity remains ambiguous.
 
 **2026-09-20 verification scope.** The owner checked the character and printed number for the 20 in-binder entries on the [completed checklist](evidence/2026-09-20/validation/completed-checklist.pdf), not their set names. Those ticks do not upgrade printing confidence. Bulbasaur's `Corocoro Promo` set was supplied separately; the explicit Umbreon, Latios and Dratini corrections are recorded below. See the [evidence notes](evidence/2026-09-20/README.md) for the checked IDs and limitations.
 
