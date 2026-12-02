@@ -1,9 +1,9 @@
 baseURL = 'https://collection.dpao.la/'
 languageCode = 'en-us'
-title = 'Pokemon Art Collection'
+title = 'Pokémon Art Collection'
 
 [params]
-  description = 'A Pokemon card collection built around art, emotion, and one very specific Emolga obsession.'
+  description = 'A Pokémon card collection built around art, emotion, and one very specific Emolga obsession.'
   author = ''
 
 [markup]

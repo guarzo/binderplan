@@ -28,16 +28,18 @@
 {{ $display := $printed }}
 {{ if ne $card.language "EN" }}{{ $display = printf "%s · %s" $card.species $printed }}{{ end }}
 {{ $attribution := $image.source_url }}
+{{ $cardSet := replace $card.set "Pokemon" "Pokémon" }}
+{{ $imageNote := replace $image.note "Pokemon" "Pokémon" }}
 <button class="exhibit-frame" type="button" disabled data-card-inspector-trigger
         data-card-id="{{ $id }}" data-card-name="{{ $display }}"
         data-card-english-name="{{ $card.species }}" data-card-printed-name="{{ if ne $card.language "EN" }}{{ $printed }}{{ end }}"
         data-card-language="{{ $card.language }}"
-        data-card-set="{{ $card.set }}" data-card-number="{{ $card.number }}"
+        data-card-set="{{ $cardSet }}" data-card-number="{{ $card.number }}"
         data-leaf-theme="{{ $location.Get "theme" }}" data-pocket-position="{{ $location.Get "position" }}"
         data-inspector-collection="{{ $location.Get "collection" }}"
         data-inspector-location="{{ $location.Get "theme" }} · pocket {{ $location.Get "position" }}"
         data-classification="{{ $image.classification }}" data-image-provenance="{{ $image.provider | default "No source recorded" }}"
-        data-image-source="{{ $attribution }}" data-image-note="{{ $image.note }}"
+        data-image-source="{{ $attribution }}" data-image-note="{{ $imageNote }}"
         data-placement-status="{{ ($location.Get "placement").status }}"
         data-placement-observed-card-id="{{ ($location.Get "placement").observed_card_id }}"
         data-placement-physical-state="{{ if ($location.Get "placement").physical_state_unknown }}unknown{{ end }}"

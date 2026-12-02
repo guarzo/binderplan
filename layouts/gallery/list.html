@@ -1,17 +1,18 @@
 {{ define "main" }}
+{{ $preserveVisitorCopy := eq .RelPermalink "/guides/volume-2-refinement/" }}
 {{ $stageTitleBinder := in (slice "volume-1" "volume-2" "stamped-cards") .Params.binder }}
 {{ $foldVolumeIntro := in (slice "volume-1" "volume-2") .Params.binder }}
 <article class="gallery-page{{ if .Params.slab }} gallery-page--slab{{ end }}{{ if $stageTitleBinder }} gallery-page--binder-title-stage{{ end }}">
   <header class="single-header">
-    <h1>{{ .Title }}</h1>
-    {{ with .Description }}<p class="description">{{ . }}</p>{{ end }}
+    <h1>{{ partial "visitor-copy.html" (dict "text" .Title "preserve" $preserveVisitorCopy) }}</h1>
+    {{ with .Description }}<p class="description">{{ partial "visitor-copy.html" (dict "text" . "preserve" $preserveVisitorCopy) }}</p>{{ end }}
   </header>
 
   {{ if .Params.binder }}
     {{ if not $stageTitleBinder }}
       {{ with .Content }}
         <div class="gallery-content binder-intro">
-          {{ . }}
+          {{ partial "visitor-copy.html" (dict "text" . "preserve" $preserveVisitorCopy "html" true) }}
         </div>
       {{ end }}
     {{ end }}
@@ -19,13 +20,13 @@
     {{ if and (not $foldVolumeIntro) $stageTitleBinder }}
       {{ with .Content }}
         <div class="gallery-content binder-afterword">
-          {{ . }}
+          {{ partial "visitor-copy.html" (dict "text" . "preserve" $preserveVisitorCopy "html" true) }}
         </div>
       {{ end }}
     {{ end }}
   {{ else }}
     <div class="gallery-content">
-      {{ .Content }}
+      {{ partial "visitor-copy.html" (dict "text" .Content "preserve" $preserveVisitorCopy "html" true) }}
     </div>
   {{ end }}
   {{ if .Params.slab }}

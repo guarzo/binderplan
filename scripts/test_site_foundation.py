@@ -106,6 +106,36 @@ def test_home_uses_two_bookshop_shelves_with_approved_faceouts(site):
     assert 'Swipe the shelf' in html
 
 
+def test_home_and_approach_present_the_small_polish_contracts(site):
+    home = (site / "index.html").read_text()
+    assert "Why these pages belong together: each is built around a shared mood, story, or visual connection." in home
+
+    approach = (site / "philosophy" / "index.html").read_text()
+    for route in ("themes", "narrative-flow", "grading"):
+        assert approach.count(f'/philosophy/{route}/"') == 1
+    assert 'class="approach-card-pair"' in approach
+    assert re.findall(r'class="approach-card-pair"[^>]*>.*?<img', approach, re.DOTALL)
+    assert approach.count('data-approach-card-pair-image') == 2
+    assert 'class="list-items approach-links"' in approach
+
+
+def test_live_public_copy_uses_consistent_spelling_and_no_em_dashes(site):
+    excluded = {"gallery/holding/index.html", "guides/volume-2-refinement/index.html"}
+    for page in site.rglob("index.html"):
+        relative = page.relative_to(site).as_posix()
+        if relative in excluded:
+            continue
+        html = page.read_text()
+        assert "Pokemon" not in html, relative
+        assert "—" not in html, relative
+
+
+def test_non_holding_binders_hide_repeated_leaf_eyebrows(site):
+    for route in ("volume-1", "volume-2", "waifu", "stamped-cards", "emolga-masterset"):
+        html = (site / "gallery" / route / "index.html").read_text()
+        assert 'data-binder-stage-title="true"' in html, route
+
+
 def test_home_shelf_keeps_trade_as_a_sibling_ribbon_and_labels_links_horizontally(site):
     html = (site / "index.html").read_text()
 

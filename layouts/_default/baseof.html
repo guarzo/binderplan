@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  {{ $preserveVisitorCopy := eq .RelPermalink "/guides/volume-2-refinement/" }}
+  <title>{{ if .IsHome }}{{ partial "visitor-copy.html" (dict "text" .Site.Title "preserve" $preserveVisitorCopy) }}{{ else }}{{ partial "visitor-copy.html" (dict "text" .Title "preserve" $preserveVisitorCopy) }} | {{ partial "visitor-copy.html" (dict "text" .Site.Title "preserve" $preserveVisitorCopy) }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ partial "visitor-copy.html" (dict "text" . "preserve" $preserveVisitorCopy) }}{{ else }}{{ partial "visitor-copy.html" (dict "text" .Site.Params.description "preserve" $preserveVisitorCopy) }}{{ end }}">
   {{ partial "head.html" . }}
 </head>
 <body>
