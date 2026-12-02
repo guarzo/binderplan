@@ -13,9 +13,9 @@ SLABS = STATIC / "images" / "slabs"
 
 EXPECTED_COUNTS = {
     "definitive-pokemon": 3,
-    "touchstones": 7,
-    "personal-significance": 15,
-    "chinese-exclusives": 6,
+    "touchstones": 11,
+    "personal-significance": 17,
+    "chinese-exclusives": 7,
     "masaki": 5,
 }
 

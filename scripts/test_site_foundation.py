@@ -101,7 +101,7 @@ def test_home_uses_two_bookshop_shelves_with_approved_faceouts(site):
     assert stack_markup
     for true_count, stack in stack_markup:
         assert stack.count('class="room-slab-case"') == min(int(true_count), 10)
-    assert 'data-shelf-count="15"' in html
+    assert 'data-shelf-count="17"' in html
     assert 'data-shelf-target="5"' in html
     assert 'Swipe the shelf' in html
 
