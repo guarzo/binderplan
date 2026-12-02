@@ -74,20 +74,37 @@ def test_only_five_top_loaders_are_marked_actively_available(builds):
     parsed.feed(html)
     assert all(button.get("data-available") != "true" for button in parsed.buttons)
     assert all(card.get("data-available") == "true" for card in parsed.trade_cards)
-    assert html.count("<span>Trade · actively available</span>") == 5
-    assert "Still owned" in html
+    assert html.count("<span>Available for trade</span>") == 5
+    assert "Five cards, still owned" in html
     assert "for sale" not in html.lower()
     assert "price" not in html.lower()
 
 
-def test_trade_cards_expose_their_existing_image_evidence(builds):
+def test_trade_cards_expose_their_existing_image_evidence_in_the_inspector(builds):
     html = (builds["production"] / "gallery" / "holding" / "index.html").read_text()
     piplup = re.search(r'<figure[^>]*data-holding-trade-card="holding-p09-09"[^>]*>.*?</figure>', html, re.S)
     yveltal = re.search(r'<figure[^>]*data-holding-trade-card="holding-p10-07"[^>]*>.*?</figure>', html, re.S)
     assert piplup is not None and yveltal is not None
+    assert "data-card-inspector-trigger" in piplup.group()
     assert "Red sparkle in the owned illustration" in piplup.group()
     assert "IMG_7147.HEIC" in piplup.group()
     assert "doubleholo 28073" in yveltal.group()
+    assert "holding-trade-evidence" not in piplup.group()
+    assert "holding-trade-evidence" not in yveltal.group()
+
+
+def test_holding_leads_with_people_facing_copy_and_compact_page_links(builds):
+    html = (builds["production"] / "gallery" / "holding" / "index.html").read_text()
+    assert "The cards still in the box, photographed page by page. Five are up for trade." in html
+    assert "<summary>About these photographs</summary>" in html
+    assert "<h2>Page 1</h2>" in html
+    assert "<h2>Page 14</h2>" in html
+    assert ">Page 1</a>" in html
+    assert ">Page 14</a>" in html
+    assert ">Trade</a>" in html
+    assert '<h2>Holding</h2>' not in html
+    assert "Still owned · top loader ·" not in html
+    assert "photographed in page 7133 pocket" not in html
 
 
 def test_page_navigation_and_images_are_local(builds):
