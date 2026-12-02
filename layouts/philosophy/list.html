@@ -1,0 +1,42 @@
+{{ define "main" }}
+<section class="list approach-page">
+  <header class="list-header">
+    <h1>{{ partial "visitor-copy.html" (dict "text" .Title "preserve" false) }}</h1>
+    {{ with .Description }}<p class="description">{{ partial "visitor-copy.html" (dict "text" . "preserve" false) }}</p>{{ end }}
+  </header>
+
+  <div class="list-content">
+    {{ partial "visitor-copy.html" (dict "text" .Content "preserve" false "html" true) }}
+  </div>
+
+  <figure class="approach-card-pair">
+    {{ $cards := index .Site.Data.generated "card-registry" }}
+    {{ $images := index .Site.Data "card-images" }}
+    {{ range $id := slice "sandshrew-01" "noibat-01" }}
+      {{ $card := index $cards $id }}
+      {{ if not $card }}{{ errorf "Approach card pair %q has no registry identity" $id }}{{ end }}
+      {{ $image := index $images.cards $id }}
+      {{ if not $image }}{{ errorf "Approach card pair %q has no reviewed image" $id }}{{ end }}
+      {{ $source := resources.Get (strings.TrimPrefix "assets/" $image.asset_path) }}
+      {{ if not $source }}{{ errorf "Approach card pair %q has no image asset" $id }}{{ end }}
+      {{ $thumb := $source }}{{ if gt $source.Width 420 }}{{ $thumb = $source.Resize "420x webp q82" }}{{ end }}
+      <div class="approach-card-pair-image">
+        <img data-approach-card-pair-image src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $card.species }} card from the Calm in Nature page" loading="lazy">
+        <span>{{ $card.species }}</span>
+      </div>
+    {{ end }}
+    <figcaption>Sandshrew and Noibat, side by side on the Calm in Nature page.</figcaption>
+  </figure>
+
+  <ul class="list-items approach-links">
+    {{ range .Pages }}
+      <li class="list-item">
+        <a href="{{ .Permalink }}">
+          <h2>{{ partial "visitor-copy.html" (dict "text" .Title "preserve" false) }}</h2>
+          {{ with .Description }}<p>{{ partial "visitor-copy.html" (dict "text" . "preserve" false) }}</p>{{ end }}
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

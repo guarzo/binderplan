@@ -1,12 +1,13 @@
 {{ define "main" }}
+{{ $preserveVisitorCopy := eq .RelPermalink "/guides/volume-2-refinement/" }}
 <article class="single">
   <header class="single-header">
-    <h1>{{ .Title }}</h1>
-    {{ with .Description }}<p class="description">{{ . }}</p>{{ end }}
+    <h1>{{ partial "visitor-copy.html" (dict "text" .Title "preserve" $preserveVisitorCopy) }}</h1>
+    {{ with .Description }}<p class="description">{{ partial "visitor-copy.html" (dict "text" . "preserve" $preserveVisitorCopy) }}</p>{{ end }}
   </header>
 
   <div class="single-content">
-    {{ .Content }}
+    {{ partial "visitor-copy.html" (dict "text" .Content "preserve" $preserveVisitorCopy "html" true) }}
   </div>
 </article>
 {{ end }}

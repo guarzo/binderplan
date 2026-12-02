@@ -1,0 +1,7 @@
+{{ $copy := .text }}
+{{ if not .preserve }}
+  {{ $copy = replace $copy "Pokemon" "Pokémon" }}
+  {{ $copy = replace $copy " — " ": " }}
+  {{ $copy = replace $copy "—" "," }}
+{{ end }}
+{{ if .html }}{{ $copy | safeHTML }}{{ else }}{{ $copy }}{{ end }}

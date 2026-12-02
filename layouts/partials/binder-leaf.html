@@ -1,23 +1,26 @@
 {{ $leaf := .leaf }}
 {{ if eq $leaf.kind "transition" }}
+  {{ $heading := replace (replace $leaf.heading "Pokemon" "Pokémon") " — " ": " }}
   <section id="leaf-{{ $leaf.id }}" class="binder-leaf binder-transition{{ if .presentationHidden }} binder-transition-source{{ end }}" data-binder-leaf="{{ $leaf.id }}" data-kind="transition" data-binder-physical-leaf="{{ $leaf.physical_leaf }}"{{ if .presentationHidden }} data-binder-transition-source data-binder-navigation="skip" aria-hidden="true"{{ end }}>
-    <h2>{{ $leaf.heading }}</h2>
-    {{ with $leaf.copy }}<p>{{ . }}</p>{{ end }}
+    <h2>{{ $heading }}</h2>
+    {{ with $leaf.copy }}<p>{{ replace (replace . "Pokemon" "Pokémon") " — " ": " }}</p>{{ end }}
   </section>
 {{ else if eq $leaf.kind "cards" }}
   {{ $chapterLabel := "" }}
+  {{ $chapter := replace (replace $leaf.chapter "Pokemon" "Pokémon") " — " ": " }}
+  {{ $theme := replace (replace $leaf.theme "Pokemon" "Pokémon") " — " ": " }}
   {{ with $leaf.chapter_order }}
     {{ $chapterNumber := printf "%d" . }}
     {{ if le . 5 }}{{ $chapterNumber = index (slice "" "I" "II" "III" "IV" "V") . }}{{ end }}
     {{ $chapterLabel = printf "Chapter %s" $chapterNumber }}
   {{ end }}
-  {{ with $leaf.chapter }}{{ $chapterLabel = printf "%s · %s" $chapterLabel . }}{{ end }}
+  {{ with $chapter }}{{ $chapterLabel = printf "%s · %s" $chapterLabel . }}{{ end }}
   <section id="leaf-{{ $leaf.id }}" class="binder-leaf binder-card-leaf" data-binder-leaf="{{ $leaf.id }}" data-kind="cards" data-binder-physical-leaf="{{ $leaf.physical_leaf }}" data-binder-chapter="{{ $chapterLabel }}">
-    {{ if .chapterStart }}<p class="binder-chapter-tab"><span>Chapter {{ .chapterRoman }}</span>{{ $leaf.chapter }}</p>{{ end }}
+    {{ if .chapterStart }}<p class="binder-chapter-tab"><span>Chapter {{ .chapterRoman }}</span>{{ $chapter }}</p>{{ end }}
     <header class="binder-leaf-label">
-      <p>{{ $leaf.chapter }}</p>
-      <h2>{{ $leaf.theme }}</h2>
-      {{ with $leaf.caption }}<p class="binder-leaf-caption">{{ . }}</p>{{ end }}
+      <p>{{ $chapter }}</p>
+      <h2>{{ $theme }}</h2>
+      {{ with $leaf.caption }}<p class="binder-leaf-caption">{{ replace (replace (replace . "Pokemon" "Pokémon") " — " ", ") "—" "," }}</p>{{ end }}
     </header>
     <div class="binder-pockets">
       {{ range $leaf.pockets }}
@@ -36,14 +39,14 @@
                   data-pocket-position="{{ .position }}" data-placeholder-wanted="{{ .wanted_id }}" data-ownership="unowned"
                   data-card-id="wanted-{{ replace .wanted_id "/" "-" }}" data-card-name="Wanted Emolga {{ .wanted_id }}"
                   data-card-english-name="Emolga" data-card-printed-name="エモンガ" data-card-language="JP"
-                  data-card-set="BW-P" data-card-number="{{ .wanted_id }}" data-leaf-theme="{{ $leaf.theme }}"
-                  data-inspector-location="{{ $leaf.theme }} · reference pocket {{ .position }}"
+                  data-card-set="BW-P" data-card-number="{{ .wanted_id }}" data-leaf-theme="{{ $theme }}"
+                  data-inspector-location="{{ $theme }} · reference pocket {{ .position }}"
                   data-classification="proxy" data-image-provenance="Published wanted reference"
                   data-image-source="" data-image-note="Wanted reference only; this card is not owned."
                   data-placement-status="confirmed" data-inspector-placement="Reference print in a photographed pocket; the wanted card is not owned."
                   data-inspector-src="{{ $wantedPath | relURL }}" data-inspector-width="{{ $wantedWidth }}"
                   data-inspector-height="{{ $wantedHeight }}"
-                  aria-label="Inspect {{ .wanted_id }} wanted reference print, {{ $leaf.theme }} pocket {{ .position }}, not owned">
+                  aria-label="Inspect {{ .wanted_id }} wanted reference print, {{ $theme }} pocket {{ .position }}, not owned">
             <span>Reference print<small>{{ .wanted_id }}<br>Not owned</small></span>
           </button>
         {{ else }}
@@ -62,6 +65,8 @@
             {{ errorf "unknown image classification %q for card %q" $classification .card_id }}
           {{ end }}
           {{ $provenance := $mapping.provider }}
+          {{ $cardSet := replace $card.set "Pokemon" "Pokémon" }}
+          {{ $imageNote := replace $mapping.note "Pokemon" "Pokémon" }}
           {{ if not $provenance }}{{ $provenance = "No source recorded" }}{{ end }}
           {{ $sourceAttribution := $mapping.source_url }}
           {{ $inspectorSrc := "" }}
@@ -93,13 +98,13 @@
                   data-card-language="{{ $card.language }}"
                   {{ if eq $.binderID "waifu" }}data-card-identity-confidence="{{ $card.confidence }}"
                   data-card-identity-note="Name from the owner-supplied list; exact physical printing unverified"{{ end }}
-                  data-card-set="{{ $card.set }}"
+                  data-card-set="{{ $cardSet }}"
                   data-card-number="{{ $card.number }}"
-                  data-leaf-theme="{{ $leaf.theme }}" data-inspector-location="{{ $leaf.theme }} · pocket {{ .position }}"
+                  data-leaf-theme="{{ $theme }}" data-inspector-location="{{ $theme }} · pocket {{ .position }}"
                   data-classification="{{ $classification }}"
                   data-image-provenance="{{ $provenance }}"
                   data-image-source="{{ $sourceAttribution }}"
-                  data-image-note="{{ $mapping.note }}"
+                  data-image-note="{{ $imageNote }}"
                   data-placement-status="{{ .placement.status }}"
                   data-placement-observed-card-id="{{ .placement.observed_card_id }}"
                   data-placement-physical-state="{{ if .placement.physical_state_unknown }}unknown{{ end }}"
@@ -132,7 +137,7 @@
                    srcset="{{ $thumb.RelPermalink }} {{ $thumb.Width }}w{{ if and (not $.eager) (ne $large.Width $thumb.Width) }}, {{ $large.RelPermalink }} {{ $large.Width }}w{{ end }}"
                    sizes="(max-width: 860px) 30vw, 180px"
                    width="{{ $thumb.Width }}" height="{{ $thumb.Height }}"
-                   alt="{{ if eq $.binderID "waifu" }}{{ $displayName }}{{ with $card.set }}, {{ . }}{{ end }}{{ with $card.number }} {{ . }}{{ end }}{{ else }}{{ $displayName }}, {{ $card.set }} {{ $card.number }}{{ end }}"
+                   alt="{{ if eq $.binderID "waifu" }}{{ $displayName }}{{ with $cardSet }}, {{ . }}{{ end }}{{ with $card.number }} {{ . }}{{ end }}{{ else }}{{ $displayName }}, {{ $cardSet }} {{ $card.number }}{{ end }}"
                    loading="{{ if $.eager }}eager{{ else }}lazy{{ end }}"
                    {{ if $.eager }}data-initial-binder-image{{ end }}>
             {{ end }}

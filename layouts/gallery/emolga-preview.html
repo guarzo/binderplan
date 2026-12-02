@@ -1,10 +1,10 @@
 {{ define "main" }}
 <article class="gallery-page emolga-preview">
   <header class="single-header">
-    <h1>{{ .Title }}</h1>
-    {{ with .Description }}<p class="description">{{ . }}</p>{{ end }}
+    <h1>{{ partial "visitor-copy.html" (dict "text" .Title "preserve" false) }}</h1>
+    {{ with .Description }}<p class="description">{{ partial "visitor-copy.html" (dict "text" . "preserve" false) }}</p>{{ end }}
   </header>
-  <div class="gallery-content binder-intro">{{ .Content }}</div>
+  <div class="gallery-content binder-intro">{{ partial "visitor-copy.html" (dict "text" .Content "preserve" false "html" true) }}</div>
   <p class="emolga-image-note"><strong>About the images.</strong> Local TCGdex or DoubleHolo images show the catalogued card where available; foil and edition may differ. Six cards retain photo crops where no trustworthy provider image was found. Select a card for its image source and review notes.</p>
   {{ partial "binder.html" . }}
   <section class="emolga-wanted" data-wanted-section aria-labelledby="emolga-wanted-heading">

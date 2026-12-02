@@ -337,7 +337,7 @@ button.binder-pocket:focus-visible {
 
 .emolga-image-note {
   max-width: 68ch;
-  margin: clamp(1.5rem, 3vw, 2.5rem) auto 0;
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
   padding-top: 0.9rem;
   border-top: 1px solid var(--border-faint);
   color: var(--text-muted);
@@ -362,8 +362,9 @@ button.binder-pocket:focus-visible {
 
 .emolga-wanted-pair {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 10rem));
   gap: clamp(1rem, 3vw, 2rem);
+  justify-content: start;
   margin-top: 2rem;
 }
 
@@ -823,7 +824,7 @@ button.binder-pocket:focus-visible {
 }
 
 @media (max-width: 640px) {
-  .emolga-wanted-pair { grid-template-columns: 1fr; }
+  .emolga-wanted-pair { grid-template-columns: repeat(2, minmax(0, 8.75rem)); }
 
   .binder-pockets {
     gap: 0.45rem;

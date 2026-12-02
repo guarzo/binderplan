@@ -51,7 +51,7 @@
 {{ end }}
 
 <div class="binder" data-binder="{{ $binderID }}" data-publication-status="{{ $volume.publication_status }}"
-     {{ if $foldTransitions }}data-binder-stage-title="true"{{ end }}
+     data-binder-stage-title="true"
      data-pocket-rows="{{ $rows }}" data-pocket-columns="{{ $columns }}"
      style="--binder-pocket-columns: {{ $columns }}; --binder-pocket-rows: {{ $rows }}">
   {{ if $uncertain.Get "present" }}
