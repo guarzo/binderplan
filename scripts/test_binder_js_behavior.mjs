@@ -18,12 +18,14 @@ class FakeClassList {
   }
 
   toggle(name, force) {
-    if (force) {
-      this.classes.add(name);
-    } else {
-      this.classes.delete(name);
-    }
+    const enabled = force === undefined ? !this.classes.has(name) : force;
+    if (enabled) this.classes.add(name);
+    else this.classes.delete(name);
+    return enabled;
   }
+
+  add(name) { this.classes.add(name); }
+  remove(name) { this.classes.delete(name); }
 
   contains(name) {
     return this.classes.has(name);
@@ -38,11 +40,17 @@ class FakeElement {
     this.attributes = new Map();
     this.dataset = {};
     this.classList = new FakeClassList();
+    this.style = {
+      values: new Map(),
+      setProperty(name, value) { this.values.set(name, value); },
+    };
     this.listeners = new Map();
     this.textContent = "";
     this.href = "";
 
-    Object.entries(attributes).forEach(([name, value]) => this.setAttribute(name, value));
+    Object.entries(attributes).forEach(([name, value]) => {
+      this.setAttribute(name, value);
+    });
   }
 
   append(...children) {
@@ -76,6 +84,11 @@ class FakeElement {
     return this.attributes.has(name);
   }
 
+  removeAttribute(name) {
+    this.attributes.delete(name);
+    if (name.startsWith("data-")) delete this.dataset[datasetKey(name)];
+  }
+
   addEventListener(type, listener) {
     if (!this.listeners.has(type)) this.listeners.set(type, []);
     this.listeners.get(type).push(listener);
@@ -83,6 +96,7 @@ class FakeElement {
 
   dispatchEvent(event) {
     event.target ??= this;
+    event.preventDefault ??= () => {};
     for (const listener of this.listeners.get(event.type) || []) listener(event);
   }
 
@@ -299,9 +313,10 @@ assert.equal(trainer.afterLocationEvent.hash, "#leaf-v1-04", "Trainer deep links
 // The homepage wall uses the same inspector details without adding binder leaves.
 {
   const document = new FakeDocument();
-  const wall = new FakeElement("section", { "data-home-exhibits": "" });
+  const wall = new FakeElement("section", { "data-home-exhibits": "", "data-binder": "emolga-masterset" });
   const cards = ["Sandshrew", "Audino · タブンネ"].map((cardName) => new FakeElement("button", {
     "data-card-id": cardName,
+    "data-card-inspector-trigger": "",
     "data-card-name": cardName,
     "data-card-english-name": cardName.split(" · ")[0],
     "data-card-printed-name": cardName.includes(" · ") ? "タブンネ" : "",
@@ -312,27 +327,43 @@ assert.equal(trainer.afterLocationEvent.hash, "#leaf-v1-04", "Trainer deep links
     "data-pocket-position": "1",
     "data-classification": "exact",
     "data-image-provenance": "Reviewed image",
+    "data-image-source": "docs/evidence/private/card.webp",
     "data-placement-status": "confirmed",
     "data-sort-status": "Keeper", "data-sort-subsection": "Heritage",
     "data-identity-confidence": "medium",
+    "data-inspector-collection": "Volume II",
     "data-inspector-src": "/images/test.webp",
+    "data-inspector-width": "299",
+    "data-inspector-height": "418",
   }));
+  cards[0].setAttribute("data-card-name", "Dark Emolga");
   const dialog = new FakeElement("dialog", { "data-card-inspector": "" });
   const close = new FakeElement("button", { "data-card-inspector-close": "" });
   const previous = new FakeElement("button", { "data-card-inspector-previous": "" });
   const next = new FakeElement("button", { "data-card-inspector-next": "" });
+  const enlarge = new FakeElement("button", { "data-card-inspector-enlarge": "", "aria-pressed": "false" });
   const image = new FakeElement("img", { "data-card-inspector-image": "" });
+  const stage = new FakeElement("div", { "data-card-inspector-stage": "", tabindex: "0" });
+  const imageError = new FakeElement("p", { "data-card-inspector-error": "", hidden: "" });
+  const imageNote = new FakeElement("figcaption", { "data-card-inspector-image-note": "" });
+  const position = new FakeElement("p", { "data-card-inspector-position": "" });
   const name = new FakeElement("h2", { "data-card-inspector-name": "" });
+  const printedName = new FakeElement("p", { "data-card-inspector-printed-name": "" });
+  const sourceRecord = new FakeElement("div", { "data-card-inspector-source-record": "" });
+  const sourceSummary = new FakeElement("summary");
   const fields = ["language", "set-number", "theme-pocket", "image-classification", "image-source", "image-note", "placement", "sort-status", "identity-confidence"]
     .map((field) => new FakeElement("dd", { "data-card-inspector-field": field }));
   dialog.showModal = () => { dialog.open = true; };
   dialog.close = () => { dialog.open = false; dialog.dispatchEvent({ type: "close" }); };
   image.removeAttribute = (attribute) => image.attributes.delete(attribute);
-  [close, previous, next, ...cards].forEach((element) => {
+  stage.scrollTo = () => {};
+  [close, previous, enlarge, next, stage, sourceSummary, ...cards].forEach((element) => {
     element.focus = () => { document.activeElement = element; };
     element.isConnected = true;
   });
-  dialog.append(close, previous, next, image, name, ...fields);
+  sourceRecord.append(sourceSummary);
+  stage.append(image, imageError);
+  dialog.append(position, close, previous, enlarge, next, stage, imageNote, name, printedName, sourceRecord, ...fields);
   wall.append(...cards, dialog);
   document.append(wall);
   const window = { location: { hash: "" }, matchMedia() { return { matches: false, addEventListener() {} }; }, addEventListener() {} };
@@ -341,17 +372,40 @@ assert.equal(trainer.afterLocationEvent.hash, "#leaf-v1-04", "Trainer deep links
   assert.equal(cards[0].disabled, false, "the wall frames are enabled when inspector JS is ready");
   cards[0].dispatchEvent({ type: "click" });
   assert.equal(dialog.open, true, "a frame opens the shared inspector");
-  assert.equal(name.textContent, "Sandshrew");
-  assert.equal(fields.find((field) => field.dataset.cardInspectorField === "sort-status").textContent, "Keeper · Heritage");
-  assert.equal(fields.find((field) => field.dataset.cardInspectorField === "identity-confidence").textContent, "medium");
+  assert.equal(name.textContent, "Dark Emolga");
+  assert.equal(position.textContent, "Volume II · Calm in Nature · pocket 1");
+  assert.equal(image.dataset.naturalWidth, "299");
+  assert.equal(image.dataset.naturalHeight, "418");
+  assert.equal(imageNote.textContent, "Exact image · shown no larger than its source.");
+  assert.match(fields.find((field) => field.dataset.cardInspectorField === "image-source").textContent, /^The image is classified as exact image\./);
+  assert.doesNotMatch(fields.find((field) => field.dataset.cardInspectorField === "image-source").textContent, /docs\//);
+  assert.equal(fields.find((field) => field.dataset.cardInspectorField === "sort-status").textContent, "Sort decision: Keeper · Heritage.");
+  assert.equal(fields.find((field) => field.dataset.cardInspectorField === "identity-confidence").textContent, "Identity confidence: medium.");
   assert.equal(document.activeElement, close);
   next.dispatchEvent({ type: "click" });
-  assert.equal(name.textContent, "Audino · タブンネ");
-  assert.equal(name.children[0].getAttribute("lang"), "ja");
-  assert.equal(name.children[0].textContent, " · タブンネ");
+  assert.equal(name.textContent, "Audino");
+  assert.equal(printedName.textContent, "タブンネ");
+  assert.equal(printedName.getAttribute("lang"), "ja");
   previous.dispatchEvent({ type: "click" });
-  assert.equal(name.textContent, "Sandshrew");
-  assert.equal(name.children.length, 0, "switching to an English card removes the prior original-script span");
+  assert.equal(name.textContent, "Dark Emolga", "English card names preserve printing-specific identity");
+  assert.equal(printedName.textContent, "", "switching to an English card clears the printed name");
+  enlarge.dispatchEvent({ type: "click" });
+  assert.equal(dialog.classList.contains("is-enlarged"), true);
+  assert.equal(enlarge.getAttribute("aria-pressed"), "true");
+  document.activeElement = close;
+  const backwardsTab = keyboardEvent("Tab", close);
+  backwardsTab.shiftKey = true;
+  dialog.dispatchEvent(backwardsTab);
+  assert.equal(document.activeElement, next, "Shift+Tab wraps to the final enabled dialog action");
   close.dispatchEvent({ type: "click" });
   assert.equal(document.activeElement, cards[0], "closing returns focus to the opening frame");
+  cards[0].setAttribute("data-classification", "proxy");
+  cards[0].setAttribute("data-ownership", "owned");
+  cards[0].dispatchEvent({ type: "click" });
+  assert.equal(imageNote.textContent, "Reference image · not proof of the physical printing.",
+    "owned Emolga cards are not described as wanted");
+  cards[0].setAttribute("data-placeholder-wanted", "025/BW-P");
+  cards[0].dispatchEvent({ type: "click" });
+  assert.equal(imageNote.textContent, "Reference image · wanted print, not owned; finish unverified.",
+    "wanted Emolga references state that the card is not owned");
 }

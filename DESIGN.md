@@ -123,7 +123,7 @@ The homepage continues the warm room into one bookcase with binders above and sl
 
 ### Binder leaves and controls
 
-Desktop shows paired physical-sequence leaves; mobile shows one. Pocket grids reflect their actual manifest geometry (3×3 or Emolga 2×2). The arrow control is a 2.75rem circular light surface, clearly separate from card imagery; the current leaf is announced to assistive technology. The inspector is a temporary detailed view with Escape, previous/next, focus restoration, source attribution, image classification and placement context. Keep uncertain states in source records and inspector while checks remain unresolved, not as grounds to invent exact images.
+Desktop shows paired physical-sequence leaves; mobile shows one. Pocket grids reflect their actual manifest geometry (3×3 or Emolga 2×2). The arrow control is a 2.75rem circular light surface, clearly separate from card imagery; the current leaf is announced to assistive technology. The inspector is a centred, full-focus temporary view with a collection position line, Close / Previous / Enlarge / Next, and focus restoration on Escape. The card name, printed name and plain printing, location, image and placement facts stay visible; source attribution and review notes sit in a sentence-based disclosure. Fit and enlarge modes never display an image larger than its served intrinsic dimensions, and a crop note remains visible when the source is only a photographed crop. Keep uncertain states in source records and inspector while checks remain unresolved, not as grounds to invent exact images.
 
 ### Holding Trade evidence
 

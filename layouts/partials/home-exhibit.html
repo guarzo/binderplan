@@ -18,6 +18,7 @@
         {{ $location.Set "theme" $leaf.theme }}
         {{ $location.Set "position" .position }}
         {{ $location.Set "placement" .placement }}
+        {{ $location.Set "collection" (cond (eq $volume.volume_id "volume-1") "Volume I" "Volume II") }}
       {{ end }}
     {{ end }}
   {{ end }}
@@ -26,19 +27,22 @@
 {{ $printed := $card.card_name }}
 {{ $display := $printed }}
 {{ if ne $card.language "EN" }}{{ $display = printf "%s · %s" $card.species $printed }}{{ end }}
-{{ $attribution := $image.source_url | default $image.source_path }}
-<button class="exhibit-frame" type="button" disabled
+{{ $attribution := $image.source_url }}
+<button class="exhibit-frame" type="button" disabled data-card-inspector-trigger
         data-card-id="{{ $id }}" data-card-name="{{ $display }}"
         data-card-english-name="{{ $card.species }}" data-card-printed-name="{{ if ne $card.language "EN" }}{{ $printed }}{{ end }}"
         data-card-language="{{ $card.language }}"
         data-card-set="{{ $card.set }}" data-card-number="{{ $card.number }}"
         data-leaf-theme="{{ $location.Get "theme" }}" data-pocket-position="{{ $location.Get "position" }}"
+        data-inspector-collection="{{ $location.Get "collection" }}"
+        data-inspector-location="{{ $location.Get "theme" }} · pocket {{ $location.Get "position" }}"
         data-classification="{{ $image.classification }}" data-image-provenance="{{ $image.provider | default "No source recorded" }}"
         data-image-source="{{ $attribution }}" data-image-note="{{ $image.note }}"
         data-placement-status="{{ ($location.Get "placement").status }}"
         data-placement-observed-card-id="{{ ($location.Get "placement").observed_card_id }}"
         data-placement-physical-state="{{ if ($location.Get "placement").physical_state_unknown }}unknown{{ end }}"
-        data-inspector-src="{{ $large.RelPermalink }}"
+        data-inspector-src="{{ $large.RelPermalink }}" data-inspector-width="{{ $large.Width }}"
+        data-inspector-height="{{ $large.Height }}"
         aria-label="Inspect {{ $display }}{{ if eq $image.classification "proxy" }}, reference image{{ end }}{{ if eq ($location.Get "placement").status "pending" }}, placement pending{{ end }}">
   <span class="exhibit-frame-mat"><img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="" loading="{{ if $.eager }}eager{{ else }}lazy{{ end }}"></span>
   <span class="exhibit-frame-label">{{ $card.species }}{{ if ne $card.language "EN" }} <span lang="{{ if eq $card.language "JP" }}ja{{ else if eq $card.language "ZH" }}zh-Hans{{ end }}">{{ $printed }}</span>{{ end }}</span>
