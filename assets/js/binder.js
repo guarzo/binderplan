@@ -132,7 +132,8 @@
       if (!ownsCurrentHash()) return;
       const destination = leavesById.get(leafIdFromHash(window.location.hash));
       index = navigationIndexForLeaf(destination);
-      render(destination && leafIndex.get(destination) === undefined);
+      if (destination && leafIndex.get(destination) === undefined) setHash(index, true);
+      render(false);
     }
 
     if (spreads) {

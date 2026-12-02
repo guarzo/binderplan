@@ -6,7 +6,11 @@
   </section>
 {{ else if eq $leaf.kind "cards" }}
   {{ $chapterLabel := "" }}
-  {{ with $leaf.chapter_order }}{{ $chapterLabel = printf "Chapter %s" (index (slice "" "I" "II" "III" "IV" "V") .) }}{{ end }}
+  {{ with $leaf.chapter_order }}
+    {{ $chapterNumber := printf "%d" . }}
+    {{ if le . 5 }}{{ $chapterNumber = index (slice "" "I" "II" "III" "IV" "V") . }}{{ end }}
+    {{ $chapterLabel = printf "Chapter %s" $chapterNumber }}
+  {{ end }}
   {{ with $leaf.chapter }}{{ $chapterLabel = printf "%s · %s" $chapterLabel . }}{{ end }}
   <section id="leaf-{{ $leaf.id }}" class="binder-leaf binder-card-leaf" data-binder-leaf="{{ $leaf.id }}" data-kind="cards" data-binder-physical-leaf="{{ $leaf.physical_leaf }}" data-binder-chapter="{{ $chapterLabel }}">
     {{ if .chapterStart }}<p class="binder-chapter-tab"><span>Chapter {{ .chapterRoman }}</span>{{ $leaf.chapter }}</p>{{ end }}

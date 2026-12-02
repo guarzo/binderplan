@@ -4512,7 +4512,7 @@ def test_rendered_synthetic_binder_marks_only_first_spread_images_eager(tmp_path
             "kind": "cards",
             "physical_leaf": index,
             "chapter": "Fixture Chapter",
-            "chapter_order": 1,
+            "chapter_order": 6,
             "theme": f"Leaf {index}",
             "pockets": pockets,
         })
@@ -4545,6 +4545,7 @@ def test_rendered_synthetic_binder_marks_only_first_spread_images_eager(tmp_path
     assert binder["data-pocket-rows"] == str(rows)
     assert binder["data-pocket-columns"] == str(columns)
     assert binder["style"] == f"--binder-pocket-columns: {columns}; --binder-pocket-rows: {rows}"
+    assert 'data-binder-chapter="Chapter 6 · Fixture Chapter"' in html
     assert len([attrs for _, attrs in elements if "data-pocket" in attrs]) == 3 * rows * columns
     first = re.search(
         r'data-card-id="first-leaf-card"(?P<body>.*?)</button>', html, re.S

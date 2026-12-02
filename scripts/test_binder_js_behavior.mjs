@@ -355,7 +355,7 @@ const folded = runScenario({
 assert.equal(folded.initial.hash, "", "opening at the document top does not create a fragment jump");
 assert.equal(folded.initial.nextHref, "#leaf-v1-05");
 assert.match(folded.initial.status, /^Chapter I · Belonging & Safety · spread 1 of 3$/);
-assert.equal(folded.afterLocationEvent.hash, "#leaf-v1-05", "folded chapter deep links resolve to the spread containing their following cards");
+assert.equal(folded.afterLocationEvent.hash, "#leaf-v1-07", "folded chapter deep links rewrite to the resolved card leaf");
 
 const swipe = runScenario({
   mobile: true,

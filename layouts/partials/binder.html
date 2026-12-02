@@ -74,7 +74,10 @@
         {{ else if and $foldTransitions (eq $leaf.kind "cards") (eq $index 0) }}
           {{ $chapterStart = true }}
         {{ end }}
-        {{ if $chapterStart }}{{ $chapterRoman = index (slice "" "I" "II" "III" "IV" "V") $leaf.chapter_order }}{{ end }}
+        {{ if $chapterStart }}
+          {{ $chapterRoman = printf "%d" $leaf.chapter_order }}
+          {{ if le $leaf.chapter_order 5 }}{{ $chapterRoman = index (slice "" "I" "II" "III" "IV" "V") $leaf.chapter_order }}{{ end }}
+        {{ end }}
         {{ if eq (mod $index 2) 0 }}
           {{ $nextIndex := add $index 1 }}
           <div class="binder-spread" data-binder-spread="{{ add (div $index 2) 1 }}">
@@ -86,7 +89,10 @@
               {{ if and $foldTransitions (eq $nextLeaf.kind "cards") }}
                 {{ $nextPrevious := index $leaves (sub $nextLeaf.physical_leaf 2) }}
                 {{ $nextChapterStart = and (eq $nextPrevious.kind "transition") (eq $nextPrevious.role "chapter") }}
-                {{ if $nextChapterStart }}{{ $nextChapterRoman = index (slice "" "I" "II" "III" "IV" "V") $nextLeaf.chapter_order }}{{ end }}
+                {{ if $nextChapterStart }}
+                  {{ $nextChapterRoman = printf "%d" $nextLeaf.chapter_order }}
+                  {{ if le $nextLeaf.chapter_order 5 }}{{ $nextChapterRoman = index (slice "" "I" "II" "III" "IV" "V") $nextLeaf.chapter_order }}{{ end }}
+                {{ end }}
               {{ end }}
               {{ partial "binder-leaf.html" (dict "leaf" $nextLeaf "cards" $cards "images" $images "eager" (lt $nextIndex 2) "binderID" $binderID "chapterStart" $nextChapterStart "chapterRoman" $nextChapterRoman) }}
             {{ end }}
