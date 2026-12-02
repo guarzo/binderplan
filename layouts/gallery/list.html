@@ -1,17 +1,28 @@
 {{ define "main" }}
-<article class="gallery-page{{ if .Params.slab }} gallery-page--slab{{ end }}">
+{{ $stageTitleBinder := in (slice "volume-1" "volume-2" "stamped-cards") .Params.binder }}
+{{ $foldVolumeIntro := in (slice "volume-1" "volume-2") .Params.binder }}
+<article class="gallery-page{{ if .Params.slab }} gallery-page--slab{{ end }}{{ if $stageTitleBinder }} gallery-page--binder-title-stage{{ end }}">
   <header class="single-header">
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p class="description">{{ . }}</p>{{ end }}
   </header>
 
   {{ if .Params.binder }}
-    {{ with .Content }}
-      <div class="gallery-content binder-intro">
-        {{ . }}
-      </div>
+    {{ if not $stageTitleBinder }}
+      {{ with .Content }}
+        <div class="gallery-content binder-intro">
+          {{ . }}
+        </div>
+      {{ end }}
     {{ end }}
     {{ partial "binder.html" . }}
+    {{ if and (not $foldVolumeIntro) $stageTitleBinder }}
+      {{ with .Content }}
+        <div class="gallery-content binder-afterword">
+          {{ . }}
+        </div>
+      {{ end }}
+    {{ end }}
   {{ else }}
     <div class="gallery-content">
       {{ .Content }}

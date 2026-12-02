@@ -154,7 +154,14 @@ def test_public_route_uses_local_binder_images_and_keeps_page_eight_provisional(
     assert 'data-binder="stamped-cards"' in public
     assert 'data-publication-status="published"' in public
     assert '<details class="stamped-reconciliation">' in public
+    assert public.index('data-binder="stamped-cards"') < public.index('<details class="stamped-reconciliation">')
     assert 'data-binder-leaf="stamped-08"' in public
+    assert 'data-binder-navigation="skip"' not in public
+    assert 'data-binder-transition-source' not in public
+    assert 'data-binder-legend' in public
+    assert public.count('class="pocket-uncertainty-mark"') >= 1
+    assert 'Printing not yet confirmed in hand. Select a card for details.' in public
+    assert 'PRINTING UNCERTAIN' not in public
     assert 'data-pocket-position="7"' in public
     assert 'data-inspector-src=' in public
     assert 'data-placement-status="pending"' not in public

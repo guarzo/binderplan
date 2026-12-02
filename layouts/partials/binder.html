@@ -21,18 +21,42 @@
 {{ if not $leaves }}
   {{ errorf "binder %q has no leaves" $binderID }}
 {{ end }}
+{{ $foldTransitions := in (slice "volume-1" "volume-2") $binderID }}
+{{ $presentationLeaves := slice }}
+{{ $foldedLeaves := slice }}
+{{ $uncertain := newScratch }}
+{{ range $leaf := $leaves }}
+  {{ $folded := and $foldTransitions (eq $leaf.kind "transition") (in (slice "volume-opening" "chapter") $leaf.role) }}
+  {{ if $folded }}
+    {{ $foldedLeaves = $foldedLeaves | append $leaf }}
+  {{ else }}
+    {{ $presentationLeaves = $presentationLeaves | append $leaf }}
+  {{ end }}
+  {{ if eq $leaf.kind "cards" }}
+    {{ range $leaf.pockets }}
+      {{ with .card_id }}
+        {{ $card := index $cards . }}
+        {{ if and $card (eq $card.confidence "uncertain") }}{{ $uncertain.Set "present" true }}{{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
 
-{{ $firstLeaf := index $leaves 0 }}
+{{ $firstLeaf := index $presentationLeaves 0 }}
 {{ $nextLeaf := $firstLeaf }}
-{{ if gt (len $leaves) 2 }}
-  {{ $nextLeaf = index $leaves 2 }}
-{{ else if gt (len $leaves) 1 }}
-  {{ $nextLeaf = index $leaves 1 }}
+{{ if gt (len $presentationLeaves) 2 }}
+  {{ $nextLeaf = index $presentationLeaves 2 }}
+{{ else if gt (len $presentationLeaves) 1 }}
+  {{ $nextLeaf = index $presentationLeaves 1 }}
 {{ end }}
 
 <div class="binder" data-binder="{{ $binderID }}" data-publication-status="{{ $volume.publication_status }}"
+     {{ if $foldTransitions }}data-binder-stage-title="true"{{ end }}
      data-pocket-rows="{{ $rows }}" data-pocket-columns="{{ $columns }}"
      style="--binder-pocket-columns: {{ $columns }}; --binder-pocket-rows: {{ $rows }}">
+  {{ if $uncertain.Get "present" }}
+    <p class="binder-legend" data-binder-legend><span class="binder-legend-mark" aria-hidden="true"></span>Printing not yet confirmed in hand. Select a card for details.</p>
+  {{ end }}
   <div class="binder-stage" data-binder-stage>
     <nav class="binder-controls" data-binder-controls aria-label="Binder pages">
       <a data-binder-prev href="#leaf-{{ $firstLeaf.id }}" aria-label="Previous page"><span aria-hidden="true">&#8249;</span></a>
@@ -41,17 +65,39 @@
     </nav>
 
     <div class="binder-spreads" data-binder-spreads>
-      {{ range $index, $leaf := $leaves }}
+      {{ range $index, $leaf := $presentationLeaves }}
+        {{ $chapterStart := false }}
+        {{ $chapterRoman := "" }}
+        {{ if and $foldTransitions (eq $leaf.kind "cards") (gt $index 0) }}
+          {{ $previous := index $leaves (sub $leaf.physical_leaf 2) }}
+          {{ $chapterStart = and (eq $previous.kind "transition") (eq $previous.role "chapter") }}
+        {{ else if and $foldTransitions (eq $leaf.kind "cards") (eq $index 0) }}
+          {{ $chapterStart = true }}
+        {{ end }}
+        {{ if $chapterStart }}{{ $chapterRoman = index (slice "" "I" "II" "III" "IV" "V") $leaf.chapter_order }}{{ end }}
         {{ if eq (mod $index 2) 0 }}
           {{ $nextIndex := add $index 1 }}
           <div class="binder-spread" data-binder-spread="{{ add (div $index 2) 1 }}">
-            {{ partial "binder-leaf.html" (dict "leaf" $leaf "cards" $cards "images" $images "eager" (lt $index 2) "binderID" $binderID) }}
-            {{ if lt $nextIndex (len $leaves) }}
-              {{ $nextLeaf := index $leaves $nextIndex }}
-              {{ partial "binder-leaf.html" (dict "leaf" $nextLeaf "cards" $cards "images" $images "eager" (lt $nextIndex 2) "binderID" $binderID) }}
+            {{ partial "binder-leaf.html" (dict "leaf" $leaf "cards" $cards "images" $images "eager" (lt $index 2) "binderID" $binderID "chapterStart" $chapterStart "chapterRoman" $chapterRoman) }}
+            {{ if lt $nextIndex (len $presentationLeaves) }}
+              {{ $nextLeaf := index $presentationLeaves $nextIndex }}
+              {{ $nextChapterStart := false }}
+              {{ $nextChapterRoman := "" }}
+              {{ if and $foldTransitions (eq $nextLeaf.kind "cards") }}
+                {{ $nextPrevious := index $leaves (sub $nextLeaf.physical_leaf 2) }}
+                {{ $nextChapterStart = and (eq $nextPrevious.kind "transition") (eq $nextPrevious.role "chapter") }}
+                {{ if $nextChapterStart }}{{ $nextChapterRoman = index (slice "" "I" "II" "III" "IV" "V") $nextLeaf.chapter_order }}{{ end }}
+              {{ end }}
+              {{ partial "binder-leaf.html" (dict "leaf" $nextLeaf "cards" $cards "images" $images "eager" (lt $nextIndex 2) "binderID" $binderID "chapterStart" $nextChapterStart "chapterRoman" $nextChapterRoman) }}
             {{ end }}
           </div>
         {{ end }}
+      {{ end }}
+    </div>
+
+    <div class="binder-transition-sources">
+      {{ range $foldedLeaves }}
+        {{ partial "binder-leaf.html" (dict "leaf" . "cards" $cards "images" $images "eager" false "binderID" $binderID "presentationHidden" true "chapterStart" false "chapterRoman" "") }}
       {{ end }}
     </div>
   </div>

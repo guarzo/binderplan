@@ -4143,29 +4143,38 @@ def test_rendered_public_volume_routes_use_binder_markup_without_remote_card_ima
 
     volume_expectations = {
         "volume-1": {
-            "intro": "Volume I is where it all started.",
+            "duplicate_intro": "Volume I is where it all started.",
             "leaf_count": 19,
             "last_leaf": "v1-17",
-            "controls": {"#leaf-v1-01", "#leaf-v1-03"},
+            "controls": {"#leaf-v1-03", "#leaf-v1-05"},
+            "folded_transitions": 6,
+            "chapter_tabs": 5,
         },
         "volume-2": {
-            "intro": "Volume II is less about action and more about memory",
+            "duplicate_intro": "Volume II is less about action and more about memory",
             "leaf_count": 11,
             "last_leaf": "v2-11",
-            "controls": {"#leaf-v2-01", "#leaf-v2-03"},
+            "controls": {"#leaf-v2-03", "#leaf-v2-05"},
+            "folded_transitions": 4,
+            "chapter_tabs": 3,
         },
     }
     for volume_id, expected in volume_expectations.items():
         html = (destination / f"gallery/{volume_id}/index.html").read_text(
             encoding="utf-8"
         )
-        assert expected["intro"] in html
+        assert expected["duplicate_intro"] not in html
         assert 'unofficial fan project' in html
         assert 'TCGdex' in html
         assert 'DoubleHolo' in html
         assert f'data-binder="{volume_id}"' in html
         assert html.count('data-binder-leaf="') == expected["leaf_count"]
         assert f'data-binder-leaf="{expected["last_leaf"]}"' in html
+        assert html.count('data-binder-navigation="skip"') == expected["folded_transitions"]
+        assert html.count('data-binder-transition-source') == expected["folded_transitions"]
+        assert html.count('class="binder-chapter-tab"') == expected["chapter_tabs"]
+        assert "VOLUME-OPENING" not in html
+        assert 'data-binder-stage-title="true"' in html
         assert 'data-pocket-position="1"' in html
         assert '<dialog' in html
         assert '/images/binder/volume-' not in html
@@ -4236,7 +4245,9 @@ def test_rendered_public_volume_routes_use_binder_markup_without_remote_card_ima
                 assert int(button["data-inspector-width"]) > 0
                 assert int(button["data-inspector-height"]) > 0
 
-        assert "data-binder-legend" not in html
+        if volume_id == "volume-1":
+            assert 'data-binder-legend' in html
+            assert 'Printing not yet confirmed in hand. Select a card for details.' in html
         assert "Active spread notes" not in html
         assert any(tag == "dialog" and "data-card-inspector" in attrs for tag, attrs in elements)
         assert binder_owners(html) == [
@@ -4258,6 +4269,7 @@ def test_rendered_public_volume_routes_use_binder_markup_without_remote_card_ima
             "image-source",
             "image-note",
             "placement",
+            "identity-confidence",
         }
         assert any(tag == "img" and "data-card-inspector-image" in attrs
                    and "hidden" in attrs and "src" not in attrs for tag, attrs in elements)
@@ -4308,8 +4320,10 @@ def test_binder_interaction_assets_declare_accessible_contract():
     assert 'originFocus.focus()' in javascript
     assert 'image.removeAttribute("src")' in javascript
     assert 'const controls = root.querySelector("[data-binder-controls]")' in javascript
-    assert "data-binder-legend" not in javascript
-    assert "updateLegend" not in javascript
+    assert 'root.querySelector("[data-binder-spreads]")' in javascript
+    assert 'addEventListener("pointerdown"' in javascript
+    assert 'addEventListener("pointercancel"' in javascript
+    assert "dataset.binderNavigation" in javascript
     assert 'const dialog = root.querySelector("[data-card-inspector]")' in javascript
     assert 'if (!hasRequiredInspectorParts()) return;' in javascript
     assert 'fields.get(field).textContent = value;' not in javascript
@@ -4358,13 +4372,11 @@ def test_binder_interaction_assets_declare_accessible_contract():
 
     position_copy = css_declarations(stylesheet, ".binder-controls [data-binder-position]")
     assert position_copy["position"] == "absolute"
-    assert css_px(position_copy["width"]) <= 1
-    assert css_px(position_copy["height"]) <= 1
-    assert position_copy["overflow"] == "hidden"
+    assert position_copy["text-align"] == "center"
     assert position_copy["pointer-events"] == "none"
     assert position_copy.get("display") != "none"
     assert position_copy.get("visibility") != "hidden"
-    assert position_copy.get("clip", "auto") != "auto" or position_copy.get("clip-path", "none") != "none"
+    assert position_copy.get("clip", "auto") == "auto"
 
     stage = css_declarations(stylesheet, '.binder[data-binder-ready="true"] .binder-stage')
     assert stage["padding-inline"] == "clamp(3.5rem, 6vw, 5rem)"
@@ -4379,7 +4391,18 @@ def test_binder_interaction_assets_declare_accessible_contract():
         '.binder[data-binder-ready="true"] .binder-stage',
         media="@media (max-width: 720px)",
     )
-    assert mobile_stage["padding-inline"] == "clamp(2.75rem, 10vw, 3.35rem)"
+    assert mobile_stage["padding-inline"] == "0"
+    mobile_controls = css_declarations(
+        stylesheet,
+        '.binder[data-binder-ready="true"] .binder-controls',
+        media="@media (max-width: 720px)",
+    )
+    assert mobile_controls["position"] == "static"
+    assert mobile_controls["order"] == "2"
+    assert css_declarations(
+        stylesheet,
+        '.binder[data-binder="holding"] .binder-spread:has(.holding-trade)',
+    )["height"] == "auto"
 
 
 def test_binder_javascript_updates_live_status_and_hash_functionally():
@@ -4570,6 +4593,7 @@ def valid_public_binder_html(volume_id="volume-1", leaf_prefix="v1") -> str:
             "image-source",
             "image-note",
             "placement",
+            "identity-confidence",
         )
     )
 
@@ -4777,6 +4801,20 @@ def test_public_check_requires_dialog_and_labelled_controls(tmp_path):
 
     assert any("dialog" in error for error in errors)
     assert any("controls" in error and "label" in error for error in errors)
+
+
+def test_public_check_requires_identity_confidence_inside_inspector_dialog(tmp_path):
+    html = valid_public_binder_html().replace(
+        '<dd data-card-inspector-field="identity-confidence"></dd>',
+        '',
+        1,
+    )
+    write_html(tmp_path, html)
+    write_public_card_assets(tmp_path)
+
+    errors = digital_binder.validate_public_output(tmp_path)
+
+    assert any("identity-confidence" in error and "required" in error for error in errors)
 
 
 def test_public_check_requires_inspector_parts_inside_dialog(tmp_path):

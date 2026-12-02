@@ -324,7 +324,7 @@
       },
       {
         "name": "binder-single-leaf",
-        "value": "900px"
+        "value": "720px"
       }
     ]
   },
@@ -346,10 +346,10 @@
       "css": ".ds-directory-entry { display:grid; gap:0.25rem; padding:1rem 0; color:var(--text-primary); border-bottom:1px solid var(--border-faint); font:400 1.45rem/1.25 \"DM Serif Display\",serif; } .ds-directory-entry span { color:var(--text-muted); font:400 0.94rem/1.5 \"Source Sans 3\",sans-serif; } .ds-directory-entry:hover { color:var(--foil-cyan); } .ds-directory-entry:focus-visible { outline:3px solid var(--foil-cyan); outline-offset:4px; }"
     },
     {
-      "name": "Binder side arrow",
+      "name": "Binder spread navigation",
       "kind": "button",
       "refersTo": "binder-arrow",
-      "description": "Accessible pagination beside a spread",
+      "description": "Height-bound paired spread on desktop, with arrows beside it; one full-width leaf and controls below on mobile",
       "html": "<button class=\"ds-binder-arrow\" type=\"button\" aria-label=\"Next page\">›</button>",
       "css": ".ds-binder-arrow { display:inline-grid; place-items:center; width:2.75rem; height:2.75rem; border:1px solid var(--border); border-radius:999px; background:oklch(0.93 0.018 285 / 0.96); color:oklch(0.16 0.035 285); font:400 2rem/1 \"Source Sans 3\",sans-serif; cursor:pointer; } .ds-binder-arrow:hover { border-color:var(--foil-cyan); } .ds-binder-arrow:focus-visible { outline:3px solid var(--foil-cyan); outline-offset:4px; }"
     },

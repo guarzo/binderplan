@@ -29,11 +29,8 @@
         <div>
           <p data-card-inspector-field="image-source" hidden></p>
           <p data-card-inspector-field="image-note" hidden></p>
-          {{ if eq .id "holding" }}
-            <p data-card-inspector-field="sort-status" hidden></p>
-            <p data-card-inspector-field="identity-confidence" hidden></p>
-          {{ end }}
-          {{ if eq .id "waifu" }}<p data-card-inspector-field="identity-confidence" hidden></p>{{ end }}
+          <p data-card-inspector-field="identity-confidence" hidden></p>
+          {{ if eq .id "holding" }}<p data-card-inspector-field="sort-status" hidden></p>{{ end }}
         </div>
       </details>
     </section>
