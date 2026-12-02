@@ -121,6 +121,13 @@ def test_public_binder_preserves_pockets_and_wanted_separation_in_both_builds(tm
     assert 'Catalog scan</span>' not in html
     assert html.count('class="pocket-states"') == 2  # Only unresolved identities, never proxy pills.
     assert len(re.findall(r'data-placeholder-wanted="(?:025|081)/BW-P"', html)) == 2
+    assert len(re.findall(r'data-card-inspector-trigger[^>]+data-placeholder-wanted=', html)) == 2
+    for wanted, width, height in (("025/BW-P", 712, 998), ("081/BW-P", 718, 994)):
+        wanted_button = re.search(rf'<button[^>]+data-placeholder-wanted="{re.escape(wanted)}"[^>]*>', html)
+        assert wanted_button is not None
+        assert f'data-inspector-width="{width}"' in wanted_button.group()
+        assert f'data-inspector-height="{height}"' in wanted_button.group()
+        assert 'data-inspector-src="/images/binder/emolga-masterset/Missing%20Emolga' in wanted_button.group()
     assert 'data-binder-prev' in html and 'data-binder-next' in html
     assert 'data-wanted-section' in html
     assert "Missing%20Emolga%20025%20BW-P.jpg" in html

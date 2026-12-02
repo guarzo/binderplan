@@ -24,7 +24,7 @@
     const mobile = window.matchMedia("(max-width: 720px)");
     const leafIndex = new Map(leaves.map((leaf, index) => [leaf, index]));
     const idIndex = new Map(leaves.map((leaf, index) => [leaf.dataset.binderLeaf, index]));
-    const pocketButtons = Array.from(root.querySelectorAll("button[data-card-id]"));
+    const pocketButtons = Array.from(root.querySelectorAll("[data-card-inspector-trigger]"));
     let index = indexFromHash(0);
     let originFocus = null;
     let inspectedIndex = -1;
@@ -59,7 +59,7 @@
     function render(syncHash) {
       index = normalizedIndex(index);
       const activeIndexes = mobile.matches ? [index] : [index, index + 1];
-      const activeLeaves = leaves.filter((leaf, leafIndex) => activeIndexes.includes(leafIndex));
+      const activeLeaves = leaves.filter((_leaf, leafIndex) => activeIndexes.includes(leafIndex));
       leaves.forEach((leaf, leafIndex) => {
         leaf.classList.toggle("is-active", activeIndexes.includes(leafIndex));
       });
@@ -139,8 +139,16 @@
       const close = dialog.querySelector("[data-card-inspector-close]");
       const priorCard = dialog.querySelector("[data-card-inspector-previous]");
       const nextCard = dialog.querySelector("[data-card-inspector-next]");
+      const enlarge = dialog.querySelector("[data-card-inspector-enlarge]");
       const image = dialog.querySelector("[data-card-inspector-image]");
+      const stage = dialog.querySelector("[data-card-inspector-stage]");
+      const imageError = dialog.querySelector("[data-card-inspector-error]");
+      const inspectorPosition = dialog.querySelector("[data-card-inspector-position]");
       const name = dialog.querySelector("[data-card-inspector-name]");
+      const printedName = dialog.querySelector("[data-card-inspector-printed-name]");
+      const imageNote = dialog.querySelector("[data-card-inspector-image-note]");
+      const sourceRecord = dialog.querySelector("[data-card-inspector-source-record]");
+      const sourceSummary = sourceRecord && sourceRecord.querySelector("summary");
       const fields = new Map(Array.from(dialog.querySelectorAll("[data-card-inspector-field]"))
         .map((field) => [field.dataset.cardInspectorField, field]));
       const expectedFields = [
@@ -154,18 +162,37 @@
       ];
 
       function hasRequiredInspectorParts() {
-        return Boolean(close && priorCard && nextCard && image && name)
+        return Boolean(close && priorCard && nextCard && enlarge && image && stage && imageError
+          && inspectorPosition && name && printedName && imageNote && sourceRecord && sourceSummary)
           && expectedFields.every((field) => fields.has(field));
       }
 
       function setField(field, value) {
         const target = fields.get(field);
-        if (target) target.textContent = value;
+        if (!target) return;
+        target.textContent = value || "";
+        target.hidden = !value;
       }
 
-      if (!hasRequiredInspectorParts()) return;
+      function collectionLabel(button) {
+        if (button.dataset.inspectorCollection) return button.dataset.inspectorCollection;
+        return {
+          "volume-1": "Volume I",
+          "volume-2": "Volume II",
+          "stamped-cards": "Stamped Cards",
+          "emolga-masterset": "Emolga Masterset",
+          waifu: "Trainer Full Arts",
+          holding: "Holding"
+        }[root.dataset.binder] || "Collection";
+      }
+
+      function locationText(button) {
+        return button.dataset.inspectorLocation
+          || [button.dataset.leafTheme, "pocket " + button.dataset.pocketPosition].join(" · ");
+      }
 
       function placementText(button) {
+        if (button.dataset.inspectorPlacement) return button.dataset.inspectorPlacement;
         if (button.dataset.cardIdentityConfidence && button.dataset.placementStatus === "pending") {
           return "PDF-order digital page";
         }
@@ -187,55 +214,111 @@
           exact: "Exact image",
           "photo-crop": "Photo crop",
           proxy: root.dataset.binder === "emolga-masterset"
-            ? "Catalog image (finish not verified)"
+            ? "Catalog reference image"
             : "Reference image",
           missing: "Image unavailable"
         }[classification] || classification;
       }
 
+      function languageText(language) {
+        return {
+          EN: "English",
+          JP: "Japanese",
+          ZH: "Simplified Chinese",
+          CN: "Simplified Chinese"
+        }[language] || language || "Not catalogued";
+      }
+
+      function imageNoteText(button) {
+        if (button.dataset.classification === "photo-crop") {
+          return "Photo crop · shown at its own resolution, not as a high-resolution scan.";
+        }
+        if (button.dataset.classification === "proxy") {
+          return button.dataset.placeholderWanted
+            ? "Reference image · wanted print, finish and ownership not verified."
+            : "Reference image · not proof of the physical printing.";
+        }
+        if (button.dataset.classification === "missing") return "Image unavailable.";
+        return "Exact image · shown no larger than its source.";
+      }
+
+      function publicSourceText(button) {
+        const parts = ["The image is classified as " + classificationText(button.dataset.classification).toLowerCase() + "."];
+        if (button.dataset.imageProvenance && button.dataset.imageProvenance !== "No source recorded") {
+          parts.push("Image source: " + button.dataset.imageProvenance + ".");
+        }
+        const source = button.dataset.imageSource || "";
+        if (/^https?:\/\//.test(source)) parts.push("Public source: " + source + ".");
+        return parts.join(" ");
+      }
+
+      function fitImage() {
+        dialog.classList.remove("is-enlarged");
+        enlarge.setAttribute("aria-pressed", "false");
+        enlarge.textContent = "Enlarge";
+        stage.scrollTo(0, 0);
+      }
+
+      if (!hasRequiredInspectorParts()) return;
+
       function renderInspector(button) {
-        const focusedAdjacentControl = [priorCard, nextCard].includes(document.activeElement)
+        const focusedAdjacentControl = [priorCard, nextCard, enlarge].includes(document.activeElement)
           ? document.activeElement
           : null;
         inspectedIndex = pocketButtons.indexOf(button);
+        fitImage();
         name.textContent = button.dataset.cardPrintedName
-          ? button.dataset.cardEnglishName
-          : button.dataset.cardName;
+          ? button.dataset.cardEnglishName || button.dataset.cardName || "Card"
+          : button.dataset.cardName || button.dataset.cardEnglishName || "Card";
+        printedName.textContent = button.dataset.cardPrintedName || "";
         if (button.dataset.cardPrintedName) {
-          const printed = document.createElement("span");
-          printed.setAttribute("lang", button.dataset.cardLanguage === "JP" ? "ja" : "zh-Hans");
-          printed.textContent = " · " + button.dataset.cardPrintedName;
-          name.append(printed);
+          printedName.setAttribute("lang", button.dataset.cardLanguage === "JP" ? "ja" : "zh-Hans");
+        } else {
+          printedName.removeAttribute("lang");
         }
-        setField("language", button.dataset.cardLanguage);
+        const location = locationText(button);
+        inspectorPosition.textContent = [collectionLabel(button), location].join(" · ");
+        setField("language", languageText(button.dataset.cardLanguage));
         const setNumber = [button.dataset.cardSet, button.dataset.cardNumber]
           .filter((value) => value && value.trim())
           .join(" · ");
         setField("set-number", setNumber || "Unresolved");
-        if (button.dataset.cardIdentityConfidence) {
-          setField("identity-confidence", button.dataset.cardIdentityNote);
-        }
-        setField("theme-pocket", button.dataset.leafTheme + " · pocket " + button.dataset.pocketPosition);
+        setField("theme-pocket", location);
         setField("image-classification", classificationText(button.dataset.classification));
-        setField("image-source", button.dataset.imageProvenance
-          + (button.dataset.imageSource ? " · " + button.dataset.imageSource : ""));
-        setField("image-note", button.dataset.imageNote || "None");
+        setField("image-source", publicSourceText(button));
+        setField("image-note", button.dataset.imageNote ? "Review note: " + button.dataset.imageNote : "");
         setField("placement", placementText(button));
         if (button.dataset.sortStatus) {
-          setField("sort-status", button.dataset.sortStatus
-            + (button.dataset.sortSubsection ? " · " + button.dataset.sortSubsection : ""));
+          setField("sort-status", "Sort decision: " + button.dataset.sortStatus
+            + (button.dataset.sortSubsection ? " · " + button.dataset.sortSubsection : "") + ".");
+        } else {
+          setField("sort-status", "");
         }
         if (button.dataset.identityConfidence) {
-          setField("identity-confidence", button.dataset.identityConfidence);
+          setField("identity-confidence", "Identity confidence: " + button.dataset.identityConfidence + ".");
+        } else if (button.dataset.cardIdentityNote) {
+          setField("identity-confidence", "Identity note: " + button.dataset.cardIdentityNote + ".");
+        } else {
+          setField("identity-confidence", "");
         }
+        const width = Number.parseInt(button.dataset.inspectorWidth, 10) || 0;
+        const height = Number.parseInt(button.dataset.inspectorHeight, 10) || 0;
+        image.dataset.naturalWidth = String(width);
+        image.dataset.naturalHeight = String(height);
+        image.style.setProperty("--card-natural-width", width + "px");
+        image.style.setProperty("--card-natural-height", height + "px");
         image.removeAttribute("src");
         image.alt = [button.dataset.cardName, setNumber]
           .filter((value) => value && value.trim())
           .join(", ");
         image.hidden = !button.dataset.inspectorSrc;
+        imageError.hidden = Boolean(button.dataset.inspectorSrc);
         if (button.dataset.inspectorSrc) image.src = button.dataset.inspectorSrc;
+        imageNote.textContent = imageNoteText(button);
         priorCard.disabled = inspectedIndex <= 0;
         nextCard.disabled = inspectedIndex >= pocketButtons.length - 1;
+        enlarge.disabled = !button.dataset.inspectorSrc || !width || !height;
+        sourceRecord.open = false;
         if (focusedAdjacentControl && focusedAdjacentControl.disabled) close.focus();
       }
 
@@ -258,13 +341,33 @@
       }
 
       pocketButtons.forEach((button) => {
-        button.addEventListener("click", () => openInspector(button));
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          openInspector(button);
+        });
         if (root.hasAttribute("data-home-exhibits")) button.disabled = false;
       });
       if (root.hasAttribute("data-home-exhibits")) root.dataset.homeReady = "true";
       close.addEventListener("click", () => dialog.close());
       priorCard.addEventListener("click", () => showAdjacent(-1));
       nextCard.addEventListener("click", () => showAdjacent(1));
+      enlarge.addEventListener("click", () => {
+        const enlarged = dialog.classList.toggle("is-enlarged");
+        enlarge.setAttribute("aria-pressed", String(enlarged));
+        enlarge.textContent = enlarged ? "Fit card" : "Enlarge";
+        if (enlarged) {
+          stage.scrollLeft = Math.max(0, (stage.scrollWidth - stage.clientWidth) / 2);
+          stage.scrollTop = Math.max(0, (stage.scrollHeight - stage.clientHeight) / 2);
+          stage.focus();
+        } else {
+          stage.scrollTo(0, 0);
+        }
+      });
+      image.addEventListener("error", () => {
+        image.hidden = true;
+        imageError.hidden = false;
+        enlarge.disabled = true;
+      });
       dialog.addEventListener("cancel", (event) => {
         event.preventDefault();
         dialog.close();
@@ -273,6 +376,8 @@
         image.removeAttribute("src");
         image.alt = "";
         image.hidden = true;
+        imageError.hidden = true;
+        fitImage();
         if (originFocus && originFocus.isConnected) {
           const originLeaf = originFocus.closest("[data-binder-leaf]");
           const originIndex = leafIndex.get(originLeaf);
@@ -286,8 +391,21 @@
         originFocus = null;
       });
       dialog.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft" && !dialog.classList.contains("is-enlarged")
+            && !priorCard.disabled) {
+          event.preventDefault();
+          showAdjacent(-1);
+          return;
+        }
+        if (event.key === "ArrowRight" && !dialog.classList.contains("is-enlarged")
+            && !nextCard.disabled) {
+          event.preventDefault();
+          showAdjacent(1);
+          return;
+        }
         if (event.key !== "Tab") return;
-        const focusable = [close, priorCard, nextCard].filter((control) => !control.disabled);
+        const focusable = [close, stage, sourceSummary, priorCard, enlarge, nextCard]
+          .filter((control) => control && !control.disabled && !control.hidden);
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
         if (!first || !last) return;

@@ -58,21 +58,23 @@
                   {{ end }}
                   {{ $thumb := $source }}{{ if gt $source.Width 360 }}{{ $thumb = $source.Resize "360x webp q80" }}{{ end }}
                   {{ $large := $source }}{{ if gt $source.Width 900 }}{{ $large = $source.Resize "900x webp q84" }}{{ end }}
-                  <button class="binder-pocket" type="button" data-pocket
+                  <button class="binder-pocket" type="button" data-pocket data-card-inspector-trigger
                           data-pocket-position="{{ .position }}" data-card-id="{{ $card.id }}"
                           data-card-name="{{ $card.name }}" data-card-english-name="{{ $card.name }}"
                           data-card-language="{{ $language }}"
                           data-card-set="{{ $card.set }}" data-card-number="{{ $card.number }}"
                           data-leaf-theme="Photographed page {{ $page.id }}"
+                          data-inspector-location="Photographed page {{ $page.id }} · pocket {{ .position }}"
                           data-classification="{{ $image.classification }}"
                           data-image-provenance="{{ $image.provider | default "Archived owner photograph" }}"
-                          data-image-source="{{ $image.source_url | default $image.source_path }}"
+                          data-image-source="{{ $image.source_url }}"
                           data-image-note="{{ $image.note | default (cond (eq $image.classification "exact") "Visually reviewed against the owned printing." "Crop of the owned card in the final photograph. Not a verified catalogue scan.") }}"
                           data-placement-status="confirmed"
                           data-sort-status="{{ $card.status }}" data-sort-subsection="{{ $card.subsection }}"
                           data-identity-confidence="{{ $identityLabel }}"
                           data-available="false"
-                          data-inspector-src="{{ $large.RelPermalink }}"
+                          data-inspector-src="{{ $large.RelPermalink }}" data-inspector-width="{{ $large.Width }}"
+                          data-inspector-height="{{ $large.Height }}"
                           aria-label="Inspect {{ $card.name }}, {{ $card.status }} · {{ $card.subsection }}, page {{ $page.id }} pocket {{ .position }}; photographed placement, {{ $image.classification }} image; identity {{ $identityLabel }}">
                     <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}"
                          alt="{{ $card.name }}{{ if eq $image.classification "exact" }}, reviewed catalogue image{{ else }}, photographed in page {{ $page.id }} pocket {{ .position }}{{ end }}"
@@ -99,17 +101,34 @@
             <h2 id="trade-cards">Available for trade</h2>
             <p>Five cards, still owned and photographed separately in top loaders. This is a digital grouping, not a physical binder page. No other Holding card is available.</p>
             <div class="holding-trade-items">
-              {{ range $holding.top_loaders }}
-                {{ $card := .card }}
+              {{ range $tradeIndex, $loader := $holding.top_loaders }}
+                {{ $card := $loader.card }}
                 {{ $image := $card.image }}
                 {{ $identityLabel := $card.identity_confidence }}
                 {{ if eq $image.classification "exact" }}{{ $identityLabel = "scan and exact image match; not checked in hand" }}{{ end }}
                 {{ $source := resources.Get (strings.TrimPrefix "assets/" $image.asset_path) }}
                 {{ if not $source }}{{ errorf "missing Trade image for %q" $card.id }}{{ end }}
                 {{ $thumb := $source }}{{ if gt $source.Width 360 }}{{ $thumb = $source.Resize "360x webp q80" }}{{ end }}
+                {{ $large := $source }}{{ if gt $source.Width 900 }}{{ $large = $source.Resize "900x webp q84" }}{{ end }}
+                {{ $tradePosition := add $tradeIndex 1 }}
                 <figure data-holding-trade-card="{{ $card.id }}" data-available="true" data-placement="top-loader"
-                        data-identity-confidence="{{ $identityLabel }}" data-classification="{{ $image.classification }}">
-                  <a href="{{ $source.RelPermalink }}" aria-label="View {{ $image.classification }} image of {{ $card.name }}">
+                        data-identity-confidence="{{ $identityLabel }}">
+                  <a class="holding-trade-image" href="{{ $source.RelPermalink }}" data-card-inspector-trigger data-trade-card="{{ $card.id }}"
+                          aria-haspopup="dialog"
+                          data-trade-position="{{ $tradePosition }}" data-card-id="{{ $card.id }}"
+                          data-card-name="{{ $card.name }}" data-card-english-name="{{ $card.name }}"
+                          data-card-language="{{ $card.language | default "EN" }}" data-card-set="{{ $card.set }}"
+                          data-card-number="{{ $card.number }}" data-leaf-theme="Trade"
+                          data-inspector-location="Trade · top loader {{ $tradePosition }}"
+                          data-inspector-placement="Still owned in a separate top loader; not a binder pocket."
+                          data-classification="{{ $image.classification }}"
+                          data-image-provenance="{{ $image.provider | default "Archived owner photograph" }}"
+                          data-image-source="{{ $image.source_url }}"
+                          data-image-note="{{ $image.note | default (cond (eq $image.classification "exact") "Visually reviewed against the owned printing." "Crop of the owned card in a top loader.") }}"
+                          data-placement-status="confirmed" data-sort-status="Trade" data-sort-subsection="Actively available"
+                          data-identity-confidence="{{ $identityLabel }}" data-inspector-src="{{ $large.RelPermalink }}"
+                          data-inspector-width="{{ $large.Width }}" data-inspector-height="{{ $large.Height }}"
+                          aria-label="Inspect {{ $card.name }}, Trade top loader {{ $tradePosition }}, {{ $image.classification }} image">
                     <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}"
                          alt="{{ $card.name }}{{ if eq $image.classification "photo-crop" }}, photographed in a top loader{{ end }}" loading="lazy">
                   </a>

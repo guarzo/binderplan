@@ -19,11 +19,26 @@
             <span>Empty pocket</span>
           </div>
         {{ else if .placeholder }}
-          <div class="binder-pocket is-placeholder" data-pocket data-pocket-position="{{ .position }}"
-               data-placeholder-wanted="{{ .wanted_id }}" data-ownership="unowned"
-               aria-label="Pocket {{ .position }}: {{ .wanted_id }} reference print, not owned">
+          {{ $wantedPath := "images/binder/emolga-masterset/Missing Emolga 025 BW-P.jpg" }}
+          {{ $wantedWidth := 712 }}{{ $wantedHeight := 998 }}
+          {{ if eq .wanted_id "081/BW-P" }}
+            {{ $wantedPath = "images/binder/emolga-masterset/Missing Emolga BW-9 81.jpg" }}
+            {{ $wantedWidth = 718 }}{{ $wantedHeight = 994 }}
+          {{ end }}
+          <button class="binder-pocket is-placeholder" type="button" data-pocket data-card-inspector-trigger
+                  data-pocket-position="{{ .position }}" data-placeholder-wanted="{{ .wanted_id }}" data-ownership="unowned"
+                  data-card-id="wanted-{{ replace .wanted_id "/" "-" }}" data-card-name="Wanted Emolga {{ .wanted_id }}"
+                  data-card-english-name="Emolga" data-card-printed-name="エモンガ" data-card-language="JP"
+                  data-card-set="BW-P" data-card-number="{{ .wanted_id }}" data-leaf-theme="{{ $leaf.theme }}"
+                  data-inspector-location="{{ $leaf.theme }} · reference pocket {{ .position }}"
+                  data-classification="proxy" data-image-provenance="Published wanted reference"
+                  data-image-source="" data-image-note="Wanted reference only; this card is not owned."
+                  data-placement-status="confirmed" data-inspector-placement="Reference print in a photographed pocket; the wanted card is not owned."
+                  data-inspector-src="{{ $wantedPath | relURL }}" data-inspector-width="{{ $wantedWidth }}"
+                  data-inspector-height="{{ $wantedHeight }}"
+                  aria-label="Inspect {{ .wanted_id }} wanted reference print, {{ $leaf.theme }} pocket {{ .position }}, not owned">
             <span>Reference print<small>{{ .wanted_id }}<br>Not owned</small></span>
-          </div>
+          </button>
         {{ else }}
           {{ $card := index $.cards .card_id }}
           {{ if not $card }}
@@ -42,8 +57,8 @@
           {{ $provenance := $mapping.provider }}
           {{ if not $provenance }}{{ $provenance = "No source recorded" }}{{ end }}
           {{ $sourceAttribution := $mapping.source_url }}
-          {{ if not $sourceAttribution }}{{ $sourceAttribution = $mapping.source_path }}{{ end }}
           {{ $inspectorSrc := "" }}
+          {{ $inspectorWidth := 0 }}{{ $inspectorHeight := 0 }}
           {{ if ne $classification "missing" }}
             {{ $assetPath := $mapping.asset_path }}
             {{ if not $assetPath }}
@@ -59,8 +74,9 @@
               {{ $inspectorImage = $source.Resize "900x webp q84" }}
             {{ end }}
             {{ $inspectorSrc = $inspectorImage.RelPermalink }}
+            {{ $inspectorWidth = $inspectorImage.Width }}{{ $inspectorHeight = $inspectorImage.Height }}
           {{ end }}
-          <button class="binder-pocket" type="button" data-pocket
+          <button class="binder-pocket" type="button" data-pocket data-card-inspector-trigger
                   data-pocket-position="{{ .position }}"
                   data-card-id="{{ .card_id }}"
                   data-ownership="owned"
@@ -72,7 +88,7 @@
                   data-card-identity-note="Name from the owner-supplied list; exact physical printing unverified"{{ end }}
                   data-card-set="{{ $card.set }}"
                   data-card-number="{{ $card.number }}"
-                  data-leaf-theme="{{ $leaf.theme }}"
+                  data-leaf-theme="{{ $leaf.theme }}" data-inspector-location="{{ $leaf.theme }} · pocket {{ .position }}"
                   data-classification="{{ $classification }}"
                   data-image-provenance="{{ $provenance }}"
                   data-image-source="{{ $sourceAttribution }}"
@@ -80,7 +96,8 @@
                   data-placement-status="{{ .placement.status }}"
                   data-placement-observed-card-id="{{ .placement.observed_card_id }}"
                   data-placement-physical-state="{{ if .placement.physical_state_unknown }}unknown{{ end }}"
-                  data-inspector-src="{{ $inspectorSrc }}"
+                  data-inspector-src="{{ $inspectorSrc }}" data-inspector-width="{{ $inspectorWidth }}"
+                  data-inspector-height="{{ $inspectorHeight }}"
                   aria-label="Inspect {{ $displayName }}, {{ $leaf.theme }} pocket {{ .position }}{{ if and (ne $.binderID "waifu") (eq $classification "proxy") }}{{ if eq $.binderID "emolga-masterset" }}, catalog image, finish unverified{{ else }}, reference image{{ end }}{{ end }}{{ if eq $classification "missing" }}, image unavailable{{ end }}{{ if and (ne $.binderID "waifu") (eq .placement.status "pending") }}, placement pending{{ end }}">
             {{ if eq $classification "missing" }}
               <span class="binder-missing">{{ $displayName }}<small>Image unavailable</small></span>

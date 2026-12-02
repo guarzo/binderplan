@@ -4229,8 +4229,12 @@ def test_rendered_public_volume_routes_use_binder_markup_without_remote_card_ima
             assert "data-inspector-src" in button
             if button["data-classification"] == "missing":
                 assert button["data-inspector-src"] == ""
+                assert button["data-inspector-width"] == "0"
+                assert button["data-inspector-height"] == "0"
             else:
                 assert button["data-inspector-src"].startswith("/")
+                assert int(button["data-inspector-width"]) > 0
+                assert int(button["data-inspector-height"]) > 0
 
         assert "data-binder-legend" not in html
         assert "Active spread notes" not in html
@@ -4257,12 +4261,20 @@ def test_rendered_public_volume_routes_use_binder_markup_without_remote_card_ima
         }
         assert any(tag == "img" and "data-card-inspector-image" in attrs
                    and "hidden" in attrs and "src" not in attrs for tag, attrs in elements)
+        assert html.count('data-card-inspector-position') == 1
+        assert html.count('data-card-inspector-printed-name') == 1
+        assert html.count('data-card-inspector-image-note') == 1
+        assert html.count('data-card-inspector-enlarge') == 1
+        assert html.count('data-card-inspector-source-record') == 1
+        assert html.index('data-card-inspector-position') < html.index('data-card-inspector-image')
         assert any(tag == "script" and "data-binder-script" in attrs and "defer" in attrs
                    for tag, attrs in elements)
 
     side_html = (destination / "gallery/waifu/index.html").read_text(encoding="utf-8")
     assert 'data-binder="waifu"' in side_html
     assert side_html.count('data-card-id="') == 29
+    assert side_html.count('data-inspector-width="') == 29
+    assert side_html.count('data-inspector-height="') == 29
     assert side_html.count('class="binder-pocket is-empty"') == 7
     assert 'data-binder-script' in side_html
     assert 'images/binder/waifu/' not in side_html
