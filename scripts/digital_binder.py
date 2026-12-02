@@ -1515,6 +1515,7 @@ def _validate_public_binder(public_dir: Path, root: dict) -> list[str]:
         "image-source",
         "image-note",
         "placement",
+        "identity-confidence",
     }
     fields_by_name = {}
     for field in root["dialog_fields"]:

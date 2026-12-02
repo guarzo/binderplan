@@ -19,31 +19,49 @@
     const previous = controls && controls.querySelector("[data-binder-prev]");
     const next = controls && controls.querySelector("[data-binder-next]");
     const position = controls && controls.querySelector("[data-binder-position]");
+    const spreads = root.querySelector("[data-binder-spreads]");
     const dialog = root.querySelector("[data-card-inspector]");
     const binderRoots = document.querySelectorAll("[data-binder]");
     const mobile = window.matchMedia("(max-width: 720px)");
-    const leafIndex = new Map(leaves.map((leaf, index) => [leaf, index]));
-    const idIndex = new Map(leaves.map((leaf, index) => [leaf.dataset.binderLeaf, index]));
+    const navigationLeaves = leaves.filter((leaf) => leaf.dataset.binderNavigation !== "skip");
+    const leafIndex = new Map(navigationLeaves.map((leaf, index) => [leaf, index]));
+    const leavesById = new Map(leaves.map((leaf) => [leaf.dataset.binderLeaf, leaf]));
     const pocketButtons = Array.from(root.querySelectorAll("[data-card-inspector-trigger]"));
     let index = indexFromHash(0);
     let originFocus = null;
     let inspectedIndex = -1;
+    let pointerGesture = null;
+    let suppressClickUntil = 0;
+
+    function physicalLeafNumber(leaf) {
+      return Number.parseInt(leaf && leaf.dataset.binderPhysicalLeaf, 10) || 0;
+    }
+
+    function navigationIndexForLeaf(leaf) {
+      const direct = leafIndex.get(leaf);
+      if (direct !== undefined) return direct;
+      const sourceNumber = physicalLeafNumber(leaf);
+      const following = navigationLeaves.findIndex((candidate) => physicalLeafNumber(candidate) > sourceNumber);
+      return following === -1 ? Math.max(0, navigationLeaves.length - 1) : following;
+    }
 
     function indexFromHash(fallback) {
-      return idIndex.get(leafIdFromHash(window.location.hash)) ?? fallback;
+      const leaf = leavesById.get(leafIdFromHash(window.location.hash));
+      return leaf ? navigationIndexForLeaf(leaf) : fallback;
     }
 
     function ownsCurrentHash() {
-      return idIndex.has(leafIdFromHash(window.location.hash));
+      return leavesById.has(leafIdFromHash(window.location.hash));
     }
 
     function normalizedIndex(candidate) {
-      const bounded = Math.max(0, Math.min(candidate, leaves.length - 1));
+      if (!navigationLeaves.length) return 0;
+      const bounded = Math.max(0, Math.min(candidate, navigationLeaves.length - 1));
       return mobile.matches ? bounded : bounded - (bounded % 2);
     }
 
     function hashFor(leafIndex) {
-      return "#leaf-" + leaves[leafIndex].dataset.binderLeaf;
+      return "#leaf-" + navigationLeaves[leafIndex].dataset.binderLeaf;
     }
 
     function setHash(leafIndex, replace) {
@@ -59,10 +77,10 @@
     function render(syncHash) {
       index = normalizedIndex(index);
       const activeIndexes = mobile.matches ? [index] : [index, index + 1];
-      const activeLeaves = leaves.filter((_leaf, leafIndex) => activeIndexes.includes(leafIndex));
-      leaves.forEach((leaf, leafIndex) => {
-        leaf.classList.toggle("is-active", activeIndexes.includes(leafIndex));
-      });
+      const activeLeaves = activeIndexes
+        .filter((activeIndex) => activeIndex < navigationLeaves.length)
+        .map((activeIndex) => navigationLeaves[activeIndex]);
+      leaves.forEach((leaf) => leaf.classList.toggle("is-active", activeLeaves.includes(leaf)));
       root.querySelectorAll("[data-binder-spread]").forEach((spread) => {
         spread.classList.toggle("is-active", activeLeaves.some((leaf) => spread.contains(leaf)));
       });
@@ -70,11 +88,18 @@
       if (next) next.href = hashFor(normalizedIndex(index + (mobile.matches ? 1 : 2)));
       if (position) {
         const spread = Math.floor(index / 2) + 1;
-        const spreads = Math.ceil(leaves.length / 2);
-        position.textContent = mobile.matches
-          ? "Leaf " + (index + 1) + " of " + leaves.length + " · spread " + spread + " of " + spreads
-          : "Spread " + spread + " of " + spreads + " · leaves " + (index + 1)
-            + (index + 1 < leaves.length ? "–" + (index + 2) : "");
+        const spreadCount = Math.ceil(navigationLeaves.length / 2);
+        const chapterLabels = Array.from(new Set(activeLeaves
+          .map((leaf) => leaf.dataset.binderChapter)
+          .filter(Boolean)));
+        const chapter = chapterLabels.join(" / ");
+        const spreadPosition = "spread " + spread + " of " + spreadCount;
+        const mobileLeaf = mobile.matches
+          ? " · leaf " + (index + 1) + " of " + navigationLeaves.length
+          : "";
+        position.textContent = chapter
+          ? chapter + " · " + spreadPosition + mobileLeaf
+          : "Binder · " + spreadPosition + mobileLeaf;
       }
       root.dataset.binderReady = "true";
       if (syncHash) setHash(index, true);
@@ -105,14 +130,52 @@
 
     function renderHashDestination() {
       if (!ownsCurrentHash()) return;
-      index = indexFromHash(index);
+      const destination = leavesById.get(leafIdFromHash(window.location.hash));
+      index = navigationIndexForLeaf(destination);
+      if (destination && leafIndex.get(destination) === undefined) setHash(index, true);
       render(false);
     }
+
+    if (spreads) {
+      spreads.addEventListener("pointerdown", (event) => {
+        if (!mobile.matches || !event.isPrimary || pointerGesture
+            || !["touch", "pen"].includes(event.pointerType)) return;
+        pointerGesture = {
+          id: event.pointerId,
+          x: event.clientX,
+          y: event.clientY,
+        };
+      });
+      spreads.addEventListener("pointerup", (event) => {
+        if (!pointerGesture || event.pointerId !== pointerGesture.id) return;
+        const xDistance = event.clientX - pointerGesture.x;
+        const yDistance = event.clientY - pointerGesture.y;
+        pointerGesture = null;
+        if (Math.abs(xDistance) < 56 || Math.abs(xDistance) <= Math.abs(yDistance) * 1.25) return;
+        suppressClickUntil = Date.now() + 400;
+        event.preventDefault();
+        move(xDistance < 0 ? 1 : -1);
+      });
+      spreads.addEventListener("pointercancel", (event) => {
+        if (pointerGesture && event.pointerId === pointerGesture.id) pointerGesture = null;
+      });
+    }
+
+    root.addEventListener("click", (event) => {
+      if (Date.now() > suppressClickUntil) return;
+      suppressClickUntil = 0;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
 
     window.addEventListener("hashchange", renderHashDestination);
     window.addEventListener("popstate", renderHashDestination);
     const onMediaChange = () => {
-      if (leaves.length) render((root.dataset.binder !== "waifu" && !window.location.hash) || ownsCurrentHash());
+      if (!leaves.length) return;
+      if (ownsCurrentHash()) {
+        index = navigationIndexForLeaf(leavesById.get(leafIdFromHash(window.location.hash)));
+      }
+      render(false);
     };
     if (mobile.addEventListener) {
       mobile.addEventListener("change", onMediaChange);
@@ -298,6 +361,8 @@
           setField("identity-confidence", "Identity confidence: " + button.dataset.identityConfidence + ".");
         } else if (button.dataset.cardIdentityNote) {
           setField("identity-confidence", "Identity note: " + button.dataset.cardIdentityNote + ".");
+        } else if (button.dataset.cardConfidence === "uncertain") {
+          setField("identity-confidence", "Printing not yet confirmed in hand.");
         } else {
           setField("identity-confidence", "");
         }
@@ -422,11 +487,7 @@
       });
     }
 
-    if (leaves.length) {
-      const syncInitialHash = (root.dataset.binder !== "waifu" && !window.location.hash)
-        || ownsCurrentHash();
-      render(syncInitialHash);
-    }
+    if (leaves.length) render(false);
   }
 
   window.initBinder = initBinder;

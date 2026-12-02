@@ -1,12 +1,19 @@
 {{ $leaf := .leaf }}
 {{ if eq $leaf.kind "transition" }}
-  <section id="leaf-{{ $leaf.id }}" class="binder-leaf binder-transition" data-binder-leaf="{{ $leaf.id }}" data-kind="transition">
-    <p class="binder-transition-role">{{ $leaf.role }}</p>
+  <section id="leaf-{{ $leaf.id }}" class="binder-leaf binder-transition{{ if .presentationHidden }} binder-transition-source{{ end }}" data-binder-leaf="{{ $leaf.id }}" data-kind="transition" data-binder-physical-leaf="{{ $leaf.physical_leaf }}"{{ if .presentationHidden }} data-binder-transition-source data-binder-navigation="skip" aria-hidden="true"{{ end }}>
     <h2>{{ $leaf.heading }}</h2>
     {{ with $leaf.copy }}<p>{{ . }}</p>{{ end }}
   </section>
 {{ else if eq $leaf.kind "cards" }}
-  <section id="leaf-{{ $leaf.id }}" class="binder-leaf binder-card-leaf" data-binder-leaf="{{ $leaf.id }}" data-kind="cards">
+  {{ $chapterLabel := "" }}
+  {{ with $leaf.chapter_order }}
+    {{ $chapterNumber := printf "%d" . }}
+    {{ if le . 5 }}{{ $chapterNumber = index (slice "" "I" "II" "III" "IV" "V") . }}{{ end }}
+    {{ $chapterLabel = printf "Chapter %s" $chapterNumber }}
+  {{ end }}
+  {{ with $leaf.chapter }}{{ $chapterLabel = printf "%s · %s" $chapterLabel . }}{{ end }}
+  <section id="leaf-{{ $leaf.id }}" class="binder-leaf binder-card-leaf" data-binder-leaf="{{ $leaf.id }}" data-kind="cards" data-binder-physical-leaf="{{ $leaf.physical_leaf }}" data-binder-chapter="{{ $chapterLabel }}">
+    {{ if .chapterStart }}<p class="binder-chapter-tab"><span>Chapter {{ .chapterRoman }}</span>{{ $leaf.chapter }}</p>{{ end }}
     <header class="binder-leaf-label">
       <p>{{ $leaf.chapter }}</p>
       <h2>{{ $leaf.theme }}</h2>
@@ -98,7 +105,7 @@
                   data-placement-physical-state="{{ if .placement.physical_state_unknown }}unknown{{ end }}"
                   data-inspector-src="{{ $inspectorSrc }}" data-inspector-width="{{ $inspectorWidth }}"
                   data-inspector-height="{{ $inspectorHeight }}"
-                  aria-label="Inspect {{ $displayName }}, {{ $leaf.theme }} pocket {{ .position }}{{ if and (ne $.binderID "waifu") (eq $classification "proxy") }}{{ if eq $.binderID "emolga-masterset" }}, catalog image, finish unverified{{ else }}, reference image{{ end }}{{ end }}{{ if eq $classification "missing" }}, image unavailable{{ end }}{{ if and (ne $.binderID "waifu") (eq .placement.status "pending") }}, placement pending{{ end }}">
+                  aria-label="Inspect {{ $displayName }}, {{ $leaf.theme }} pocket {{ .position }}{{ if and (ne $.binderID "waifu") (eq $classification "proxy") }}{{ if eq $.binderID "emolga-masterset" }}, catalog image, finish unverified{{ else }}, reference image{{ end }}{{ end }}{{ if eq $classification "missing" }}, image unavailable{{ end }}{{ if and (ne $.binderID "waifu") (eq .placement.status "pending") }}, placement pending{{ end }}{{ if eq $card.confidence "uncertain" }}, printing not yet confirmed in hand{{ end }}">
             {{ if eq $classification "missing" }}
               <span class="binder-missing">{{ $displayName }}<small>Image unavailable</small></span>
             {{ else }}
@@ -122,20 +129,20 @@
                 {{ $large = $source.Resize "900x webp q84" }}
               {{ end }}
               <img src="{{ $thumb.RelPermalink }}"
-                   srcset="{{ $thumb.RelPermalink }} {{ $thumb.Width }}w{{ if ne $large.Width $thumb.Width }}, {{ $large.RelPermalink }} {{ $large.Width }}w{{ end }}"
+                   srcset="{{ $thumb.RelPermalink }} {{ $thumb.Width }}w{{ if and (not $.eager) (ne $large.Width $thumb.Width) }}, {{ $large.RelPermalink }} {{ $large.Width }}w{{ end }}"
                    sizes="(max-width: 860px) 30vw, 180px"
                    width="{{ $thumb.Width }}" height="{{ $thumb.Height }}"
                    alt="{{ if eq $.binderID "waifu" }}{{ $displayName }}{{ with $card.set }}, {{ . }}{{ end }}{{ with $card.number }} {{ . }}{{ end }}{{ else }}{{ $displayName }}, {{ $card.set }} {{ $card.number }}{{ end }}"
                    loading="{{ if $.eager }}eager{{ else }}lazy{{ end }}"
                    {{ if $.eager }}data-initial-binder-image{{ end }}>
             {{ end }}
-            {{ if and (ne $.binderID "waifu") (or (and (eq $classification "proxy") (ne $.binderID "emolga-masterset")) (eq .placement.status "pending") (eq $card.confidence "uncertain")) }}
+            {{ if and (ne $.binderID "waifu") (or (and (eq $classification "proxy") (ne $.binderID "emolga-masterset")) (eq .placement.status "pending")) }}
               <span class="pocket-states">
                 {{ if and (eq $classification "proxy") (ne $.binderID "emolga-masterset") }}<span class="pocket-state">Reference image</span>{{ end }}
                 {{ if eq .placement.status "pending" }}<span class="pocket-state">Placement pending</span>{{ end }}
-                {{ if eq $card.confidence "uncertain" }}<span class="pocket-state">Printing uncertain</span>{{ end }}
               </span>
             {{ end }}
+            {{ if eq $card.confidence "uncertain" }}<span class="pocket-uncertainty-mark" aria-hidden="true"></span>{{ end }}
           </button>
         {{ end }}
       {{ end }}

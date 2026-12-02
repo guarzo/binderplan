@@ -114,12 +114,14 @@ def test_public_binder_preserves_pockets_and_wanted_separation_in_both_builds(tm
     assert len(re.findall(r'\bdata-card-id="emolga-\d{2}"', html)) == 42
     assert len(re.findall(r'data-card-confidence="photo"', html)) == 40
     assert len(re.findall(r'data-card-confidence="uncertain"', html)) == 2
-    assert html.count('Printing uncertain</span>') == 2
+    assert html.count('class="pocket-uncertainty-mark"') == 2
+    assert 'data-binder-legend' in html
+    assert 'Printing not yet confirmed in hand. Select a card for details.' in html
     assert 'class="emolga-image-note"' in html
     assert html.index('class="emolga-image-note"') < html.index('data-binder="emolga-masterset"')
     assert 'TCGdex or DoubleHolo' in html and 'Select a card for its image source' in html
     assert 'Catalog scan</span>' not in html
-    assert html.count('class="pocket-states"') == 2  # Only unresolved identities, never proxy pills.
+    assert 'class="pocket-states"' not in html  # Uncertainty uses corner marks, never art-covering pills.
     assert len(re.findall(r'data-placeholder-wanted="(?:025|081)/BW-P"', html)) == 2
     assert len(re.findall(r'data-card-inspector-trigger[^>]+data-placeholder-wanted=', html)) == 2
     for wanted, width, height in (("025/BW-P", 712, 998), ("081/BW-P", 718, 994)):

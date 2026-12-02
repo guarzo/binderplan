@@ -327,6 +327,23 @@ a.exhibition-entry--directory:hover .exhibition-entry-title { color: var(--foil-
 .gallery-item figcaption { font-size: 0.95rem; line-height: 1.55; }
 .gallery-item figcaption strong { font-family: 'Source Sans 3', sans-serif; font-weight: 600; font-size: 1rem; }
 .binder-intro { margin-bottom: 1.4rem; }
+.binder-afterword { margin-top: clamp(3rem, 7vw, 5rem); }
+.content:has(.gallery-page--binder-title-stage) { padding-top: 1.25rem; }
+.gallery-page--binder-title-stage .single-header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.2rem;
+  margin-bottom: 1.5rem;
+}
+.gallery-page--binder-title-stage .single-header h1 {
+  margin-bottom: 0;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+}
+.gallery-page--binder-title-stage .single-header .description {
+  max-width: 70ch;
+  margin: 0;
+}
 .binder .binder-leaf-label h2 { font-size: clamp(1.45rem, 2.5vw, 1.85rem); line-height: 1.2; }
 .binder .binder-leaf-caption { font-size: 0.96rem; line-height: 1.55; }
 .binder .binder-transition h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
@@ -385,6 +402,8 @@ a.exhibition-entry--directory:hover .exhibition-entry-title { color: var(--foil-
   .exhibition-entry--directory::after { grid-column: 2; grid-row: 1 / span 2; }
   .gallery-page .single-header h1 { font-size: clamp(2.4rem, 9vw, 3.3rem); }
   .gallery-page .single-header .description { font-size: 1.02rem; }
+  .gallery-page--binder-title-stage .single-header { display: block; margin-bottom: 2rem; }
+  .gallery-page--binder-title-stage .single-header .description { margin-top: 0.35rem; }
 }
 @media (max-width: 360px) {
   .site-nav a { font-size: 0.7rem; letter-spacing: 0; }
