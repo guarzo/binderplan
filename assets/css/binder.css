@@ -620,7 +620,7 @@ button.binder-pocket:focus-visible {
 
   .card-inspector-body {
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(12rem, 1fr) auto;
     gap: 0.75rem;
   }
 

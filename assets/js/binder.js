@@ -235,7 +235,7 @@
         }
         if (button.dataset.classification === "proxy") {
           return button.dataset.placeholderWanted
-            ? "Reference image · wanted print, finish and ownership not verified."
+            ? "Reference image · wanted print, not owned; finish unverified."
             : "Reference image · not proof of the physical printing.";
         }
         if (button.dataset.classification === "missing") return "Image unavailable.";

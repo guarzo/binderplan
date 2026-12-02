@@ -105,8 +105,10 @@ def test_page_navigation_and_images_are_local(builds):
     assert html.count('data-inspector-height="') == 105
     assert len(re.findall(r'<a[^>]+data-card-inspector-trigger[^>]+data-trade-card="', html)) == 5
     assert len(re.findall(r'<a(?=[^>]+data-trade-card=)(?=[^>]+href="/images/)[^>]+>', html)) == 5
-    assert all(int(value) > 0 for value in re.findall(r'data-inspector-width="(\d+)"', html))
-    assert all(int(value) > 0 for value in re.findall(r'data-inspector-height="(\d+)"', html))
+    widths = re.findall(r'data-inspector-width="([^"]*)"', html)
+    heights = re.findall(r'data-inspector-height="([^"]*)"', html)
+    assert len(widths) == 105 and all(value.isdigit() and int(value) > 0 for value in widths)
+    assert len(heights) == 105 and all(value.isdigit() and int(value) > 0 for value in heights)
     assert html.count('data-classification="photo-crop"') + html.count('data-classification="exact"') == 105
     assert all(button.get("data-card-language") in {"EN", "JP", "CN"}
                for button in parsed.buttons if button.get("data-classification") == "exact")

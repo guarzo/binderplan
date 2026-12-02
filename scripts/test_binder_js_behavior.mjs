@@ -404,4 +404,8 @@ assert.equal(trainer.afterLocationEvent.hash, "#leaf-v1-04", "Trainer deep links
   cards[0].dispatchEvent({ type: "click" });
   assert.equal(imageNote.textContent, "Reference image · not proof of the physical printing.",
     "owned Emolga cards are not described as wanted");
+  cards[0].setAttribute("data-placeholder-wanted", "025/BW-P");
+  cards[0].dispatchEvent({ type: "click" });
+  assert.equal(imageNote.textContent, "Reference image · wanted print, not owned; finish unverified.",
+    "wanted Emolga references state that the card is not owned");
 }
