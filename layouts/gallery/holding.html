@@ -5,21 +5,20 @@
   <header class="single-header">
     <p class="eyebrow">Still in the collection</p>
     <h1>Holding binder</h1>
-    <p class="description">105 cards still in the collection. Fourteen photographed nine-pocket pages and five separately top-loaded cards.</p>
   </header>
   <div class="gallery-content binder-intro">{{ .Content }}</div>
 
-  <nav class="holding-wayfinding" aria-label="Holding binder sections and pages">
-    <div class="holding-wayfinding-primary">
-      <a href="#leaf-7133">Review <span>36 cards, pages 7133–7137</span></a>
-      <a href="#leaf-7137">Keeper <span>64 cards, pages 7137–7146</span></a>
-      <a href="#leaf-trade">Trade <span>5 actively available top loaders</span></a>
-    </div>
-    <p>Page 7137 is mixed. These links navigate to the first relevant photograph, not a physical divider.</p>
-    <div class="holding-page-links" aria-label="Jump to photographed page">
-      {{ range $holding.pages }}<a href="#leaf-{{ .id }}" aria-label="Go to photographed page {{ .id }}">{{ .id }}</a>{{ end }}
+  <nav class="holding-wayfinding" aria-label="Holding binder pages">
+    <p class="holding-wayfinding-label">Jump to a page</p>
+    <div class="holding-page-links">
+      {{ range $index, $page := $holding.pages }}<a href="#leaf-{{ $page.id }}" aria-label="Go to page {{ add $index 1 }}">Page {{ add $index 1 }}</a>{{ end }}
       <a href="#leaf-trade" aria-label="Go to the digital Trade page">Trade</a>
     </div>
+    <details class="holding-photograph-note">
+      <summary>About these photographs</summary>
+      <p>Pages 1–14 reproduce the photographs made on 24 September 2026, from IMG_7133 to IMG_7146. Review and Keeper describe my sorting decisions, not physical dividers: 36 cards are in Review and 64 are in Keeper, with Page 5 carrying both groups.</p>
+      <p>The five Trade cards were photographed separately in top loaders. They form a digital page here, without photographed binder pocket positions, and are the only Holding cards available for trade.</p>
+    </details>
   </nav>
 
   <div class="binder" data-binder="holding" data-publication-status="published"
@@ -33,12 +32,11 @@
       </nav>
       <div class="binder-spreads" data-binder-spreads>
         {{ range $index, $page := $holding.pages }}
+          {{ $pageNumber := add $index 1 }}
           {{ if eq (mod $index 2) 0 }}<div class="binder-spread" data-binder-spread="{{ add (div $index 2) 1 }}">{{ end }}
-          <section id="leaf-{{ $page.id }}" class="binder-leaf binder-card-leaf" data-binder-leaf="{{ $page.id }}" data-kind="cards" aria-label="Photographed page {{ $page.id }}">
+          <section id="leaf-{{ $page.id }}" class="binder-leaf binder-card-leaf" data-binder-leaf="{{ $page.id }}" data-kind="cards" aria-label="Page {{ $pageNumber }}">
             <header class="binder-leaf-label">
-              <p>Photographed page {{ $page.id }} · 24 September 2026</p>
-              <h2>Holding</h2>
-              <p class="binder-leaf-caption">Placement follows the photograph; sorting follows the confirmed decisions.</p>
+              <h2>Page {{ $pageNumber }}</h2>
             </header>
             <div class="binder-pockets">
               {{ range $page.pockets }}
@@ -49,6 +47,8 @@
                   {{ $image := $card.image }}
                   {{ $identityLabel := $card.identity_confidence }}
                   {{ if eq $image.classification "exact" }}{{ $identityLabel = "scan and exact image match; not checked in hand" }}{{ end }}
+                  {{ $imageProvenance := printf "Archived owner photograph %s" (path.Base $image.source_path) }}
+                  {{ with $image.provider }}{{ $imageProvenance = printf "%s; %s %s" $imageProvenance . $image.upstream_id }}{{ end }}
                   {{ $source := resources.Get (strings.TrimPrefix "assets/" $image.asset_path) }}
                   {{ if not $source }}{{ errorf "missing Holding image for %q" $card.id }}{{ end }}
                   {{ $language := $card.language | default "Not catalogued" }}
@@ -63,10 +63,10 @@
                           data-card-name="{{ $card.name }}" data-card-english-name="{{ $card.name }}"
                           data-card-language="{{ $language }}"
                           data-card-set="{{ $card.set }}" data-card-number="{{ $card.number }}"
-                          data-leaf-theme="Photographed page {{ $page.id }}"
-                          data-inspector-location="Photographed page {{ $page.id }} · pocket {{ .position }}"
+                          data-leaf-theme="Page {{ $pageNumber }}"
+                          data-inspector-location="Page {{ $pageNumber }} · photographed as {{ path.Base $image.source_path }} · pocket {{ .position }}"
                           data-classification="{{ $image.classification }}"
-                          data-image-provenance="{{ $image.provider | default "Archived owner photograph" }}"
+                          data-image-provenance="{{ $imageProvenance }}"
                           data-image-source="{{ $image.source_url }}"
                           data-image-note="{{ $image.note | default (cond (eq $image.classification "exact") "Visually reviewed against the owned printing." "Crop of the owned card in the final photograph. Not a verified catalogue scan.") }}"
                           data-placement-status="confirmed"
@@ -75,37 +75,30 @@
                           data-available="false"
                           data-inspector-src="{{ $large.RelPermalink }}" data-inspector-width="{{ $large.Width }}"
                           data-inspector-height="{{ $large.Height }}"
-                          aria-label="Inspect {{ $card.name }}, {{ $card.status }} · {{ $card.subsection }}, page {{ $page.id }} pocket {{ .position }}; photographed placement, {{ $image.classification }} image; identity {{ $identityLabel }}">
+                          aria-label="Inspect {{ $card.name }}, {{ $card.status }} · {{ $card.subsection }}, page {{ $pageNumber }} pocket {{ .position }}; photographed placement, {{ $image.classification }} image; identity {{ $identityLabel }}">
                     <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}"
-                         alt="{{ $card.name }}{{ if eq $image.classification "exact" }}, reviewed catalogue image{{ else }}, photographed in page {{ $page.id }} pocket {{ .position }}{{ end }}"
+                         alt="{{ $card.name }}{{ if eq $image.classification "exact" }}, reviewed catalogue image{{ else }}, photographed in page {{ $pageNumber }} pocket {{ .position }}{{ end }}"
                          loading="{{ if lt $index 2 }}eager{{ else }}lazy{{ end }}"
                          {{ if lt $index 2 }}data-initial-binder-image{{ end }}>
                   </button>
                 {{ end }}
               {{ end }}
             </div>
-            <details class="holding-page-key">
-              <summary>Cards and sort decisions on page {{ $page.id }}</summary>
-              <ol>
-                {{ range $page.pockets }}{{ if not .empty }}
-                  <li>Pocket {{ .position }}: {{ .card.name }} · {{ .card.status }} / {{ .card.subsection }} · identity {{ if eq .card.image.classification "exact" }}scan and exact image match; not checked in hand{{ else }}{{ .card.identity_confidence }}{{ end }} · {{ .card.image.classification }} image</li>
-                {{ end }}{{ end }}
-              </ol>
-            </details>
           </section>
           {{ if eq (mod $index 2) 1 }}</div>{{ end }}
         {{ end }}
         <div class="binder-spread" data-binder-spread="8">
           <section id="leaf-trade" class="binder-leaf binder-transition holding-trade" data-binder-leaf="trade" data-kind="transition" aria-labelledby="trade-cards">
-            <p class="eyebrow">A digital page · no photographed pocket positions</p>
             <h2 id="trade-cards">Available for trade</h2>
-            <p>Five cards, still owned and photographed separately in top loaders. This is a digital grouping, not a physical binder page. No other Holding card is available.</p>
+            <p>Five cards, still owned and photographed separately in top loaders. No other Holding card is available for trade.</p>
             <div class="holding-trade-items">
               {{ range $tradeIndex, $loader := $holding.top_loaders }}
                 {{ $card := $loader.card }}
                 {{ $image := $card.image }}
                 {{ $identityLabel := $card.identity_confidence }}
                 {{ if eq $image.classification "exact" }}{{ $identityLabel = "scan and exact image match; not checked in hand" }}{{ end }}
+                {{ $imageProvenance := printf "Archived owner photograph %s" (path.Base $image.source_path) }}
+                {{ with $image.provider }}{{ $imageProvenance = printf "%s; %s %s" $imageProvenance . $image.upstream_id }}{{ end }}
                 {{ $source := resources.Get (strings.TrimPrefix "assets/" $image.asset_path) }}
                 {{ if not $source }}{{ errorf "missing Trade image for %q" $card.id }}{{ end }}
                 {{ $thumb := $source }}{{ if gt $source.Width 360 }}{{ $thumb = $source.Resize "360x webp q80" }}{{ end }}
@@ -120,9 +113,9 @@
                           data-card-language="{{ $card.language | default "EN" }}" data-card-set="{{ $card.set }}"
                           data-card-number="{{ $card.number }}" data-leaf-theme="Trade"
                           data-inspector-location="Trade · top loader {{ $tradePosition }}"
-                          data-inspector-placement="Still owned in a separate top loader; not a binder pocket."
+                          data-inspector-placement="Still owned in a separate top loader; not a photographed binder pocket."
                           data-classification="{{ $image.classification }}"
-                          data-image-provenance="{{ $image.provider | default "Archived owner photograph" }}"
+                          data-image-provenance="{{ $imageProvenance }}"
                           data-image-source="{{ $image.source_url }}"
                           data-image-note="{{ $image.note | default (cond (eq $image.classification "exact") "Visually reviewed against the owned printing." "Crop of the owned card in a top loader.") }}"
                           data-placement-status="confirmed" data-sort-status="Trade" data-sort-subsection="Actively available"
@@ -134,15 +127,8 @@
                   </a>
                   <figcaption>
                     <strong>{{ $card.name }}</strong>
-                    <span>Trade · actively available</span>
-                    <small>Still owned · top loader · {{ $image.classification }} image · identity {{ $identityLabel }}</small>
-                    <details class="holding-trade-evidence">
-                      <summary>Image evidence</summary>
-                      <small>Owner photograph: {{ $image.source_path }}</small>
-                      {{ with $image.provider }}<small>Catalogue source: {{ . }} {{ $image.upstream_id }}</small>{{ end }}
-                      {{ with $image.source_url }}<small>Source URL: {{ . }}</small>{{ end }}
-                      {{ with $image.note }}<small>Review note: {{ . }}</small>{{ end }}
-                    </details>
+                    <small>{{ if or (not $card.set) (eq $card.set "None") }}Set not recorded{{ else }}{{ $card.set }}{{ end }}</small>
+                    <span>Available for trade</span>
                   </figcaption>
                 </figure>
               {{ end }}
