@@ -13,10 +13,26 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 SLAB_ROUTES = {
     "definitive-pokemon": (3, 0),
-    "touchstones": (7, 0),
-    "personal-significance": (15, 0),
-    "chinese-exclusives": (6, 0),
+    "touchstones": (11, 0),
+    "personal-significance": (17, 0),
+    "chinese-exclusives": (7, 0),
     "masaki": (2, 3),
+}
+
+NEW_SLABS = {
+    "touchstones": {
+        "touchstone_bulbasaur_first_partner.jpg": "Bulbasaur #037.",
+        "touchstone_charmander_first_partner.jpg": "Charmander #038.",
+        "touchstone_squirtle_first_partner.jpg": "Squirtle #039.",
+        "touchstone_mew_play_prize_pack.jpg": "Mew ex.",
+    },
+    "chinese-exclusives": {
+        "chinese_gengar_cbb3c.webp": "Gengar CBB3C.",
+    },
+    "personal-significance": {
+        "personal_emolga_legendary_treasures.webp": "Emolga Legendary Treasures.",
+        "personal_umbreon_neo_discovery.webp": "Umbreon Neo Discovery.",
+    },
 }
 
 
@@ -99,6 +115,16 @@ def test_slab_routes_keep_local_objects_and_have_an_independent_inspector(site, 
     if wanted:
         assert "data-slab-wanted" in html
         assert [len(group) for group in page.groups] == [owned, wanted]
+
+
+@pytest.mark.parametrize("route,slabs", NEW_SLABS.items())
+def test_new_owned_slabs_render_in_their_confirmed_section(site, route, slabs):
+    html = (site / "gallery" / route / "index.html").read_text()
+    for filename, caption in slabs.items():
+        assert f'../../images/slabs/{filename}' in html
+        assert caption in html
+    if route == "personal-significance":
+        assert "The card is altered" in html
 
 
 def test_preview_check_rejects_a_stale_wall_image(tmp_path):

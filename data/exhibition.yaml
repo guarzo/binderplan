@@ -64,7 +64,7 @@ groups:
         kind: catalogue
         description: Moments in the hobby worth remembering
         shelf_label: Touchstones
-        shelf_count: 7
+        shelf_count: 11
         shelf_faceout:
           image: images/slab-previews/touchstone_celebi_gold_star.webp
           width: 720
@@ -74,7 +74,7 @@ groups:
         kind: catalogue
         description: Cards with irreplaceable personal meaning
         shelf_label: Personal
-        shelf_count: 15
+        shelf_count: 17
   - title: Runs
     note: Collections with a defined outside, even when the pursuit is ongoing.
     shelf: slabs
@@ -91,4 +91,4 @@ groups:
         kind: catalogue
         description: Releases without an international printing
         shelf_label: Chinese
-        shelf_count: 6
+        shelf_count: 7

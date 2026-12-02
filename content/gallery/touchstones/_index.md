@@ -36,4 +36,21 @@ These are reference points for eras and release styles I want represented in the
     <img src="../../images/slabs/touchstone_dragonite_mega_ex.jpg" width="1434" height="2400" srcset="../../images/slab-previews/touchstone_dragonite_mega_ex.webp 720w, ../../images/slab-previews/touchstone_dragonite_mega_ex-1080.webp 1080w, ../../images/slabs/touchstone_dragonite_mega_ex.jpg 1434w" sizes="(max-width: 700px) 82vw, 360px" alt="Graded Japanese Mega Dragonite ex card" loading="lazy">
     <figcaption><strong>Mega Dragonite ex.</strong> Mega Evolution's return, rendered as spectacle.</figcaption>
   </figure>
+  <!-- PSA slab-front images received 2026-12-01. -->
+  <figure class="gallery-item span-half">
+    <img src="../../images/slabs/touchstone_bulbasaur_first_partner.jpg" width="1140" height="1904" srcset="../../images/slab-previews/touchstone_bulbasaur_first_partner.webp 720w, ../../images/slab-previews/touchstone_bulbasaur_first_partner-1080.webp 1080w, ../../images/slabs/touchstone_bulbasaur_first_partner.jpg 1140w" sizes="(max-width: 700px) 82vw, 360px" alt="Graded Bulbasaur card from the English Mega Evolution Black Star first-partner promos" loading="lazy">
+    <figcaption><strong>Bulbasaur #037.</strong> The leaf-green opening of the First Partner trio.</figcaption>
+  </figure>
+  <figure class="gallery-item span-half">
+    <img src="../../images/slabs/touchstone_charmander_first_partner.jpg" width="1140" height="1907" srcset="../../images/slab-previews/touchstone_charmander_first_partner.webp 720w, ../../images/slab-previews/touchstone_charmander_first_partner-1080.webp 1080w, ../../images/slabs/touchstone_charmander_first_partner.jpg 1140w" sizes="(max-width: 700px) 82vw, 360px" alt="Graded Charmander card from the English Mega Evolution Black Star first-partner promos" loading="lazy">
+    <figcaption><strong>Charmander #038.</strong> The trio's warm center, all motion and saturated red.</figcaption>
+  </figure>
+  <figure class="gallery-item span-wide">
+    <img src="../../images/slabs/touchstone_squirtle_first_partner.jpg" width="1140" height="1905" srcset="../../images/slab-previews/touchstone_squirtle_first_partner.webp 720w, ../../images/slab-previews/touchstone_squirtle_first_partner-1080.webp 1080w, ../../images/slabs/touchstone_squirtle_first_partner.jpg 1140w" sizes="(max-width: 700px) 82vw, 360px" alt="Graded Squirtle card from the English Mega Evolution Black Star first-partner promos" loading="lazy">
+    <figcaption><strong>Squirtle #039.</strong> Cool blue closes the First Partner set.</figcaption>
+  </figure>
+  <figure class="gallery-item span-narrow">
+    <img src="../../images/slabs/touchstone_mew_play_prize_pack.jpg" width="1140" height="1909" srcset="../../images/slab-previews/touchstone_mew_play_prize_pack.webp 720w, ../../images/slab-previews/touchstone_mew_play_prize_pack-1080.webp 1080w, ../../images/slabs/touchstone_mew_play_prize_pack.jpg 1140w" sizes="(max-width: 700px) 82vw, 360px" alt="Graded Mew ex card from the Play! Pokémon Prize Pack" loading="lazy">
+    <figcaption><strong>Mew ex.</strong> A soft pastel signal from the Play! Prize Pack line.</figcaption>
+  </figure>
 </div>

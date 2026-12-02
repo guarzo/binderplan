@@ -32,4 +32,9 @@ Chinese-market releases have their own sets, their own numbering, and their own 
     <img src="../../images/slabs/chinese_carmine_sar.jpg" width="1450" height="2400" srcset="../../images/slab-previews/chinese_carmine_sar.webp 720w, ../../images/slab-previews/chinese_carmine_sar-1080.webp 1080w, ../../images/slabs/chinese_carmine_sar.jpg 1450w" sizes="(max-width: 700px) 82vw, 360px" alt="Graded Chinese Carmine special art rare trainer card" loading="lazy">
     <figcaption><strong>Carmine.</strong> A Chinese-exclusive trainer special art.</figcaption>
   </figure>
+  <!-- Owner slab photograph received 2026-12-01; published as a card-only crop. -->
+  <figure class="gallery-item span-full">
+    <img src="../../images/slabs/chinese_gengar_cbb3c.webp" width="1200" height="1940" srcset="../../images/slab-previews/chinese_gengar_cbb3c.webp 720w, ../../images/slab-previews/chinese_gengar_cbb3c-1080.webp 1080w, ../../images/slabs/chinese_gengar_cbb3c.webp 1200w" sizes="(max-width: 700px) 82vw, 360px" alt="Graded Simplified Chinese Gengar card from CBB3C Gem Pack Volume 3" loading="lazy">
+    <figcaption><strong>Gengar CBB3C.</strong> The gem-pack pattern, turned into a darker echo.</figcaption>
+  </figure>
 </div>

@@ -60,6 +60,11 @@ These cards are here because of private memories, milestones, or associations ra
     <img src="../../images/slabs/personal_emolga_shiny_fa.jpg" width="2567" height="4236" srcset="../../images/slab-previews/personal_emolga_shiny_fa.webp 720w, ../../images/slab-previews/personal_emolga_shiny_fa-1080.webp 1080w, ../../images/slabs/personal_emolga_shiny_fa.jpg 2567w" sizes="(max-width: 700px) 82vw, 360px" alt="Graded Japanese full-art Emolga card from Shiny Collection" loading="lazy">
     <figcaption><strong>Emolga Shiny Collection.</strong> The full-art shiny, first edition.</figcaption>
   </figure>
+  <!-- Owner slab photograph received 2026-12-01; published as a card-only crop. -->
+  <figure class="gallery-item span-half">
+    <img src="../../images/slabs/personal_emolga_legendary_treasures.webp" width="1200" height="1980" srcset="../../images/slab-previews/personal_emolga_legendary_treasures.webp 720w, ../../images/slab-previews/personal_emolga_legendary_treasures-1080.webp 1080w, ../../images/slabs/personal_emolga_legendary_treasures.webp 1200w" sizes="(max-width: 700px) 82vw, 360px" alt="Graded Emolga Radiant Collection full-art card from Legendary Treasures" loading="lazy">
+    <figcaption><strong>Emolga Legendary Treasures.</strong> A quieter full art within the wider Emolga story.</figcaption>
+  </figure>
   <figure class="gallery-item span-half">
     <img src="../../images/slabs/personal_iris_fa.jpg" width="1434" height="2400" srcset="../../images/slab-previews/personal_iris_fa.webp 720w, ../../images/slab-previews/personal_iris_fa-1080.webp 1080w, ../../images/slabs/personal_iris_fa.jpg 1434w" sizes="(max-width: 700px) 82vw, 360px" alt="Graded Japanese full-art Iris trainer card" loading="lazy">
     <figcaption><strong>Iris.</strong> Black &amp; White full art, kept for the illustration.</figcaption>
@@ -67,5 +72,10 @@ These cards are here because of private memories, milestones, or associations ra
   <figure class="gallery-item span-half">
     <img src="../../images/slabs/personal_rosa_sar.jpg" width="1438" height="2400" srcset="../../images/slab-previews/personal_rosa_sar.webp 720w, ../../images/slab-previews/personal_rosa_sar-1080.webp 1080w, ../../images/slabs/personal_rosa_sar.jpg 1438w" sizes="(max-width: 700px) 82vw, 360px" alt="Graded Japanese Rosa's Encouragement special art rare card" loading="lazy">
     <figcaption><strong>Rosa.</strong> The modern counterpart, thirteen years later.</figcaption>
+  </figure>
+  <!-- Owner slab photograph received 2026-12-01; published as a card-only crop. -->
+  <figure class="gallery-item span-full">
+    <img src="../../images/slabs/personal_umbreon_neo_discovery.webp" width="1200" height="1900" srcset="../../images/slab-previews/personal_umbreon_neo_discovery.webp 720w, ../../images/slab-previews/personal_umbreon_neo_discovery-1080.webp 1080w, ../../images/slabs/personal_umbreon_neo_discovery.webp 1200w" sizes="(max-width: 700px) 82vw, 360px" alt="Altered Umbreon holographic card from Neo Discovery in a graded slab" loading="lazy">
+    <figcaption><strong>Umbreon Neo Discovery.</strong> The card is altered; it remains here for its personal history.</figcaption>
   </figure>
 </div>
