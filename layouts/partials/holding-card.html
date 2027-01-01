@@ -1,0 +1,44 @@
+{{ $card := .card }}
+{{ $image := $card.image }}
+{{ $identityLabel := $card.identity_confidence }}
+{{ if eq $image.classification "exact" }}{{ $identityLabel = "scan and exact image match; not checked in hand" }}{{ end }}
+{{ $imageProvenance := printf "Archived owner photograph %s" (path.Base $image.source_path) }}
+{{ with $image.provider }}{{ $imageProvenance = printf "%s; %s %s" $imageProvenance . $image.upstream_id }}{{ end }}
+{{ $source := resources.Get (strings.TrimPrefix "assets/" $image.asset_path) }}
+{{ if not $source }}{{ errorf "missing Holding image for %q" $card.id }}{{ end }}
+{{ $language := $card.language | default "Not catalogued" }}
+{{ if eq $language "Not catalogued" }}
+  {{ if in $card.name "Japanese" }}{{ $language = "JP" }}
+  {{ else if in $card.name "English" }}{{ $language = "EN" }}{{ end }}
+{{ end }}
+{{ $thumb := $source }}{{ if gt $source.Width 360 }}{{ $thumb = $source.Resize "360x webp q80" }}{{ end }}
+{{ $large := $source }}{{ if gt $source.Width 900 }}{{ $large = $source.Resize "900x webp q84" }}{{ end }}
+{{ $location := .location }}
+{{ $placement := .placement }}
+{{ $leafTheme := .leafTheme }}
+{{ $collection := .collection }}
+<button class="binder-pocket" type="button" data-pocket data-card-inspector-trigger
+        data-pocket-position="{{ .position }}" data-card-id="{{ $card.id }}"
+        data-card-name="{{ $card.name }}" data-card-english-name="{{ $card.name }}"
+        data-card-language="{{ $language }}"
+        data-card-set="{{ $card.set }}" data-card-number="{{ $card.number }}"
+        data-leaf-theme="{{ $leafTheme }}"
+        data-inspector-collection="{{ $collection }}"
+        data-inspector-location="{{ $location }}"
+        data-inspector-placement="{{ $placement }}"
+        data-classification="{{ $image.classification }}"
+        data-image-provenance="{{ $imageProvenance }}"
+        data-image-source="{{ $image.source_url }}"
+        data-image-note="{{ $image.note | default (cond (eq $image.classification "exact") "Visually reviewed against the owned printing." "Crop of the owned card in the final photograph. Not a verified catalogue scan.") }}"
+        data-placement-status="confirmed"
+        data-sort-status="{{ $card.status }}" data-sort-subsection="{{ $card.subsection }}"
+        data-identity-confidence="{{ $identityLabel }}"
+        data-available="{{ $card.availability }}"
+        data-inspector-src="{{ $large.RelPermalink }}" data-inspector-width="{{ $large.Width }}"
+        data-inspector-height="{{ $large.Height }}"
+        aria-label="Inspect {{ $card.name }}, {{ $card.status }} · {{ $card.subsection }}, {{ $location }}; {{ $placement }}, {{ $image.classification }} image; identity {{ $identityLabel }}">
+  <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}"
+       alt="{{ $card.name }}{{ if eq $image.classification "exact" }}, reviewed catalogue image{{ else }}, photographed {{ $card.placement.source_path | path.Base }}{{ end }}"
+       loading="{{ if .eager }}eager{{ else }}lazy{{ end }}"
+       {{ if .eager }}data-initial-binder-image{{ end }}>
+</button>

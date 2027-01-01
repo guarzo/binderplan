@@ -1,0 +1,30 @@
+{{ $page := .page }}
+{{ $pageNumber := .pageNumber }}
+<section id="leaf-{{ $page.id }}" class="binder-leaf binder-card-leaf" data-binder-leaf="{{ $page.id }}" data-kind="cards" aria-label="Page {{ $pageNumber }}">
+  <header class="binder-leaf-label">
+    <h2>Page {{ $pageNumber }}</h2>
+  </header>
+  <div class="binder-pockets">
+    {{ range $page.pockets }}
+      {{ if .empty }}
+        <div class="binder-pocket is-empty" data-pocket data-pocket-position="{{ .position }}"><span>Empty pocket</span></div>
+      {{ else if eq .card.status "Keeper" }}
+        <a class="binder-pocket holding-card-moved" href="{{ "gallery/keepers/" | relURL }}"
+           data-pocket data-pocket-position="{{ .position }}"
+           aria-label="{{ .card.name }} is now arranged in Keepers">
+          <span>Now in Keepers<small>Page {{ $pageNumber }} · pocket {{ .position }}</small></span>
+        </a>
+      {{ else }}
+        {{ partial "holding-card.html" (dict
+          "card" .card
+          "position" .position
+          "collection" "Holding"
+          "leafTheme" (printf "Page %d" $pageNumber)
+          "location" (printf "Page %d · photographed as %s · pocket %d · 24 September 2026" $pageNumber (path.Base .card.image.source_path) .position)
+          "placement" (printf "Photographed Holding pocket observed on 24 September 2026: Page %d, pocket %d." $pageNumber .position)
+          "eager" $.eager
+        ) }}
+      {{ end }}
+    {{ end }}
+  </div>
+</section>

@@ -54,6 +54,14 @@
       return leavesById.has(leafIdFromHash(window.location.hash));
     }
 
+    function scrollToLegacyHashTarget() {
+      if (ownsCurrentHash() || !window.location.hash || !document.getElementById) return false;
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (!target || !target.classList.contains("holding-legacy-target") || !target.scrollIntoView) return false;
+      target.scrollIntoView({ block: "start" });
+      return true;
+    }
+
     function normalizedIndex(candidate) {
       if (!navigationLeaves.length) return 0;
       const bounded = Math.max(0, Math.min(candidate, navigationLeaves.length - 1));
@@ -129,7 +137,10 @@
     }
 
     function renderHashDestination() {
-      if (!ownsCurrentHash()) return;
+      if (!ownsCurrentHash()) {
+        scrollToLegacyHashTarget();
+        return;
+      }
       const destination = leavesById.get(leafIdFromHash(window.location.hash));
       index = navigationIndexForLeaf(destination);
       if (destination && leafIndex.get(destination) === undefined) setHash(index, true);
@@ -245,6 +256,7 @@
           "stamped-cards": "Stamped Cards",
           "emolga-masterset": "Emolga Masterset",
           waifu: "Trainer Full Arts",
+          keepers: "Keepers",
           holding: "Holding"
         }[root.dataset.binder] || "Collection";
       }
@@ -487,7 +499,10 @@
       });
     }
 
-    if (leaves.length) render(false);
+    if (leaves.length) {
+      render(false);
+      scrollToLegacyHashTarget();
+    }
   }
 
   window.initBinder = initBinder;

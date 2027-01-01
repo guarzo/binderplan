@@ -434,7 +434,7 @@ hr {
   {{ $siteCSS := . | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $siteCSS.RelPermalink }}" integrity="{{ $siteCSS.Data.Integrity }}">
 {{ end }}
-{{ if eq .Layout "holding" }}
+{{ if in (slice "holding" "keepers") .Layout }}
   {{ with resources.Get "css/holding.css" }}
     {{ $holdingCSS := . | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $holdingCSS.RelPermalink }}" integrity="{{ $holdingCSS.Data.Integrity }}">

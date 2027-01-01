@@ -1,0 +1,101 @@
+{{ define "main" }}
+{{ $holding := index .Site.Data "holding-binder" }}
+{{ if not $holding }}{{ errorf "missing holding binder data for Keepers" }}{{ end }}
+{{ $keeperGroups := newScratch }}
+{{ range $pageIndex, $page := $holding.pages }}
+  {{ range $pocket := $page.pockets }}
+    {{ with $pocket.card }}
+      {{ if eq .status "Keeper" }}
+        {{ $keeperGroups.Add .subsection (slice (dict
+          "card" .
+          "photoPageID" $page.id
+          "photoPageNumber" (add $pageIndex 1)
+          "photoPosition" $pocket.position
+        )) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $beautifulMisfits := $keeperGroups.Get "Beautiful Misfits" | default (slice) }}
+{{ $heritage := $keeperGroups.Get "Heritage" | default (slice) }}
+{{ $speciesStudies := $keeperGroups.Get "Species Studies" | default (slice) }}
+{{ $personal := $keeperGroups.Get "Personal" | default (slice) }}
+{{ if or (ne (len $beautifulMisfits) 8) (ne (len $heritage) 28) (ne (len $speciesStudies) 27) (ne (len $personal) 1) }}
+  {{ errorf "unexpected Keeper grouping totals in holding-binder.yaml" }}
+{{ end }}
+{{ $firstPageCards := $beautifulMisfits | append $personal }}
+{{ $keeperPages := slice (dict "id" "keepers-1" "title" "Beautiful Misfits + Personal" "parts" (slice "Beautiful Misfits · 8 cards" "Personal · 1 card") "cards" $firstPageCards "caption" "Digital page 1 of 8 · Beautiful Misfits · 8 cards · Personal · 1 card") }}
+{{ range $partPage, $start := (slice 0 9 18 27) }}
+  {{ $cards := first 9 (after $start $heritage) }}
+  {{ $keeperPages = $keeperPages | append (dict "id" (printf "keepers-%d" (add $partPage 2)) "title" "Heritage" "parts" (slice "Heritage · 28 cards") "cards" $cards "caption" (printf "Digital page %d of 8 · Heritage · 28 cards · part %d of 4" (add $partPage 2) (add $partPage 1))) }}
+{{ end }}
+{{ range $partPage, $start := (slice 0 9 18) }}
+  {{ $cards := first 9 (after $start $speciesStudies) }}
+  {{ $keeperPages = $keeperPages | append (dict "id" (printf "keepers-%d" (add $partPage 6)) "title" "Species Studies" "parts" (slice "Species Studies · 27 cards") "cards" $cards "caption" (printf "Digital page %d of 8 · Species Studies · 27 cards · part %d of 3" (add $partPage 6) (add $partPage 1))) }}
+{{ end }}
+<article class="gallery-page holding-gallery keepers-gallery">
+  <header class="single-header">
+    <p class="eyebrow">Chosen to stay</p>
+    <h1>Keepers</h1>
+  </header>
+  <div class="gallery-content binder-intro">{{ .Content }}</div>
+
+  <nav class="holding-wayfinding" aria-label="Keepers pages">
+    <p class="holding-wayfinding-label">Jump to a part</p>
+    <div class="holding-page-links">
+      {{ range $index, $page := $keeperPages }}<a href="#leaf-{{ $page.id }}" aria-label="Go to {{ $page.title }}, page {{ add $index 1 }}">{{ if eq $index 0 }}Misfits + Personal{{ else if le $index 4 }}Heritage {{ $index }}{{ else }}Species {{ sub $index 4 }}{{ end }}</a>{{ end }}
+    </div>
+    <details class="holding-photograph-note keepers-arrangement-note">
+      <summary>About this arrangement</summary>
+      <p>These eight pages are a digital arrangement, not a physical binder and not physical pockets. The sequence inside Beautiful Misfits, Heritage, and Species Studies follows the photographed order.</p>
+      <p>Each card inspector keeps the photographed page and pocket, plus the photograph date, so the digital arrangement does not replace the physical evidence.</p>
+    </details>
+  </nav>
+
+  <div class="binder" data-binder="keepers" data-publication-status="published"
+       data-pocket-rows="3" data-pocket-columns="3" data-binder-stage-title="true"
+       style="--binder-pocket-columns: 3; --binder-pocket-rows: 3">
+    <div class="binder-stage" data-binder-stage>
+      <nav class="binder-controls" data-binder-controls aria-label="Keepers pages">
+        <a data-binder-prev href="#leaf-keepers-1" aria-label="Previous page"><span aria-hidden="true">&#8249;</span></a>
+        <p data-binder-position aria-live="polite"></p>
+        <a data-binder-next href="#leaf-keepers-3" aria-label="Next page"><span aria-hidden="true">&#8250;</span></a>
+      </nav>
+      <div class="binder-spreads" data-binder-spreads>
+        {{ range $pageIndex, $page := $keeperPages }}
+          {{ if eq (mod $pageIndex 2) 0 }}<div class="binder-spread" data-binder-spread="{{ add (div $pageIndex 2) 1 }}">{{ end }}
+          <section id="leaf-{{ $page.id }}" class="binder-leaf binder-card-leaf" data-binder-leaf="{{ $page.id }}" data-kind="cards" data-binder-chapter="{{ $page.title }}" aria-label="{{ $page.title }}">
+            <header class="binder-leaf-label">
+              <p>{{ delimit $page.parts " · " }}</p>
+              <h2>{{ $page.title }}</h2>
+              <p class="binder-leaf-caption">{{ $page.caption }}</p>
+            </header>
+            <div class="binder-pockets">
+              {{ range $cardIndex, $entry := $page.cards }}
+                {{ $position := add $cardIndex 1 }}
+                {{ $part := $entry.card.subsection }}
+                {{ partial "holding-card.html" (dict
+                  "card" $entry.card
+                  "position" $position
+                  "collection" "Keepers"
+                  "leafTheme" $part
+                  "location" (printf "%s · digital page %d, position %d · photographed Page %d, pocket %d · 24 September 2026" $part (add $pageIndex 1) $position $entry.photoPageNumber $entry.photoPosition)
+                  "placement" (printf "Digital arrangement, not a physical binder pocket. Photographed Page %d, pocket %d, on 24 September 2026." $entry.photoPageNumber $entry.photoPosition)
+                  "eager" (lt $pageIndex 2)
+                ) }}
+              {{ end }}
+              {{ if lt (len $page.cards) 9 }}
+                {{ range seq (add (len $page.cards) 1) 9 }}
+                  <div class="binder-pocket is-empty" data-pocket data-pocket-position="{{ . }}"><span>Open digital position</span></div>
+                {{ end }}
+              {{ end }}
+            </div>
+          </section>
+          {{ if eq (mod $pageIndex 2) 1 }}</div>{{ end }}
+        {{ end }}
+      </div>
+    </div>
+    {{ partial "card-inspector.html" (dict "id" "keepers") }}
+  </div>
+</article>
+{{ end }}

@@ -120,7 +120,7 @@ def test_home_and_approach_present_the_small_polish_contracts(site):
 
 
 def test_live_public_copy_uses_consistent_spelling_and_no_em_dashes(site):
-    excluded = {"gallery/holding/index.html", "guides/volume-2-refinement/index.html"}
+    excluded = {"gallery/holding/index.html", "gallery/keepers/index.html", "guides/volume-2-refinement/index.html"}
     for page in site.rglob("index.html"):
         relative = page.relative_to(site).as_posix()
         if relative in excluded:

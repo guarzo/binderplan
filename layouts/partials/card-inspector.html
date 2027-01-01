@@ -30,7 +30,7 @@
           <p data-card-inspector-field="image-source" hidden></p>
           <p data-card-inspector-field="image-note" hidden></p>
           <p data-card-inspector-field="identity-confidence" hidden></p>
-          {{ if eq .id "holding" }}<p data-card-inspector-field="sort-status" hidden></p>{{ end }}
+          {{ if in (slice "holding" "keepers") .id }}<p data-card-inspector-field="sort-status" hidden></p>{{ end }}
         </div>
       </details>
     </section>
