@@ -62,6 +62,13 @@
 .holding-trade-items figcaption span { color: var(--text-primary); font-size: 0.85rem; }
 .holding-trade-items figcaption small { color: var(--text-muted); font-size: 0.78rem; }
 
+@media (min-width: 721px) {
+  .holding-gallery .binder-spread {
+    height: auto;
+    min-height: clamp(28rem, calc(100svh - 20.5rem), 38rem);
+  }
+}
+
 @media (max-width: 640px) {
   .holding-gallery .single-header { margin-bottom: 0.5rem; }
   .holding-gallery .binder-intro { margin-bottom: 1rem; }

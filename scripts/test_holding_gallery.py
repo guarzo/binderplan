@@ -109,6 +109,7 @@ def test_holding_keeps_photographed_review_pages_and_quiet_keeper_redirects(buil
     assert len(moved) == 2
     assert all(link.get("href") == "/gallery/keepers/" for link in moved)
     assert ".holding-gallery .binder-spread:last-child { grid-template-columns" not in css
+    assert re.search(r'@media \(min-width: 721px\).*?\.holding-gallery \.binder-spread \{[^}]*height: auto;', css, re.S)
     assert len(parsed.trade_cards) == 5
     assert any(section.get("data-binder-leaf") == "trade" and section.get("data-kind") == "transition"
                for section in parsed.sections)
