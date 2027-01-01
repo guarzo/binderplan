@@ -20,6 +20,7 @@ BINDERS = (
     ("waifu", "Trainer Full Arts"),
     ("stamped-cards", "Stamped Cards"),
     ("emolga-masterset", "Emolga Masterset"),
+    ("pikachu-30th", "Pikachu 30th Anniversary"),
 )
 OUTPUT = Path("docs/card-validation-checklist.md")
 PDF_OUTPUT = OUTPUT.with_suffix(".pdf")
@@ -50,7 +51,7 @@ def collect_review_items(root: Path) -> list[dict]:
     published_titles = set()
     for binder_id, title in BINDERS:
         path = root / "data/binders" / f"{binder_id}.yaml"
-        if binder_id == "emolga-masterset" and not path.is_file() and not _published_route(root, binder_id):
+        if binder_id in {"emolga-masterset", "pikachu-30th"} and not path.is_file() and not _published_route(root, binder_id):
             continue
         binder = digital_binder.load_yaml(path)
         if binder["publication_status"] != "published":
@@ -110,6 +111,8 @@ def collect_review_items(root: Path) -> list[dict]:
         for entry in holding["top_loaders"]
     )
     for location, card in (*holding_cards, *top_loaders):
+        if card.get("retired"):
+            continue
         reasons = []
         classification = card["image"]["classification"]
         if classification != "exact":

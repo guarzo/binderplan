@@ -3364,3 +3364,323 @@ cards:
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     note: DoubleHolo 29581 visually reviewed as the English Sword & Shield Black Star
       Promos Jirachi V SWSH299 printing confirmed by the owner; not an in-hand check.
+  pikachu-11:
+    provider: tcgdex
+    upstream_id: 30th-023
+    classification: exact
+    asset_path: assets/images/cards/pikachu-11.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/023/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-12:
+    provider: tcgdex
+    upstream_id: 30th-024
+    classification: exact
+    asset_path: assets/images/cards/pikachu-12.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/024/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-13:
+    provider: tcgdex
+    upstream_id: 30th-025
+    classification: exact
+    asset_path: assets/images/cards/pikachu-13.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/025/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-14:
+    provider: tcgdex
+    upstream_id: 30th-026
+    classification: exact
+    asset_path: assets/images/cards/pikachu-14.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/026/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-15:
+    provider: tcgdex
+    upstream_id: 30th-027
+    classification: exact
+    asset_path: assets/images/cards/pikachu-15.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/027/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-16:
+    provider: tcgdex
+    upstream_id: 30th-028
+    classification: exact
+    asset_path: assets/images/cards/pikachu-16.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/028/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-17:
+    provider: tcgdex
+    upstream_id: 30th-029
+    classification: exact
+    asset_path: assets/images/cards/pikachu-17.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/029/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-18:
+    provider: tcgdex
+    upstream_id: 30th-030
+    classification: exact
+    asset_path: assets/images/cards/pikachu-18.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/030/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-19:
+    provider: tcgdex
+    upstream_id: 30th-031
+    classification: exact
+    asset_path: assets/images/cards/pikachu-19.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/031/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-20:
+    provider: tcgdex
+    upstream_id: 30th-032
+    classification: exact
+    asset_path: assets/images/cards/pikachu-20.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/032/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-21:
+    provider: tcgdex
+    upstream_id: 30th-033
+    classification: exact
+    asset_path: assets/images/cards/pikachu-21.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/033/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-22:
+    provider: tcgdex
+    upstream_id: 30th-034
+    classification: exact
+    asset_path: assets/images/cards/pikachu-22.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/034/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-23:
+    provider: tcgdex
+    upstream_id: 30th-035
+    classification: exact
+    asset_path: assets/images/cards/pikachu-23.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/035/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-24:
+    provider: tcgdex
+    upstream_id: 30th-036
+    classification: exact
+    asset_path: assets/images/cards/pikachu-24.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/036/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-25:
+    provider: tcgdex
+    upstream_id: 30th-037
+    classification: exact
+    asset_path: assets/images/cards/pikachu-25.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/037/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-26:
+    provider: tcgdex
+    upstream_id: 30th-038
+    classification: exact
+    asset_path: assets/images/cards/pikachu-26.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/038/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-27:
+    provider: tcgdex
+    upstream_id: 30th-039
+    classification: exact
+    asset_path: assets/images/cards/pikachu-27.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/039/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-28:
+    provider: tcgdex
+    upstream_id: 30th-040
+    classification: exact
+    asset_path: assets/images/cards/pikachu-28.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/040/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-29:
+    provider: tcgdex
+    upstream_id: 30th-041
+    classification: exact
+    asset_path: assets/images/cards/pikachu-29.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/041/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-30:
+    provider: tcgdex
+    upstream_id: 30th-042
+    classification: exact
+    asset_path: assets/images/cards/pikachu-30.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/042/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-31:
+    provider: tcgdex
+    upstream_id: 30th-043
+    classification: exact
+    asset_path: assets/images/cards/pikachu-31.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/043/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-32:
+    provider: tcgdex
+    upstream_id: 30th-044
+    classification: exact
+    asset_path: assets/images/cards/pikachu-32.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/044/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-33:
+    provider: tcgdex
+    upstream_id: 30th-045
+    classification: exact
+    asset_path: assets/images/cards/pikachu-33.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/045/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-34:
+    provider: tcgdex
+    upstream_id: 30th-046
+    classification: exact
+    asset_path: assets/images/cards/pikachu-34.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/046/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-35:
+    provider: tcgdex
+    upstream_id: 30th-047
+    classification: exact
+    asset_path: assets/images/cards/pikachu-35.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/047/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-36:
+    provider: tcgdex
+    upstream_id: 30th-048
+    classification: exact
+    asset_path: assets/images/cards/pikachu-36.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/048/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-37:
+    provider: tcgdex
+    upstream_id: 30th-049
+    classification: exact
+    asset_path: assets/images/cards/pikachu-37.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/049/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-38:
+    provider: tcgdex
+    upstream_id: 30th-050
+    classification: exact
+    asset_path: assets/images/cards/pikachu-38.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/050/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-39:
+    provider: tcgdex
+    upstream_id: 30th-051
+    classification: exact
+    asset_path: assets/images/cards/pikachu-39.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/051/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-40:
+    provider: tcgdex
+    upstream_id: 30th-052
+    classification: exact
+    asset_path: assets/images/cards/pikachu-40.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/052/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-41:
+    provider: tcgdex
+    upstream_id: 30th-053
+    classification: exact
+    asset_path: assets/images/cards/pikachu-41.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/053/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.
+  pikachu-42:
+    provider: tcgdex
+    upstream_id: 30th-054
+    classification: exact
+    asset_path: assets/images/cards/pikachu-42.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/me/30th/054/high.webp
+    note: Artwork, number and attacks visually matched to the privately held owner
+      binder page.

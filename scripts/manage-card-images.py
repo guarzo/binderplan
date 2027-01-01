@@ -207,8 +207,12 @@ def search_doubleholo_command(args) -> int:
 
 
 def _find_leaf(root: Path, leaf_id: str) -> dict:
-    for volume_id in digital_binder.VOLUME_IDS:
-        manifest = digital_binder.load_yaml(root / "data" / "binders" / f"{volume_id}.yaml")
+    binder_ids = (*digital_binder.VOLUME_IDS, *digital_binder.SIDE_BINDER_IDS, "emolga-masterset")
+    for volume_id in binder_ids:
+        path = root / "data" / "binders" / f"{volume_id}.yaml"
+        if not path.is_file():
+            continue
+        manifest = digital_binder.load_yaml(path)
         for leaf in manifest.get("leaves", []):
             if isinstance(leaf, dict) and leaf.get("id") == leaf_id:
                 return leaf
