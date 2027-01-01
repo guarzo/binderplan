@@ -3194,19 +3194,13 @@ def test_confirmed_to_pending_requires_last_observed_card(tmp_path):
     assert digital_binder.validate_transition(previous, current) == []
 
 
-def test_confirmed_replacement_with_dated_owner_statement_in_ledger_is_allowed(tmp_path):
-    previous = confirmed_project(tmp_path, card_id="abra-01")
-    current = confirmed_project(tmp_path, card_id="kadabra-01")
-    current["volume-1"]["leaves"][0]["pockets"][0]["placement"]["evidence"] = {
-        "type": "owner-statement",
-        "source": "docs/ledger.md",
-        "observed_on": "2026-12-31",
-    }
+OWNER_STATEMENT_LEDGER = """## 2026-12-31 — Confirmed replacement
 
-    assert digital_binder.validate_transition(previous, current) == []
+Abra (`abra-01`) was replaced by Kadabra (`kadabra-01`).
+"""
 
 
-def test_confirmed_replacement_rejects_reused_owner_statement(tmp_path):
+def confirmed_replacement_projects(tmp_path):
     previous = confirmed_project(tmp_path, card_id="abra-01")
     current = confirmed_project(tmp_path, card_id="kadabra-01")
     evidence = {
@@ -3214,10 +3208,65 @@ def test_confirmed_replacement_rejects_reused_owner_statement(tmp_path):
         "source": "docs/ledger.md",
         "observed_on": "2026-12-31",
     }
-    previous["volume-1"]["leaves"][0]["pockets"][0]["placement"]["evidence"] = evidence
     current["volume-1"]["leaves"][0]["pockets"][0]["placement"]["evidence"] = evidence
+    return previous, current, evidence
 
-    errors = digital_binder.validate_transition(previous, current)
+
+def test_confirmed_replacement_with_dated_owner_statement_in_ledger_is_allowed(tmp_path):
+    previous, current, _ = confirmed_replacement_projects(tmp_path)
+
+    assert digital_binder.validate_transition(
+        previous, current, ledger_text=OWNER_STATEMENT_LEDGER
+    ) == []
+
+
+def test_confirmed_replacement_requires_matching_dated_ledger_entry(tmp_path):
+    previous, current, _ = confirmed_replacement_projects(tmp_path)
+
+    errors = digital_binder.validate_transition(
+        previous, current, ledger_text="## 2026-12-30 — Different move\n\nNo matching swap.\n"
+    )
+
+    assert any("confirmed card changed without pending state" in error for error in errors)
+
+
+@pytest.mark.parametrize("ledger_text", [
+    OWNER_STATEMENT_LEDGER.replace("`kadabra-01`", "`alakazam-01`"),
+    OWNER_STATEMENT_LEDGER.replace("`abra-01`", "`alakazam-01`"),
+])
+def test_confirmed_replacement_requires_both_card_ids_in_dated_entry(tmp_path, ledger_text):
+    previous, current, _ = confirmed_replacement_projects(tmp_path)
+
+    errors = digital_binder.validate_transition(previous, current, ledger_text=ledger_text)
+
+    assert any("confirmed card changed without pending state" in error for error in errors)
+
+
+def test_confirmed_replacement_rejects_reused_owner_statement(tmp_path):
+    previous, current, evidence = confirmed_replacement_projects(tmp_path)
+    previous["volume-1"]["leaves"][0]["pockets"][0]["placement"]["evidence"] = evidence
+
+    errors = digital_binder.validate_transition(
+        previous, current, ledger_text=OWNER_STATEMENT_LEDGER
+    )
+
+    assert any("confirmed card changed without pending state" in error for error in errors)
+
+
+def test_later_card_change_rejects_old_statement_and_ledger_entry(tmp_path):
+    previous = confirmed_project(tmp_path, card_id="kadabra-01")
+    current = confirmed_project(tmp_path, card_id="alakazam-01")
+    evidence = {
+        "type": "owner-statement",
+        "source": "docs/ledger.md",
+        "observed_on": "2026-12-31",
+    }
+    for project in (previous, current):
+        project["volume-1"]["leaves"][0]["pockets"][0]["placement"]["evidence"] = evidence
+
+    errors = digital_binder.validate_transition(
+        previous, current, ledger_text=OWNER_STATEMENT_LEDGER
+    )
 
     assert any("confirmed card changed without pending state" in error for error in errors)
 
