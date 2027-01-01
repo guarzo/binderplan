@@ -101,12 +101,14 @@ def test_keepers_use_eight_digital_pages_with_labelled_parts(builds):
 def test_holding_keeps_photographed_review_pages_and_quiet_keeper_redirects(builds):
     path = builds["production"] / "gallery" / "holding" / "index.html"
     html = path.read_text()
+    css = (ROOT / "assets" / "css" / "holding.css").read_text()
     parsed = parse(path)
     assert all(f'<h2>Page {number}</h2>' in html for number in range(1, 6))
     assert all(f'<h2>Page {number}</h2>' not in html for number in range(6, 15))
     moved = [link for link in parsed.links if "holding-card-moved" in link.get("class", "").split()]
     assert len(moved) == 2
     assert all(link.get("href") == "/gallery/keepers/" for link in moved)
+    assert ".holding-gallery .binder-spread:last-child { grid-template-columns" not in css
     assert len(parsed.trade_cards) == 5
     assert any(section.get("data-binder-leaf") == "trade" and section.get("data-kind") == "transition"
                for section in parsed.sections)
@@ -118,8 +120,10 @@ def test_legacy_keeper_page_fragments_resolve_without_javascript(builds):
     parsed = parse(path)
     expected = {f"leaf-{number}" for number in range(7138, 7147)}
     assert expected == {target["id"] for target in parsed.legacy_targets}
-    assert all(f'id="{target}"' in html and 'href="/gallery/keepers/"' in html
-               for target in expected)
+    for target in expected:
+        block = re.search(rf'<p id="{target}"[^>]*>.*?</p>', html, re.S)
+        assert block is not None
+        assert 'href="/gallery/keepers/"' in block.group()
     assert "Pages 6–14 are now arranged in Keepers" in html
 
 

@@ -39,8 +39,6 @@
 .holding-legacy-target { margin: 0.3rem 0; padding-block: 0.3rem; scroll-margin-top: 8rem; }
 .holding-trade-image:focus-visible { outline: 3px solid var(--foil-cyan); outline-offset: 4px; }
 
-.holding-gallery .binder-spread:last-child { grid-template-columns: minmax(0, 1fr); }
-.holding-gallery .binder-spread:last-child::after { display: none; }
 .holding-trade { width: 100%; max-width: 46rem; min-height: 0; margin: 0 auto; padding: var(--binder-leaf-pad); border-top: 1px solid var(--border-faint); }
 .holding-trade h2 { max-width: none; margin: 0.25rem 0 0.7rem; font-size: clamp(1.7rem, 3vw, 2.3rem); }
 .holding-trade > p:not(.eyebrow) { max-width: 65ch; color: var(--text-muted); }
