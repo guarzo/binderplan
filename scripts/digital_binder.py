@@ -1020,7 +1020,7 @@ def _validate_exact_image(card_id: str, record: dict, registry_row: dict, errors
     )
 
 
-def validate_transition(previous: dict, current: dict) -> list[str]:
+def validate_transition(previous: dict, current: dict, ledger_text: str = "") -> list[str]:
     errors: list[str] = []
     previous_pockets = _physical_pockets(previous)
     # A newly introduced binder has no earlier physical state to transition from.
@@ -1045,7 +1045,12 @@ def validate_transition(previous: dict, current: dict) -> list[str]:
                         f"observed_card_id {previous_pocket.get('card_id')}"
                     )
             elif current_status == "confirmed":
-                if current_pocket.get("card_id") != previous_pocket.get("card_id"):
+                if (
+                    current_pocket.get("card_id") != previous_pocket.get("card_id")
+                    and not _is_dated_owner_statement_replacement(
+                        previous_pocket, current_pocket, ledger_text
+                    )
+                ):
                     errors.append(
                         f"{_format_pocket_key(pocket_key)}: confirmed card changed without pending state"
                     )
@@ -1081,6 +1086,84 @@ def _is_occupied_pocket_state(pocket: dict | None) -> bool:
     return bool(pocket and pocket.get("card_id") and pocket.get("status") in PLACEMENT_STATUSES)
 
 
+def _is_dated_owner_statement_replacement(
+    previous_pocket: dict | None, current_pocket: dict | None, ledger_text: str
+) -> bool:
+    if not isinstance(previous_pocket, dict) or not isinstance(current_pocket, dict):
+        return False
+    evidence = current_pocket.get("evidence")
+    if not (
+        isinstance(evidence, dict)
+        and evidence != previous_pocket.get("evidence")
+        and evidence.get("type") == "owner-statement"
+        and evidence.get("source") == "docs/ledger.md"
+        and _valid_date(evidence.get("observed_on"))
+    ):
+        return False
+    outgoing_id = previous_pocket.get("card_id")
+    incoming_id = current_pocket.get("card_id")
+    observed_on = evidence.get("observed_on")
+    if not (
+        isinstance(outgoing_id, str) and outgoing_id
+        and isinstance(incoming_id, str) and incoming_id
+    ):
+        return False
+    for record in _dated_ledger_records(ledger_text, observed_on):
+        if _is_directed_replacement_record(record, outgoing_id, incoming_id):
+            return True
+    return False
+
+
+def _dated_ledger_records(ledger_text: str, observed_on: str) -> list[str]:
+    records: list[str] = []
+    in_dated_section = False
+    for line in ledger_text.splitlines():
+        if line.startswith("## "):
+            heading = line[3:].strip()
+            heading_date = heading.split(maxsplit=1)[0] if heading else ""
+            in_dated_section = heading_date == observed_on
+            continue
+        if in_dated_section:
+            records.append(line)
+    return records
+
+
+def _is_directed_replacement_record(record: str, outgoing_id: str, incoming_id: str) -> bool:
+    if " -> " in record:
+        parts = record.split(" -> ")
+        if len(parts) != 2:
+            return False
+        return bool(
+            _card_id_positions(parts[0], outgoing_id)
+            and _card_id_positions(parts[1], incoming_id)
+        )
+    stripped = record.strip()
+    if not stripped.startswith("|") or not stripped.endswith("|"):
+        return False
+    cells = [cell.strip() for cell in stripped.strip("|").split("|")]
+    return bool(
+        len(cells) >= 2
+        and _card_id_positions(cells[0], outgoing_id)
+        and _card_id_positions(cells[1], incoming_id)
+    )
+
+
+def _card_id_positions(text: str, card_id: str) -> list[int]:
+    positions: list[int] = []
+    start = 0
+    while True:
+        index = text.find(card_id, start)
+        if index < 0:
+            return positions
+        before = text[index - 1] if index else ""
+        after_index = index + len(card_id)
+        after = text[after_index] if after_index < len(text) else ""
+        allowed = "abcdefghijklmnopqrstuvwxyz0123456789-"
+        if (not before or before not in allowed) and (not after or after not in allowed):
+            positions.append(index)
+        start = index + 1
+
+
 def _physical_pockets(project: dict) -> dict[tuple[str, int, int], dict]:
     pockets = {}
     for volume_id, manifest in project.items():
@@ -1105,6 +1188,7 @@ def _physical_pockets(project: dict) -> dict[tuple[str, int, int], dict]:
                     "card_id": pocket.get("card_id"),
                     "status": placement.get("status"),
                     "observed_card_id": placement.get("observed_card_id"),
+                    "evidence": placement.get("evidence"),
                 }
     return pockets
 
@@ -1154,7 +1238,11 @@ def validate_project(root: Path, previous_ref: str | None = None) -> list[str]:
             # A newly introduced photographed side binder has no manifest in the
             # previous commit; compare only binders with an earlier placement record.
             comparable = {key: manifests[key] for key in previous_manifests if key in manifests}
-            errors.extend(validate_transition(previous_manifests, comparable))
+            try:
+                ledger_text = (root / "docs" / "ledger.md").read_text(encoding="utf-8")
+            except OSError:
+                ledger_text = ""
+            errors.extend(validate_transition(previous_manifests, comparable, ledger_text))
 
     return errors
 

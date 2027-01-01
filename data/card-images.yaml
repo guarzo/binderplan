@@ -1172,8 +1172,8 @@ cards:
     reviewed: true
     reviewed_on: '2026-09-22'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/29581/primary.webp
-    note: Planned English SWSH299 replacement selected by curator; physical Chinese
-      card swap remains unconfirmed.
+    note: English SWSH299 DoubleHolo image retained as a proxy for the distinct Chinese
+      CS5.5C 36/66 Jirachi row, which was given away on 2026-12-31.
   jirachi-03:
     provider: doubleholo
     upstream_id: '35931'
@@ -3330,3 +3330,37 @@ cards:
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/37948/large.webp
     note: Image selected from owner-supplied 31-card PDF lot; exact physical printing
       remains unverified.
+  gengar-06:
+    provider: tcgdex
+    upstream_id: swsh8-157
+    classification: exact
+    asset_path: assets/images/cards/gengar-06.webp
+    reviewed: true
+    reviewed_on: '2026-12-31'
+    source_url: https://assets.tcgdex.net/en/swsh/swsh8/157/high.webp
+    note: TCGdex swsh8-157 visually reviewed as the English Fusion Strike Gengar VMAX
+      157/264 printing read in the owner's private photograph; this does not make
+      it an in-hand check.
+  espeon-03:
+    provider: doubleholo
+    upstream_id: '34657'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/espeon-03.webp
+    reviewed: true
+    reviewed_on: '2026-12-31'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/34657/primary.webp
+    note: DoubleHolo 34657 visually reviewed as the Japanese GX Ultra Shiny エーフィGX
+      220/150 SSR printing read in the owner's private photograph; this does not make
+      it an in-hand check.
+  jirachi-05:
+    provider: doubleholo
+    upstream_id: '29581'
+    classification: exact
+    asset_path: assets/images/cards/jirachi-05.webp
+    reviewed: true
+    reviewed_on: '2026-12-31'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/29581/primary.webp
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    note: DoubleHolo 29581 visually reviewed as the English Sword & Shield Black Star
+      Promos Jirachi V SWSH299 printing confirmed by the owner; not an in-hand check.

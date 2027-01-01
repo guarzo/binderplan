@@ -6,18 +6,16 @@ Use the picture to find the card, answer only the listed unknowns, and write the
 
 A card identified from the owner's scan or photograph and matched to a reviewed exact catalogue image is settled for this queue, but remains distinct from an in-hand check. Its registry confidence stays `photo`; Holding retains the scan/image evidence while removing the unresolved queue label. This checklist covers non-exact images, uncertain identities, medium/limited Holding readings without an exact match, and unverified physical placement. The two Emolga wanted reference prints are unowned and are not entries here. The provisional Stamped Snivy is queued without an invented page-eight pocket. The five Trade cards remain owned; only their separately recorded availability is authoritative. Do not edit this generated source file to record checks.
 
-## Priority review (122)
+## Priority review (119)
 
-### Volume I (8)
+### Volume I (5)
 
 | Card | Unknown / answer | Card | Unknown / answer |
 |:--:|:--|:--:|:--|
 | ![Pikachu](../assets/images/cards/pikachu-06.webp){ width=16mm } | PAGE: Leaf 5 \newline Pikachu · Printed: ピカチュウ \newline Number: 242 · pocket 6 · `pikachu-06` \newline Unknown: photo-crop image. \newline Answer: __________________________ |  |  |
 | ![Bulbasaur](../assets/images/cards/bulbasaur-02.webp){ width=16mm } | PAGE: Leaf 7 \newline Bulbasaur · Printed: フシギダネ \newline Number: No.001 · pocket 3 · `bulbasaur-02` \newline Unknown: photo-crop image, printing uncertain. \newline Answer: __________________________ | ![Latias](../assets/images/cards/latias-01.webp){ width=16mm } | Latias \newline Number: 30/30 · pocket 9 · `latias-01` \newline Unknown: photo-crop image. \newline Answer: __________________________ |
-| ![Jirachi](../assets/images/cards/jirachi-02.webp){ width=16mm } | PAGE: Leaf 9 \newline Jirachi · Printed: 基拉祈V \newline Number: 36/66 · pocket 8 · `jirachi-02` \newline Unknown: proxy image. \newline Answer: __________________________ |  |  |
-| ![Gengar](../assets/images/cards/gengar-01.webp){ width=16mm } | PAGE: Leaf 10 \newline Gengar · Printed: 耿鬼VMAX \newline Number: 072/172 · pocket 1 · `gengar-01` \newline Unknown: photo-crop image. \newline Answer: __________________________ |  |  |
 | ![Yveltal](../assets/images/cards/yveltal-02.webp){ width=16mm } | PAGE: Leaf 11 \newline Yveltal · Printed: 伊裴尔塔尔 \newline Number: 135/129 · pocket 3 · `yveltal-02` \newline Unknown: photo-crop image. \newline Answer: __________________________ |  |  |
-| ![Blastoise](../assets/images/cards/blastoise-02.webp){ width=16mm } | PAGE: Leaf 12 \newline Blastoise · Printed: 水箭龟VMAX \newline Number: not recorded · pocket 2 · `blastoise-02` \newline Unknown: photo-crop image, printing uncertain. \newline Answer: __________________________ | ![Espeon](../assets/images/cards/espeon-02.webp){ width=16mm } | Espeon · Printed: 太阳伊布GX \newline Number: 195/151 · pocket 9 · `espeon-02` \newline Unknown: photo-crop image. \newline Answer: __________________________ |
+| ![Blastoise](../assets/images/cards/blastoise-02.webp){ width=16mm } | PAGE: Leaf 12 \newline Blastoise · Printed: 水箭龟VMAX \newline Number: not recorded · pocket 2 · `blastoise-02` \newline Unknown: photo-crop image, printing uncertain. \newline Answer: __________________________ |  |  |
 
 ### Volume II (3)
 

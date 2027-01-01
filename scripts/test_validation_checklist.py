@@ -63,7 +63,7 @@ def test_scan_and_exact_image_matches_leave_the_review_queue():
         if card["image"]["classification"] == "exact"
     }
 
-    assert len(published_photo_exact) == 76
+    assert len(published_photo_exact) == 78
     assert published_photo_exact.isdisjoint(items)
     assert len(holding_exact) == 62
     assert holding_exact.isdisjoint(items)
