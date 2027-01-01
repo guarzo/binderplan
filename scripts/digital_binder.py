@@ -1108,18 +1108,44 @@ def _is_dated_owner_statement_replacement(
         and isinstance(incoming_id, str) and incoming_id
     ):
         return False
-    heading = re.compile(
-        rf"^##\s+{re.escape(observed_on)}(?:\s|$)[^\n]*\n(.*?)(?=^##\s+|\Z)",
-        re.MULTILINE | re.DOTALL,
-    )
-    for section in heading.findall(ledger_text):
-        for record in section.splitlines():
-            outgoing_positions = _card_id_positions(record, outgoing_id)
-            incoming_positions = _card_id_positions(record, incoming_id)
-            if any(outgoing < incoming
-                   for outgoing in outgoing_positions for incoming in incoming_positions):
-                return True
+    for record in _dated_ledger_records(ledger_text, observed_on):
+        if _is_directed_replacement_record(record, outgoing_id, incoming_id):
+            return True
     return False
+
+
+def _dated_ledger_records(ledger_text: str, observed_on: str) -> list[str]:
+    records: list[str] = []
+    in_dated_section = False
+    for line in ledger_text.splitlines():
+        if line.startswith("## "):
+            heading = line[3:].strip()
+            heading_date = heading.split(maxsplit=1)[0] if heading else ""
+            in_dated_section = heading_date == observed_on
+            continue
+        if in_dated_section:
+            records.append(line)
+    return records
+
+
+def _is_directed_replacement_record(record: str, outgoing_id: str, incoming_id: str) -> bool:
+    if " -> " in record:
+        parts = record.split(" -> ")
+        if len(parts) != 2:
+            return False
+        return bool(
+            _card_id_positions(parts[0], outgoing_id)
+            and _card_id_positions(parts[1], incoming_id)
+        )
+    stripped = record.strip()
+    if not stripped.startswith("|") or not stripped.endswith("|"):
+        return False
+    cells = [cell.strip() for cell in stripped.strip("|").split("|")]
+    return bool(
+        len(cells) >= 2
+        and _card_id_positions(cells[0], outgoing_id)
+        and _card_id_positions(cells[1], incoming_id)
+    )
 
 
 def _card_id_positions(text: str, card_id: str) -> list[int]:
@@ -1132,7 +1158,8 @@ def _card_id_positions(text: str, card_id: str) -> list[int]:
         before = text[index - 1] if index else ""
         after_index = index + len(card_id)
         after = text[after_index] if after_index < len(text) else ""
-        if before not in "abcdefghijklmnopqrstuvwxyz0123456789-" and after not in "abcdefghijklmnopqrstuvwxyz0123456789-":
+        allowed = "abcdefghijklmnopqrstuvwxyz0123456789-"
+        if (not before or before not in allowed) and (not after or after not in allowed):
             positions.append(index)
         start = index + 1
 

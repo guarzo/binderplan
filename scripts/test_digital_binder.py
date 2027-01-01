@@ -3196,7 +3196,9 @@ def test_confirmed_to_pending_requires_last_observed_card(tmp_path):
 
 OWNER_STATEMENT_LEDGER = """## 2026-12-31 — Confirmed replacement
 
-Abra (`abra-01`) was replaced by Kadabra (`kadabra-01`).
+| Out, given away | In |
+|---|---|
+| Abra (`abra-01`) | Kadabra (`kadabra-01`) |
 """
 
 
@@ -3212,11 +3214,18 @@ def confirmed_replacement_projects(tmp_path):
     return previous, current, evidence
 
 
-def test_confirmed_replacement_with_dated_owner_statement_in_ledger_is_allowed(tmp_path):
+@pytest.mark.parametrize("ledger_text", [
+    OWNER_STATEMENT_LEDGER,
+    "## 2026-12-31\nabra-01 -> kadabra-01\n",
+    "## 2026-12-31 — Immediate record\n| abra-01 | kadabra-01 |\n",
+])
+def test_confirmed_replacement_with_dated_owner_statement_in_ledger_is_allowed(
+    tmp_path, ledger_text
+):
     previous, current, _ = confirmed_replacement_projects(tmp_path)
 
     assert digital_binder.validate_transition(
-        previous, current, ledger_text=OWNER_STATEMENT_LEDGER
+        previous, current, ledger_text=ledger_text
     ) == []
 
 
@@ -3231,12 +3240,13 @@ def test_confirmed_replacement_requires_matching_dated_ledger_entry(tmp_path):
 
 
 @pytest.mark.parametrize("ledger_text", [
-    "## 2026-12-31 — Reverse move\n\nKadabra (`kadabra-01`) replaced Abra (`abra-01`).\n",
+    "## 2026-12-31 — Reverse move\n\n| kadabra-01 | abra-01 |\n",
     (
         "## 2026-12-31 — Separate records\n\n"
-        "Abra (`abra-01`) replaced Alakazam (`alakazam-01`).\n"
-        "Porygon (`porygon-01`) replaced Kadabra (`kadabra-01`).\n"
+        "| abra-01 | alakazam-01 |\n"
+        "| porygon-01 | kadabra-01 |\n"
     ),
+    "## 2026-12-31 — Prose\n\nAbra (`abra-01`) was replaced by Kadabra (`kadabra-01`).\n",
 ])
 def test_confirmed_replacement_requires_one_directed_ledger_record(tmp_path, ledger_text):
     previous, current, _ = confirmed_replacement_projects(tmp_path)
