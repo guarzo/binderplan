@@ -112,6 +112,9 @@ def test_holding_keeps_photographed_review_pages_and_quiet_keeper_redirects(buil
     assert len(parsed.trade_cards) == 5
     assert any(section.get("data-binder-leaf") == "trade" and section.get("data-kind") == "transition"
                for section in parsed.sections)
+    keepers_html = (builds["production"] / "gallery" / "keepers" / "index.html").read_text()
+    assert re.search(r'data-binder-spread="4">.*?data-binder-leaf="keepers-7".*?data-binder-leaf="keepers-8"', keepers_html, re.S)
+    assert re.search(r'data-binder-spread="3">.*?data-binder-leaf="7137".*?data-binder-leaf="trade"', html, re.S)
 
 
 def test_legacy_keeper_page_fragments_resolve_without_javascript(builds):
@@ -125,6 +128,12 @@ def test_legacy_keeper_page_fragments_resolve_without_javascript(builds):
         assert block is not None
         assert 'href="/gallery/keepers/"' in block.group()
     assert "Pages 6–14 are now arranged in Keepers" in html
+    assert "without JavaScript" not in html
+    assert "from IMG_7133 to IMG_7137" not in html
+    for page_number in range(6, 15):
+        assert f"Photographed Page {page_number}" in html
+    for number in range(7138, 7147):
+        assert f">Photographed page {number}<" not in html
 
 
 def test_only_five_top_loaders_are_marked_actively_available(builds):
@@ -233,5 +242,5 @@ def test_shelf_and_directory_publish_both_collections_and_trade_link(builds):
     home = (builds["production"] / "index.html").read_text()
     gallery = (builds["production"] / "gallery" / "index.html").read_text()
     assert '<span class="room-binder-foot">64</span>' in home
-    assert '<span class="room-binder-foot">36</span>' in home
+    assert '<span class="room-binder-foot">41</span>' in home
     assert "Thirty-six undecided cards" in gallery

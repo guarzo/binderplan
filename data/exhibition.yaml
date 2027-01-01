@@ -45,7 +45,7 @@ groups:
         kind: binder
         description: Thirty-six undecided cards and five still-owned Trade cards
         shelf_label: Holding
-        shelf_foot: "36"
+        shelf_foot: "41"
         shelf_trade:
           title: Trade · actively available
           fragment: leaf-trade
