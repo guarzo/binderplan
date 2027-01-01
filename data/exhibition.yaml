@@ -34,18 +34,24 @@ groups:
         kind: binder
         description: One Pokémon across languages and eras
         shelf_label: Emolga
+      - title: Pikachu 30th Anniversary
+        slug: pikachu-30th
+        kind: binder
+        description: A complete run of thirty numbered Pikachu, plus two Pikachu ex
+        shelf_label: Pikachu 30th
+        shelf_foot: "32"
       - title: Keepers
         slug: keepers
         kind: binder
-        description: Sixty-four chosen cards in a labelled digital arrangement
+        description: Sixty-three chosen cards in a labelled digital arrangement
         shelf_label: Keepers
-        shelf_foot: "64"
+        shelf_foot: "63"
       - title: Holding binder
         slug: holding
         kind: binder
-        description: Thirty-six undecided cards and five still-owned Trade cards
+        description: Thirty-two undecided cards and five still-owned Trade cards
         shelf_label: Holding
-        shelf_foot: "41"
+        shelf_foot: "37"
         shelf_trade:
           title: Trade · actively available
           fragment: leaf-trade

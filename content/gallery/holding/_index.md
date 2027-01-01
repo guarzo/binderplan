@@ -1,6 +1,6 @@
 ---
 title: "Holding binder"
-description: "Thirty-six undecided cards, photographed as they were arranged, plus five cards available for trade."
+description: "Thirty-two undecided cards, photographed as they were arranged, plus five cards available for trade."
 layout: "holding"
 binder: "holding"
 ---

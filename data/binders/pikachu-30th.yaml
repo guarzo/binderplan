@@ -1,0 +1,159 @@
+version: 1
+volume_id: pikachu-30th
+publication_status: published
+pocket_layout:
+  rows: 2
+  columns: 2
+leaves:
+- id: p30-01
+  kind: cards
+  physical_leaf: 1
+  chapter: Pikachu 30th Anniversary
+  chapter_order: 1
+  theme: Page 1
+  pockets:
+  - position: 1
+    card_id: pikachu-11
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 1 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 2
+    card_id: pikachu-12
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 1 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 3
+    card_id: pikachu-13
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 1 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 4
+    card_id: pikachu-14
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 1 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+- id: p30-02
+  kind: cards
+  physical_leaf: 2
+  chapter: Pikachu 30th Anniversary
+  chapter_order: 1
+  theme: Page 2
+  pockets:
+  - position: 1
+    card_id: pikachu-15
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 2 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 2
+    card_id: pikachu-16
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 2 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 3
+    card_id: pikachu-17
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 2 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 4
+    card_id: pikachu-18
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 2 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+- id: p30-03
+  kind: cards
+  physical_leaf: 3
+  chapter: Pikachu 30th Anniversary
+  chapter_order: 1
+  theme: Page 3
+  pockets:
+  - position: 1
+    card_id: pikachu-19
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 3 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 2
+    card_id: pikachu-20
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 3 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 3
+    card_id: pikachu-21
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 3 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 4
+    card_id: pikachu-22
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 3 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+- id: p30-04
+  kind: cards
+  physical_leaf: 4
+  chapter: Pikachu 30th Anniversary
+  chapter_order: 1
+  theme: Page 4
+  pockets:
+  - position: 1
+    card_id: pikachu-23
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 4 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 2
+    card_id: pikachu-24
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 4 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 3
+    card_id: pikachu-25
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 4 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 4
+    card_id: pikachu-26
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 4 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+- id: p30-05
+  kind: cards
+  physical_leaf: 5
+  chapter: Pikachu 30th Anniversary
+  chapter_order: 1
+  theme: Page 5
+  pockets:
+  - position: 1
+    card_id: pikachu-27
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 5 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 2
+    card_id: pikachu-28
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 5 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 3
+    card_id: pikachu-29
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 5 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 4
+    card_id: pikachu-30
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 5 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+- id: p30-06
+  kind: cards
+  physical_leaf: 6
+  chapter: Pikachu 30th Anniversary
+  chapter_order: 1
+  theme: Page 6
+  pockets:
+  - position: 1
+    card_id: pikachu-31
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 6 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 2
+    card_id: pikachu-32
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 6 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 3
+    card_id: pikachu-33
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 6 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 4
+    card_id: pikachu-34
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 6 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+- id: p30-07
+  kind: cards
+  physical_leaf: 7
+  chapter: Pikachu 30th Anniversary
+  chapter_order: 1
+  theme: Page 7
+  pockets:
+  - position: 1
+    card_id: pikachu-35
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 7 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 2
+    card_id: pikachu-36
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 7 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 3
+    card_id: pikachu-37
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 7 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 4
+    card_id: pikachu-38
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 7 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+- id: p30-08
+  kind: cards
+  physical_leaf: 8
+  chapter: Pikachu 30th Anniversary
+  chapter_order: 1
+  theme: Page 8
+  pockets:
+  - position: 1
+    card_id: pikachu-39
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 8 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 2
+    card_id: pikachu-40
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 8 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 3
+    card_id: pikachu-41
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 8 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}
+  - position: 4
+    card_id: pikachu-42
+    placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 8 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}

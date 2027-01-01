@@ -1,4 +1,4 @@
-"""Published Keepers and Holding galleries must keep the 105-card split truthful."""
+"""Published Keepers and Holding galleries must keep the 100-card current split truthful."""
 
 from html.parser import HTMLParser
 from pathlib import Path
@@ -59,7 +59,7 @@ def parse(path):
     return parsed
 
 
-def test_all_105_cards_appear_once_across_keepers_and_holding(builds):
+def test_all_100_current_cards_appear_once_across_keepers_and_holding(builds):
     keepers_path = builds["production"] / "gallery" / "keepers" / "index.html"
     holding_path = builds["production"] / "gallery" / "holding" / "index.html"
     keepers = parse(keepers_path)
@@ -67,18 +67,18 @@ def test_all_105_cards_appear_once_across_keepers_and_holding(builds):
 
     keeper_ids = [card["data-card-id"] for card in keepers.card_triggers]
     holding_ids = [card["data-card-id"] for card in holding.card_triggers]
-    assert len(keeper_ids) == 64
-    assert len(holding_ids) == 41
-    assert len(set(keeper_ids + holding_ids)) == 105
+    assert len(keeper_ids) == 63
+    assert len(holding_ids) == 37
+    assert len(set(keeper_ids + holding_ids)) == 100
     assert all(card.get("data-sort-status") == "Keeper" for card in keepers.card_triggers)
-    assert sum(card.get("data-sort-status") == "Review" for card in holding.card_triggers) == 36
+    assert sum(card.get("data-sort-status") == "Review" for card in holding.card_triggers) == 32
     assert sum(card.get("data-sort-status") == "Trade" for card in holding.card_triggers) == 5
     assert len({section["data-binder-leaf"] for section in keepers.sections
                 if "data-binder-leaf" in section}) == 8
     assert len({section["data-binder-leaf"] for section in holding.sections
                 if "data-binder-leaf" in section}) == 6
-    assert (keepers_path.read_text().count('class="binder-pocket is-empty"') == 8)
-    assert (holding_path.read_text().count('class="binder-pocket is-empty"') == 7)
+    assert (keepers_path.read_text().count('class="binder-pocket is-empty"') == 9)
+    assert (holding_path.read_text().count('class="binder-pocket is-empty"') == 11)
 
 
 def test_keepers_use_eight_digital_pages_with_labelled_parts(builds):
@@ -89,7 +89,7 @@ def test_keepers_use_eight_digital_pages_with_labelled_parts(builds):
     assert "Personal" in html
     assert "Beautiful Misfits · 8 cards" in html
     assert "Heritage · 28 cards" in html
-    assert "Species Studies · 27 cards" in html
+    assert "Species Studies · 26 cards" in html
     assert "Personal · 1 card" in html
     assert "digital arrangement" in html.lower()
     assert "not physical pockets" in html.lower()
@@ -189,19 +189,19 @@ def test_page_navigation_and_images_are_local(builds):
         link.get("href") for link in holding.links
     }
     assert "#leaf-trade" in {link.get("href") for link in holding.links}
-    assert len([img for img in keepers.images + holding.images if img.get("src", "").startswith("/images/")]) == 105
+    assert len([img for img in keepers.images + holding.images if img.get("src", "").startswith("/images/")]) == 100
     assert all(not re.match(r"https?://", img.get("src", "")) for img in keepers.images + holding.images)
     combined = keepers_html + holding_html
-    assert len(re.findall(r'data-card-inspector-trigger[^>]+data-card-id="', combined)) == 105
-    assert combined.count('data-inspector-width="') == 105
-    assert combined.count('data-inspector-height="') == 105
+    assert len(re.findall(r'data-card-inspector-trigger[^>]+data-card-id="', combined)) == 100
+    assert combined.count('data-inspector-width="') == 100
+    assert combined.count('data-inspector-height="') == 100
     widths = re.findall(r'data-inspector-width="([^"]*)"', combined)
     heights = re.findall(r'data-inspector-height="([^"]*)"', combined)
-    assert len(widths) == 105 and all(value.isdigit() and int(value) > 0 for value in widths)
-    assert len(heights) == 105 and all(value.isdigit() and int(value) > 0 for value in heights)
+    assert len(widths) == 100 and all(value.isdigit() and int(value) > 0 for value in widths)
+    assert len(heights) == 100 and all(value.isdigit() and int(value) > 0 for value in heights)
     assert len(re.findall(r'<a[^>]+data-card-inspector-trigger[^>]+data-trade-card="', holding_html)) == 5
     assert len(re.findall(r'<a(?=[^>]+data-trade-card=)(?=[^>]+href="/images/)[^>]+>', holding_html)) == 5
-    assert combined.count('data-classification="photo-crop"') + combined.count('data-classification="exact"') == 105
+    assert combined.count('data-classification="photo-crop"') + combined.count('data-classification="exact"') == 100
     assert all(card.get("data-card-language") in {"EN", "JP", "CN"}
                for card in keepers.card_triggers + holding.card_triggers
                if card.get("data-classification") == "exact")
@@ -242,6 +242,6 @@ def test_shelf_and_directory_publish_both_collections_and_trade_link(builds):
         assert "Keepers" in listing
     home = (builds["production"] / "index.html").read_text()
     gallery = (builds["production"] / "gallery" / "index.html").read_text()
-    assert '<span class="room-binder-foot">64</span>' in home
-    assert '<span class="room-binder-foot">41</span>' in home
-    assert "Thirty-six undecided cards" in gallery
+    assert '<span class="room-binder-foot">63</span>' in home
+    assert '<span class="room-binder-foot">37</span>' in home
+    assert "Thirty-two undecided cards" in gallery

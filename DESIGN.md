@@ -76,7 +76,7 @@ The site is a personal, low-glare place to linger with art. The homepage frames 
 
 **Key Characteristics:** image-first; warm but restrained; navigable like a book; visibly distinct treatment for photographed slabs versus reconstructed binder leaves; factual provenance and physical uncertainty available without pretending a catalogue image is an in-hand check.
 
-The main layout is not an identical grid of cards. Homepage frames, a two-shelf bookcase, directory rows, two-leaf desktop spreads, single-leaf mobile pages, and whole-slab viewing have different purposes. Do not force slabs into pockets or fabricate physical locations for the Trainer PDF-order sequence or top-loaded Trade cards.
+The main layout is not an identical grid of cards. Homepage frames, a two-shelf bookcase, directory rows, two-leaf desktop spreads, single-leaf mobile pages, and whole-slab viewing have different purposes. Do not force slabs into pockets or fabricate physical locations for the Trainer PDF-order sequence or top-loaded Trade cards. The Pikachu 30th Anniversary binder follows private owner-page evidence in its 2×2 physical order; that evidence is described in the repository without publishing the private photos.
 
 ## 2. Colors
 

@@ -8,6 +8,8 @@
     {{ range $page.pockets }}
       {{ if .empty }}
         <div class="binder-pocket is-empty" data-pocket data-pocket-position="{{ .position }}"><span>Empty pocket</span></div>
+      {{ else if .card.retired }}
+        <div class="binder-pocket is-empty" data-pocket data-pocket-position="{{ .position }}"><span>Empty pocket</span></div>
       {{ else if eq .card.status "Keeper" }}
         <a class="binder-pocket holding-card-moved" href="{{ "gallery/keepers/" | relURL }}"
            data-pocket data-pocket-position="{{ .position }}"

@@ -44,6 +44,24 @@ COUNTS = {
     ("Keeper", "Species Studies"): 27,
     ("Trade", "Actively available"): 5,
 }
+RETIRED_IDS = {
+    "holding-p12-07", "holding-p12-09", "holding-p13-01",
+    "holding-p13-02", "holding-p13-03",
+}
+RETIRED_RECORD = {
+    "on": "2027-01-01",
+    "reason": "Owner confirmed this loose copy is a duplicate of a card in the Pikachu 30th Anniversary binder.",
+}
+CURRENT_COUNTS = {
+    ("Review", "EDGE Watches"): 6,
+    ("Review", "Existing-theme EDGE"): 6,
+    ("Review", "REDUNDANT"): 20,
+    ("Keeper", "Personal"): 1,
+    ("Keeper", "Beautiful Misfits"): 8,
+    ("Keeper", "Heritage"): 28,
+    ("Keeper", "Species Studies"): 26,
+    ("Trade", "Actively available"): 5,
+}
 
 
 def require(condition, message):
@@ -145,7 +163,17 @@ def validate(data, root=ROOT, *, check_assets=True, write_assets=False):
         rows.append(item["card"])
         source_cards.setdefault(trade_source, []).append(item["card"])
     require(len(rows) == 105, "expected 100 pockets and five top loaders")
-    require(Counter((card["status"], card["subsection"]) for card in rows) == COUNTS, "sort totals differ from owner-confirmed reconciliation")
+    require(Counter((card["status"], card["subsection"]) for card in rows) == COUNTS, "recorded photograph sort totals differ from owner-confirmed reconciliation")
+    retired_ids = {card["id"] for card in rows if card.get("retired")}
+    require(retired_ids == RETIRED_IDS, "retired Holding cards differ from the owner-confirmed five Pikachu spares")
+    require(all(card.get("retired") == RETIRED_RECORD for card in rows if card["id"] in RETIRED_IDS),
+            "retired Holding evidence differs from the owner decision")
+    require(not any("retired" in card for card in rows if card["id"] not in RETIRED_IDS),
+            "unexpected retired Holding card")
+    current_rows = [card for card in rows if card["id"] not in RETIRED_IDS]
+    require(len(current_rows) == 100, "current Holding and Keepers total must be 100 cards")
+    require(Counter((card["status"], card["subsection"]) for card in current_rows) == CURRENT_COUNTS,
+            "current totals differ from 63 Keepers, 32 undecided and 5 Trade")
     for source, cards in source_cards.items():
         source_image = root / source
         with Image.open(source_image) as image:
@@ -261,7 +289,7 @@ def main():
     args = parser.parse_args()
     data = yaml.safe_load((ROOT / "data/holding-binder.yaml").read_text())
     count = validate(data, check_assets=args.check, write_assets=args.write)
-    print(f"Holding: {count} owned cards, 100 pockets, five top loaders; archives verified; crops and exact derivatives {'reproduced' if args.check else 'written'}")
+    print(f"Holding: {count} recorded cards, 100 current cards shown, 100 photographed pockets, five top loaders; archives verified; crops and exact derivatives {'reproduced' if args.check else 'written'}")
 
 
 if __name__ == "__main__":

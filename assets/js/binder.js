@@ -255,6 +255,7 @@
           "volume-2": "Volume II",
           "stamped-cards": "Stamped Cards",
           "emolga-masterset": "Emolga Masterset",
+          "pikachu-30th": "Pikachu 30th Anniversary",
           waifu: "Trainer Full Arts",
           keepers: "Keepers",
           holding: "Holding"

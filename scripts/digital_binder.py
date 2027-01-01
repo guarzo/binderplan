@@ -30,7 +30,7 @@ GENERATED_FIELDS = (
 )
 
 VOLUME_IDS = ("volume-1", "volume-2")
-SIDE_BINDER_IDS = ("waifu", "stamped-cards")
+SIDE_BINDER_IDS = ("waifu", "stamped-cards", "pikachu-30th")
 PUBLICATION_STATUSES = {"draft", "published"}
 LEAF_KINDS = {"cards", "transition"}
 TRANSITION_ROLES = {"volume-opening", "chapter", "volume-closing"}
@@ -61,6 +61,7 @@ PUBLIC_BINDER_ROUTES = {
     "volume-1": Path("gallery/volume-1/index.html"),
     "volume-2": Path("gallery/volume-2/index.html"),
     "emolga-masterset": Path("gallery/emolga-masterset/index.html"),
+    "pikachu-30th": Path("gallery/pikachu-30th/index.html"),
     "waifu": Path("gallery/waifu/index.html"),
     "stamped-cards": Path("gallery/stamped-cards/index.html"),
 }
@@ -856,10 +857,25 @@ def _validate_placement(root: Path, volume_id: str, leaf_label: str, position: i
         if not isinstance(evidence_type, str) or not evidence_type.strip():
             errors.append(f"{label}: placement evidence type must be a nonempty string")
         source = evidence.get("source")
-        _validate_existing_relative_file(root, source, f"{label}: placement evidence source", errors)
+        private_source_date = None
+        if evidence_type == "private-owner-photo":
+            match = re.fullmatch(
+                r"owner's binder page \d+ photo, (\d{4}-\d{2}-\d{2}), held privately",
+                source if isinstance(source, str) else "",
+            )
+            if not match:
+                errors.append(
+                    f"{label}: private-owner-photo source must name the page/date and say it is held privately"
+                )
+            else:
+                private_source_date = match.group(1)
+        else:
+            _validate_existing_relative_file(root, source, f"{label}: placement evidence source", errors)
         observed_on = evidence.get("observed_on")
         if not _valid_date(observed_on):
             errors.append(f"{label}: placement evidence observed_on must be YYYY-MM-DD")
+        elif private_source_date and observed_on != private_source_date:
+            errors.append(f"{label}: private-owner-photo source date must match observed_on")
 
     if status == "confirmed":
         for key in ("observed_card_id", "physical_state_unknown"):

@@ -5,7 +5,7 @@
 {{ range $pageIndex, $page := $holding.pages }}
   {{ range $pocket := $page.pockets }}
     {{ with $pocket.card }}
-      {{ if eq .status "Keeper" }}
+      {{ if and (eq .status "Keeper") (not .retired) }}
         {{ $keeperGroups.Add .subsection (slice (dict
           "card" .
           "photoPageID" $page.id
@@ -20,7 +20,7 @@
 {{ $heritage := $keeperGroups.Get "Heritage" | default (slice) }}
 {{ $speciesStudies := $keeperGroups.Get "Species Studies" | default (slice) }}
 {{ $personal := $keeperGroups.Get "Personal" | default (slice) }}
-{{ if or (ne (len $beautifulMisfits) 8) (ne (len $heritage) 28) (ne (len $speciesStudies) 27) (ne (len $personal) 1) }}
+{{ if or (ne (len $beautifulMisfits) 8) (ne (len $heritage) 28) (ne (len $speciesStudies) 26) (ne (len $personal) 1) }}
   {{ errorf "unexpected Keeper grouping totals in holding-binder.yaml" }}
 {{ end }}
 {{ $firstPageCards := $beautifulMisfits | append $personal }}
@@ -31,7 +31,7 @@
 {{ end }}
 {{ range $partPage, $start := (slice 0 9 18) }}
   {{ $cards := first 9 (after $start $speciesStudies) }}
-  {{ $keeperPages = $keeperPages | append (dict "id" (printf "keepers-%d" (add $partPage 6)) "title" "Species Studies" "parts" (slice "Species Studies · 27 cards") "cards" $cards "caption" (printf "Digital page %d of 8 · Species Studies · 27 cards · part %d of 3" (add $partPage 6) (add $partPage 1))) }}
+  {{ $keeperPages = $keeperPages | append (dict "id" (printf "keepers-%d" (add $partPage 6)) "title" "Species Studies" "parts" (slice "Species Studies · 26 cards") "cards" $cards "caption" (printf "Digital page %d of 8 · Species Studies · 26 cards · part %d of 3" (add $partPage 6) (add $partPage 1))) }}
 {{ end }}
 <article class="gallery-page holding-gallery keepers-gallery">
   <header class="single-header">
