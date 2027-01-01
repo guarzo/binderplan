@@ -102,6 +102,12 @@ def test_pikachu_registry_and_images_match_the_30th_catalogue_run():
     assert all(images[row["id"]]["classification"] == "exact" for row in rows)
     assert all(images[row["id"]]["provider"] == "tcgdex" for row in rows)
     assert all(images[row["id"]]["reviewed"] is True for row in rows)
+    for card_id in ("pikachu-27", "pikachu-28", "pikachu-29", "pikachu-30"):
+        note = images[card_id]["note"].lower()
+        assert "artwork and attack" in note
+        assert "number" in note
+        assert "catalogue" in note
+        assert "number and attacks visually matched" not in note
 
 
 def test_holding_records_all_photographed_cards_but_retires_only_named_spares():

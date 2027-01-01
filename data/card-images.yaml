@@ -3532,8 +3532,8 @@ cards:
     reviewed: true
     reviewed_on: '2027-01-01'
     source_url: https://assets.tcgdex.net/en/me/30th/039/high.webp
-    note: Artwork, number and attacks visually matched to the privately held owner
-      binder page.
+    note: Printed number only partly readable; catalogue number identified from
+      artwork and attack match to the privately held owner binder page.
   pikachu-28:
     provider: tcgdex
     upstream_id: 30th-040
@@ -3542,8 +3542,8 @@ cards:
     reviewed: true
     reviewed_on: '2027-01-01'
     source_url: https://assets.tcgdex.net/en/me/30th/040/high.webp
-    note: Artwork, number and attacks visually matched to the privately held owner
-      binder page.
+    note: Printed number only partly readable; catalogue number identified from
+      artwork and attack match to the privately held owner binder page.
   pikachu-29:
     provider: tcgdex
     upstream_id: 30th-041
@@ -3552,8 +3552,8 @@ cards:
     reviewed: true
     reviewed_on: '2027-01-01'
     source_url: https://assets.tcgdex.net/en/me/30th/041/high.webp
-    note: Artwork, number and attacks visually matched to the privately held owner
-      binder page.
+    note: Printed number unreadable; catalogue number identified from artwork and
+      attack match to the privately held owner binder page.
   pikachu-30:
     provider: tcgdex
     upstream_id: 30th-042
@@ -3562,8 +3562,8 @@ cards:
     reviewed: true
     reviewed_on: '2027-01-01'
     source_url: https://assets.tcgdex.net/en/me/30th/042/high.webp
-    note: Artwork, number and attacks visually matched to the privately held owner
-      binder page.
+    note: Printed number unreadable; catalogue number identified from artwork and
+      attack match to the privately held owner binder page.
   pikachu-31:
     provider: tcgdex
     upstream_id: 30th-043
