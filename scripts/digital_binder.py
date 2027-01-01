@@ -1047,7 +1047,7 @@ def validate_transition(previous: dict, current: dict) -> list[str]:
             elif current_status == "confirmed":
                 if (
                     current_pocket.get("card_id") != previous_pocket.get("card_id")
-                    and not _is_dated_owner_statement_replacement(current_pocket)
+                    and not _is_dated_owner_statement_replacement(previous_pocket, current_pocket)
                 ):
                     errors.append(
                         f"{_format_pocket_key(pocket_key)}: confirmed card changed without pending state"
@@ -1084,12 +1084,15 @@ def _is_occupied_pocket_state(pocket: dict | None) -> bool:
     return bool(pocket and pocket.get("card_id") and pocket.get("status") in PLACEMENT_STATUSES)
 
 
-def _is_dated_owner_statement_replacement(pocket: dict | None) -> bool:
-    if not isinstance(pocket, dict):
+def _is_dated_owner_statement_replacement(
+    previous_pocket: dict | None, current_pocket: dict | None
+) -> bool:
+    if not isinstance(previous_pocket, dict) or not isinstance(current_pocket, dict):
         return False
-    evidence = pocket.get("evidence")
+    evidence = current_pocket.get("evidence")
     return bool(
         isinstance(evidence, dict)
+        and evidence != previous_pocket.get("evidence")
         and evidence.get("type") == "owner-statement"
         and evidence.get("source") == "docs/ledger.md"
         and _valid_date(evidence.get("observed_on"))

@@ -3206,9 +3206,32 @@ def test_confirmed_replacement_with_dated_owner_statement_in_ledger_is_allowed(t
     assert digital_binder.validate_transition(previous, current) == []
 
 
-def test_confirmed_replacement_without_ledger_owner_statement_is_rejected(tmp_path):
+def test_confirmed_replacement_rejects_reused_owner_statement(tmp_path):
     previous = confirmed_project(tmp_path, card_id="abra-01")
     current = confirmed_project(tmp_path, card_id="kadabra-01")
+    evidence = {
+        "type": "owner-statement",
+        "source": "docs/ledger.md",
+        "observed_on": "2026-12-31",
+    }
+    previous["volume-1"]["leaves"][0]["pockets"][0]["placement"]["evidence"] = evidence
+    current["volume-1"]["leaves"][0]["pockets"][0]["placement"]["evidence"] = evidence
+
+    errors = digital_binder.validate_transition(previous, current)
+
+    assert any("confirmed card changed without pending state" in error for error in errors)
+
+
+@pytest.mark.parametrize("evidence", [
+    {"type": "owner-statement", "source": "docs/other-ledger.md", "observed_on": "2026-12-31"},
+    {"type": "owner-statement", "source": "docs/ledger.md"},
+    {"type": "owner-statement", "source": "docs/ledger.md", "observed_on": "invalid"},
+    {"type": "published-photo", "source": "docs/ledger.md", "observed_on": "2026-12-31"},
+])
+def test_confirmed_replacement_without_qualifying_owner_statement_is_rejected(tmp_path, evidence):
+    previous = confirmed_project(tmp_path, card_id="abra-01")
+    current = confirmed_project(tmp_path, card_id="kadabra-01")
+    current["volume-1"]["leaves"][0]["pockets"][0]["placement"]["evidence"] = evidence
 
     errors = digital_binder.validate_transition(previous, current)
 
