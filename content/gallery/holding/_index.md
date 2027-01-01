@@ -1,8 +1,8 @@
 ---
 title: "Holding binder"
-description: "The cards still in the box, photographed page by page. Five are up for trade."
+description: "Thirty-six undecided cards, photographed as they were arranged, plus five cards available for trade."
 layout: "holding"
 binder: "holding"
 ---
 
-The cards still in the box, photographed page by page. Five are up for trade.
+The undecided cards, photographed as they were arranged. Five are still available for trade.

@@ -34,12 +34,18 @@ groups:
         kind: binder
         description: One Pokémon across languages and eras
         shelf_label: Emolga
+      - title: Keepers
+        slug: keepers
+        kind: binder
+        description: Sixty-four chosen cards in a labelled digital arrangement
+        shelf_label: Keepers
+        shelf_foot: "64"
       - title: Holding binder
         slug: holding
         kind: binder
-        description: One hundred photographed pockets and five still-owned Trade cards
+        description: Thirty-six undecided cards and five still-owned Trade cards
         shelf_label: Holding
-        shelf_foot: "105"
+        shelf_foot: "41"
         shelf_trade:
           title: Trade · actively available
           fragment: leaf-trade

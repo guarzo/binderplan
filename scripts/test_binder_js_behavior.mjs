@@ -149,6 +149,18 @@ class FakeDocument extends FakeElement {
     super("document");
   }
   createElement(tagName) { return new FakeElement(tagName); }
+  getElementById(id) {
+    let found = null;
+    const visit = (element) => {
+      if (found || element.getAttribute("id") !== id) {
+        element.children.forEach(visit);
+        return;
+      }
+      found = element;
+    };
+    visit(this);
+    return found;
+  }
 }
 
 function keyboardEvent(key, target) {
@@ -381,6 +393,29 @@ assert.equal(trainer.initial.hash, "", "Trainer gallery opens at its introductio
 assert.equal(trainer.afterBreakpoint.hash, "", "Breakpoint changes must not add a hash to the Trainer gallery");
 assert.equal(trainer.afterRight.hash, "#leaf-v1-02", "Trainer page navigation still updates the leaf hash");
 assert.equal(trainer.afterLocationEvent.hash, "#leaf-v1-04", "Trainer deep links remain navigable");
+
+// Retired Holding fragments remain useful after binder JavaScript initializes.
+{
+  const { document, root } = buildBinder("holding");
+  const legacyTarget = new FakeElement("p", {
+    id: "leaf-7146",
+    class: "holding-legacy-target",
+  });
+  let scrolls = 0;
+  legacyTarget.classList.add("holding-legacy-target");
+  legacyTarget.scrollIntoView = () => { scrolls += 1; };
+  document.append(legacyTarget);
+  const window = {
+    location: { hash: "#leaf-7146" },
+    history: { pushState() {}, replaceState() {} },
+    matchMedia() { return { matches: true, addEventListener() {} }; },
+    addEventListener() {},
+  };
+  vm.runInContext(binderScript, vm.createContext({ window, document, Element: FakeElement, console }));
+  document.dispatchEvent({ type: "DOMContentLoaded" });
+  assert.equal(root.dataset.binderReady, "true");
+  assert.equal(scrolls, 1, "legacy photographed-page links scroll to the explanatory target");
+}
 
 // The homepage wall uses the same inspector details without adding binder leaves.
 {

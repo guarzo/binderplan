@@ -5,6 +5,8 @@ description: "Where cards live outside the binder"
 
 The holding box keeps the binder from getting crowded while preserving cards you genuinely enjoy. It is a place to wait, compare, and change your mind. Some of my favorite binder cards spent months there before their spot became obvious.
 
+On this site, cards I have chosen to keep appear in the **Keepers** digital arrangement. **Holding** shows the 36 undecided cards in their photographed order, followed by the five separately top-loaded cards still available for trade. The digital pages do not claim new physical pockets.
+
 ---
 
 ## Core Rule
