@@ -998,6 +998,15 @@
     "number": "195/151",
     "confidence": "confirmed"
   },
+  "espeon-03": {
+    "id": "espeon-03",
+    "species": "Espeon",
+    "card_name": "エーフィGX",
+    "language": "JP",
+    "set": "GX Ultra Shiny",
+    "number": "220/150 SSR",
+    "confidence": "photo"
+  },
   "flareon-01": {
     "id": "flareon-01",
     "species": "Flareon",
@@ -1086,6 +1095,15 @@
     "language": "JP",
     "set": "Darkness, and to Light",
     "number": "No.094",
+    "confidence": "photo"
+  },
+  "gengar-06": {
+    "id": "gengar-06",
+    "species": "Gengar",
+    "card_name": "Gengar VMAX",
+    "language": "EN",
+    "set": "Fusion Strike",
+    "number": "157/264",
     "confidence": "photo"
   },
   "gengar-mimikyu-01": {
@@ -1401,6 +1419,15 @@
     "language": "JP",
     "set": "Temple of Anger",
     "number": "",
+    "confidence": "confirmed"
+  },
+  "jirachi-05": {
+    "id": "jirachi-05",
+    "species": "Jirachi",
+    "card_name": "Jirachi V",
+    "language": "EN",
+    "set": "Sword & Shield Black Star Promos",
+    "number": "SWSH299",
     "confidence": "confirmed"
   },
   "joltik-01": {

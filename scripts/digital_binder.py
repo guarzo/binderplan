@@ -1045,7 +1045,10 @@ def validate_transition(previous: dict, current: dict) -> list[str]:
                         f"observed_card_id {previous_pocket.get('card_id')}"
                     )
             elif current_status == "confirmed":
-                if current_pocket.get("card_id") != previous_pocket.get("card_id"):
+                if (
+                    current_pocket.get("card_id") != previous_pocket.get("card_id")
+                    and not _is_dated_owner_statement_replacement(current_pocket)
+                ):
                     errors.append(
                         f"{_format_pocket_key(pocket_key)}: confirmed card changed without pending state"
                     )
@@ -1081,6 +1084,18 @@ def _is_occupied_pocket_state(pocket: dict | None) -> bool:
     return bool(pocket and pocket.get("card_id") and pocket.get("status") in PLACEMENT_STATUSES)
 
 
+def _is_dated_owner_statement_replacement(pocket: dict | None) -> bool:
+    if not isinstance(pocket, dict):
+        return False
+    evidence = pocket.get("evidence")
+    return bool(
+        isinstance(evidence, dict)
+        and evidence.get("type") == "owner-statement"
+        and evidence.get("source") == "docs/ledger.md"
+        and _valid_date(evidence.get("observed_on"))
+    )
+
+
 def _physical_pockets(project: dict) -> dict[tuple[str, int, int], dict]:
     pockets = {}
     for volume_id, manifest in project.items():
@@ -1105,6 +1120,7 @@ def _physical_pockets(project: dict) -> dict[tuple[str, int, int], dict]:
                     "card_id": pocket.get("card_id"),
                     "status": placement.get("status"),
                     "observed_card_id": placement.get("observed_card_id"),
+                    "evidence": placement.get("evidence"),
                 }
     return pockets
 

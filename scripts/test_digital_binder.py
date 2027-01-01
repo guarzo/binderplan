@@ -3194,6 +3194,27 @@ def test_confirmed_to_pending_requires_last_observed_card(tmp_path):
     assert digital_binder.validate_transition(previous, current) == []
 
 
+def test_confirmed_replacement_with_dated_owner_statement_in_ledger_is_allowed(tmp_path):
+    previous = confirmed_project(tmp_path, card_id="abra-01")
+    current = confirmed_project(tmp_path, card_id="kadabra-01")
+    current["volume-1"]["leaves"][0]["pockets"][0]["placement"]["evidence"] = {
+        "type": "owner-statement",
+        "source": "docs/ledger.md",
+        "observed_on": "2026-12-31",
+    }
+
+    assert digital_binder.validate_transition(previous, current) == []
+
+
+def test_confirmed_replacement_without_ledger_owner_statement_is_rejected(tmp_path):
+    previous = confirmed_project(tmp_path, card_id="abra-01")
+    current = confirmed_project(tmp_path, card_id="kadabra-01")
+
+    errors = digital_binder.validate_transition(previous, current)
+
+    assert any("confirmed card changed without pending state" in error for error in errors)
+
+
 def test_pending_to_confirmed_rejects_unrelated_card(tmp_path):
     previous = pending_project(tmp_path, card_id="kadabra-01",
                                observed_card_id="abra-01")
@@ -3717,16 +3738,18 @@ def test_printable_exact_image_checklist_matches_published_non_exact_cards():
     ).read_text(encoding="utf-8")
     listed_ids = re.findall(r"\\cardrow\{([^}]+)\}", checklist)
 
+    volume_1_count = len(expected_by_volume["volume-1"])
     assert expected_by_volume == {
-        "volume-1": listed_ids[:8],
-        "volume-2": listed_ids[8:],
+        "volume-1": listed_ids[:volume_1_count],
+        "volume-2": listed_ids[volume_1_count:],
     }
-    assert len(listed_ids) == len(set(listed_ids)) == 11
+    assert len(listed_ids) == len(set(listed_ids)) == sum(map(len, expected_by_volume.values()))
     assert sum(
         images[card_id]["classification"] == "photo-crop" for card_id in listed_ids
-    ) == 10
-    assert sum(images[card_id]["classification"] == "proxy" for card_id in listed_ids) == 1
-    assert not any(images[card_id]["classification"] == "missing" for card_id in listed_ids)
+    ) == len(listed_ids)
+    assert not any(
+        images[card_id]["classification"] in {"proxy", "missing"} for card_id in listed_ids
+    )
 
 
 def test_seeded_repository_has_curator_replacement_images_and_clean_crops():
@@ -3850,6 +3873,7 @@ def test_seeded_repository_uses_source_specific_evidence_dates_and_crop_boxes():
     affected_migration_pockets = 0
     all_migration_pockets = 0
     after_photo_pockets = 0
+    owner_statement_pockets = 0
     for volume_id, volume in volumes.items():
         for leaf in volume["leaves"]:
             if leaf["kind"] != "cards":
@@ -3870,10 +3894,15 @@ def test_seeded_repository_uses_source_specific_evidence_dates_and_crop_boxes():
                     after_photo_pockets += 1
                     assert evidence["type"] == "verified-after-photo"
                     assert evidence["observed_on"] == "2026-09-21"
+                elif evidence["source"] == "docs/ledger.md":
+                    owner_statement_pockets += 1
+                    assert evidence["type"] == "owner-statement"
+                    assert evidence["observed_on"] == "2026-12-31"
 
-    assert all_migration_pockets == 164
-    assert affected_migration_pockets == 38
+    assert all_migration_pockets == 161
+    assert affected_migration_pockets == 37
     assert after_photo_pockets == 7
+    assert owner_statement_pockets == 3
     assert set(incoming) <= set(pockets_by_key)
     for key, (card_id, source, crop_box) in incoming.items():
         pocket = pockets_by_key[key]

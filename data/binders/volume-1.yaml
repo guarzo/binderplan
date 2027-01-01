@@ -411,13 +411,13 @@ leaves:
         source: docs/evidence/2026-09-22/digital-binder-migration/published-gallery/volume-1/awakened_power_1.webp
         observed_on: '2026-08-01'
   - position: 8
-    card_id: jirachi-02
+    card_id: jirachi-05
     placement:
       status: confirmed
       evidence:
-        type: published-photo
-        source: docs/evidence/2026-09-22/digital-binder-migration/published-gallery/volume-1/awakened_power_1.webp
-        observed_on: '2026-08-01'
+        type: owner-statement
+        source: docs/ledger.md
+        observed_on: '2026-12-31'
   - position: 9
     card_id: groudon-01
     placement:
@@ -436,13 +436,13 @@ leaves:
   caption: Becoming. Transformation, escalation, and power crossing toward inevitability.
   pockets:
   - position: 1
-    card_id: gengar-01
+    card_id: gengar-06
     placement:
       status: confirmed
       evidence:
-        type: published-photo
-        source: docs/evidence/2026-09-22/digital-binder-migration/published-gallery/volume-1/awakened_power_2.webp
-        observed_on: '2026-08-01'
+        type: owner-statement
+        source: docs/ledger.md
+        observed_on: '2026-12-31'
   - position: 2
     card_id: torterra-01
     placement:
@@ -662,13 +662,13 @@ leaves:
         source: docs/evidence/2026-09-22/digital-binder-migration/published-gallery/volume-1/legendary_bearing_2.webp
         observed_on: '2026-08-01'
   - position: 9
-    card_id: espeon-02
+    card_id: espeon-03
     placement:
       status: confirmed
       evidence:
-        type: published-photo
-        source: docs/evidence/2026-09-22/digital-binder-migration/published-gallery/volume-1/legendary_bearing_2.webp
-        observed_on: '2026-08-01'
+        type: owner-statement
+        source: docs/ledger.md
+        observed_on: '2026-12-31'
 - id: v1-13
   kind: transition
   physical_leaf: 13

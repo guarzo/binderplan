@@ -232,3 +232,15 @@ The earlier holding-box destinations were provisional. The photographed post-sor
 The remaining contested subsection decisions and the five unregistered cards newly visible in Review are itemized by dated photographic observation in the reconciliation; this ledger does not invent registry identities from a group photograph. The five cards initially recommended for Release remain owned, and the owner's explicit confirmation makes each **available for Trade now**. Their physical presence in `IMG_7147.HEIC` is not an executed Release. Misdreavus and Emolga EX duplicate comparisons were confirmed in hand by the owner; that does not supply otherwise unread printing metadata.
 
 **Piplup label correction:** the earlier 2026-09-22 entry and the printed checklist called the held Piplup “from Manaphy & Lucario.” `IMG_7147.HEIC` shows **93/130 with a Diamond & Pearl set symbol**. The old product label is retained in its historical entries, not adopted as verified printing or provenance.
+
+## 2026-12-31 — Volume I replacement printings and releases
+
+The owner confirmed that all three swaps below were physically completed on 2026-12-31. The incoming placements are supported by that statement, not by the older published binder-page photographs.
+
+| Out, given away | In | Volume I pocket |
+|---|---|---|
+| Jirachi V (`jirachi-02`) | English Jirachi V (`jirachi-05`) | `v1-09` pocket 8 |
+| Gengar VMAX (`gengar-01`) | English Gengar VMAX (`gengar-06`) | `v1-10` pocket 1 |
+| Espeon GX (`espeon-02`) | Japanese Espeon GX (`espeon-03`) | `v1-12` pocket 9 |
+
+Jirachi's SWSH299 number was confirmed by the owner on 2026-12-01. The Gengar 157/264 and Espeon 220/150 SSR numbers were read from the owner's private photographs by the coordinator; neither is an in-hand identity check. The three Chinese cards were given away and are no longer tracked as collection locations, while their permanent registry IDs remain as historical identifiers.
