@@ -148,7 +148,7 @@ def test_published_galleries_show_new_binder_and_current_inventory(tmp_path):
 
     holding_html = (destination / "gallery/holding/index.html").read_text()
     assert holding_html.count('class="binder-pocket is-empty"') == 11
-    assert "four spare Pikachu photographed there are no longer shown" in holding_html
+    assert "Four spare Pikachu photographed there are no longer shown, so their pockets appear empty." in holding_html
     keepers_html = (destination / "gallery/keepers/index.html").read_text()
     assert "Digital page 8 of 8 · Species Studies · 26 cards · part 3 of 3" in keepers_html
     assert keepers_html.count('class="binder-pocket is-empty"') == 9
