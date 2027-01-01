@@ -1103,19 +1103,38 @@ def _is_dated_owner_statement_replacement(
     outgoing_id = previous_pocket.get("card_id")
     incoming_id = current_pocket.get("card_id")
     observed_on = evidence.get("observed_on")
-    if not outgoing_id or not incoming_id:
+    if not (
+        isinstance(outgoing_id, str) and outgoing_id
+        and isinstance(incoming_id, str) and incoming_id
+    ):
         return False
     heading = re.compile(
         rf"^##\s+{re.escape(observed_on)}(?:\s|$)[^\n]*\n(.*?)(?=^##\s+|\Z)",
         re.MULTILINE | re.DOTALL,
     )
-    return any(
-        all(
-            re.search(rf"(?<![a-z0-9-]){re.escape(card_id)}(?![a-z0-9-])", section)
-            for card_id in (outgoing_id, incoming_id)
-        )
-        for section in heading.findall(ledger_text)
-    )
+    for section in heading.findall(ledger_text):
+        for record in section.splitlines():
+            outgoing_positions = _card_id_positions(record, outgoing_id)
+            incoming_positions = _card_id_positions(record, incoming_id)
+            if any(outgoing < incoming
+                   for outgoing in outgoing_positions for incoming in incoming_positions):
+                return True
+    return False
+
+
+def _card_id_positions(text: str, card_id: str) -> list[int]:
+    positions: list[int] = []
+    start = 0
+    while True:
+        index = text.find(card_id, start)
+        if index < 0:
+            return positions
+        before = text[index - 1] if index else ""
+        after_index = index + len(card_id)
+        after = text[after_index] if after_index < len(text) else ""
+        if before not in "abcdefghijklmnopqrstuvwxyz0123456789-" and after not in "abcdefghijklmnopqrstuvwxyz0123456789-":
+            positions.append(index)
+        start = index + 1
 
 
 def _physical_pockets(project: dict) -> dict[tuple[str, int, int], dict]:

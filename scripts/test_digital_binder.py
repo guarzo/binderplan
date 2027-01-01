@@ -3231,6 +3231,38 @@ def test_confirmed_replacement_requires_matching_dated_ledger_entry(tmp_path):
 
 
 @pytest.mark.parametrize("ledger_text", [
+    "## 2026-12-31 — Reverse move\n\nKadabra (`kadabra-01`) replaced Abra (`abra-01`).\n",
+    (
+        "## 2026-12-31 — Separate records\n\n"
+        "Abra (`abra-01`) replaced Alakazam (`alakazam-01`).\n"
+        "Porygon (`porygon-01`) replaced Kadabra (`kadabra-01`).\n"
+    ),
+])
+def test_confirmed_replacement_requires_one_directed_ledger_record(tmp_path, ledger_text):
+    previous, current, _ = confirmed_replacement_projects(tmp_path)
+
+    errors = digital_binder.validate_transition(previous, current, ledger_text=ledger_text)
+
+    assert any("confirmed card changed without pending state" in error for error in errors)
+
+
+def test_confirmed_replacement_rejects_non_string_card_id_without_crashing(tmp_path):
+    previous = confirmed_project(tmp_path, card_id="abra-01")
+    current = confirmed_project(tmp_path, card_id=123)
+    current["volume-1"]["leaves"][0]["pockets"][0]["placement"]["evidence"] = {
+        "type": "owner-statement",
+        "source": "docs/ledger.md",
+        "observed_on": "2026-12-31",
+    }
+
+    errors = digital_binder.validate_transition(
+        previous, current, ledger_text=OWNER_STATEMENT_LEDGER
+    )
+
+    assert any("confirmed card changed without pending state" in error for error in errors)
+
+
+@pytest.mark.parametrize("ledger_text", [
     OWNER_STATEMENT_LEDGER.replace("`kadabra-01`", "`alakazam-01`"),
     OWNER_STATEMENT_LEDGER.replace("`abra-01`", "`alakazam-01`"),
 ])
