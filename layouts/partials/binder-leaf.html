@@ -110,7 +110,7 @@
                   data-placement-physical-state="{{ if .placement.physical_state_unknown }}unknown{{ end }}"
                   data-inspector-src="{{ $inspectorSrc }}" data-inspector-width="{{ $inspectorWidth }}"
                   data-inspector-height="{{ $inspectorHeight }}"
-                  aria-label="Inspect {{ $displayName }}, {{ $leaf.theme }} pocket {{ .position }}{{ if and (ne $.binderID "waifu") (eq $classification "proxy") }}{{ if eq $.binderID "emolga-masterset" }}, catalog image, finish unverified{{ else }}, reference image{{ end }}{{ end }}{{ if eq $classification "missing" }}, image unavailable{{ end }}{{ if and (ne $.binderID "waifu") (eq .placement.status "pending") }}, placement pending{{ end }}{{ if eq $card.confidence "uncertain" }}, printing not yet confirmed in hand{{ end }}">
+                  aria-label="Inspect {{ $displayName }}, {{ $leaf.theme }} pocket {{ .position }}{{ if and (ne $.binderID "waifu") (eq $classification "proxy") }}{{ if eq $.binderID "emolga-masterset" }}, catalog image, finish unverified{{ else }}, reference image{{ end }}{{ end }}{{ if eq $classification "missing" }}, image unavailable{{ end }}{{ if and (ne $.binderID "waifu") (eq .placement.status "pending") }}, placement pending{{ end }}{{ if and (eq $card.confidence "uncertain") (ne .card_id "empoleon-08") }}, printing not yet confirmed in hand{{ end }}">
             {{ if eq $classification "missing" }}
               <span class="binder-missing">{{ $displayName }}<small>Image unavailable</small></span>
             {{ else }}
@@ -147,7 +147,7 @@
                 {{ if eq .placement.status "pending" }}<span class="pocket-state">Placement pending</span>{{ end }}
               </span>
             {{ end }}
-            {{ if eq $card.confidence "uncertain" }}<span class="pocket-uncertainty-mark" aria-hidden="true"></span>{{ end }}
+            {{ if and (eq $card.confidence "uncertain") (ne .card_id "empoleon-08") }}<span class="pocket-uncertainty-mark" aria-hidden="true"></span>{{ end }}
           </button>
         {{ end }}
       {{ end }}

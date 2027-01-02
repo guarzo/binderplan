@@ -166,6 +166,11 @@ def test_published_route_renders_all_cards_and_custom_piece_without_a_language(t
     assert custom["data-card-language"] == "N/A"
     assert custom["data-image-note"].lower().startswith("custom piece")
     assert "official" not in custom["data-image-note"].lower().replace("not an official", "")
+    assert "printing not yet confirmed in hand" not in custom["aria-label"].lower()
+    binder_html = (destination / "gallery/empoleon/index.html").read_text()
+    custom_button = binder_html.split('data-card-id="empoleon-08"', 1)[1].split("</button>", 1)[0]
+    assert "pocket-uncertainty-mark" not in custom_button
+    assert 'data-binder-legend' not in binder_html
 
     home = (destination / "index.html").read_text()
     gallery = (destination / "gallery/index.html").read_text()

@@ -582,5 +582,7 @@ assert.equal(trainer.afterLocationEvent.hash, "#leaf-v1-04", "Trainer deep links
   assert.equal(languageField.textContent, "");
   assert.equal(languageField.hidden, true);
   assert.equal(languageRow.hidden, true);
+  assert.equal(fields.find((field) => field.dataset.cardInspectorField === "set-number").textContent,
+    "Custom piece, not an official card");
   assert.equal(printedName.getAttribute("lang"), null);
 }

@@ -4458,7 +4458,8 @@ def test_binder_interaction_assets_declare_accessible_contract():
     assert syntax.returncode == 0, syntax.stderr
     assert ".innerHTML" not in javascript
     assert "textContent" in javascript
-    assert 'setField("set-number", setNumber || "Unresolved")' in javascript
+    assert 'const customPiece = button.dataset.cardId === "empoleon-08";' in javascript
+    assert 'setField("set-number", customPiece ? "Custom piece, not an official card" : setNumber || "Unresolved")' in javascript
     assert 'window.matchMedia("(max-width: 720px)")' in javascript
     assert 'dialog.showModal()' in javascript
     assert 'dialog.addEventListener("cancel"' in javascript
