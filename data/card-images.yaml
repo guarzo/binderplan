@@ -3980,28 +3980,19 @@ cards:
     note: English artwork, language, Brilliant Stars number and owner-photo printing
       visually match; finish is not certified.
   empoleon-07:
-    classification: exact
-    asset_path: assets/images/cards/empoleon-07.webp
+    classification: missing
+    asset_path: ''
     reviewed: true
     reviewed_on: '2027-01-01'
-    provider: local-file
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/81358/primary.webp
-    usage_basis: Owner-authorized DoubleHolo Japanese catalogue image selected after
-      owner-photo comparison.
-    note: Japanese artwork, language, numberless DP1 printing and 1st Edition identity
-      visually match the owner photo.
+    note: The authorized TCGdex and public DoubleHolo searches have no matching Japanese
+      DP1 image.
   empoleon-15:
-    classification: proxy
-    asset_path: assets/images/cards/empoleon-15.webp
+    classification: missing
+    asset_path: ''
     reviewed: true
     reviewed_on: '2027-01-01'
-    provider: local-file
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/81358/primary.webp
-    usage_basis: Owner-authorized DoubleHolo Japanese catalogue image selected after
-      owner-photo comparison.
-    note: Reference image for the same Japanese DP1 artwork and language; the provider
-      scan has a 1st Edition identity while no 1st Edition mark is visible on this
-      separate photographed copy.
+    note: The authorized TCGdex and public DoubleHolo searches have no matching Japanese
+      DP1 image for this separate copy.
   empoleon-04:
     classification: missing
     asset_path: ''

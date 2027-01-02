@@ -103,6 +103,18 @@ def test_empoleon_manifest_preserves_owner_page_order_and_private_evidence():
     )
 
 
+def test_database_only_dp1_images_are_honestly_missing():
+    import digital_binder
+
+    images = digital_binder.load_yaml(ROOT / "data/card-images.yaml")["cards"]
+    for card_id in ("empoleon-07", "empoleon-15"):
+        record = images[card_id]
+        assert record["classification"] == "missing"
+        assert record["asset_path"] == ""
+        assert "81358" not in str(record)
+        assert not (ROOT / "assets/images/cards" / f"{card_id}.webp").exists()
+
+
 def test_custom_card_is_non_official_and_not_a_number_review_item():
     registry = check_registry.parse_registry((ROOT / "docs/card-registry.md").read_text())
     custom = next(row for row in registry if row["id"] == "empoleon-08")

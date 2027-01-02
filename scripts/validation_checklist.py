@@ -233,9 +233,11 @@ def render_checklist(items: list[dict], pairs: list[dict]) -> str:
     for pair in pairs:
         left, right = pair["ids"]
         left_image, right_image = pair["image_paths"]
+        left_label = f"![{left}](../{left_image}){{ width=16mm }}" if left_image else "Image unavailable"
+        right_label = f"![{right}](../{right_image}){{ width=16mm }}" if right_image else "Image unavailable"
         lines.append(
-            f"| ![{left}](../{left_image}){{ width=16mm }} "
-            f"| ![{right}](../{right_image}){{ width=16mm }} "
+            f"| {left_label} "
+            f"| {right_label} "
             f"| English: **{pair['english_name']}** · Number: {pair['number']} \\newline "
             f"`{left}` / `{right}` \\newline "
             f"- [ ] Compare both physical copies, printing, ownership, and placement. \\newline "

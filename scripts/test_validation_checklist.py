@@ -63,7 +63,7 @@ def test_scan_and_exact_image_matches_leave_the_review_queue():
         if card["image"]["classification"] == "exact"
     }
 
-    assert len(published_photo_exact) == 138
+    assert len(published_photo_exact) == 137
     assert published_photo_exact.isdisjoint(items)
     assert len(holding_exact) == 62
     assert holding_exact.isdisjoint(items)
@@ -88,6 +88,17 @@ def test_rendered_checklist_groups_pictured_cards_by_binder_page():
     assert "\\newline" in duplicate_section
 
 
+def test_duplicate_pair_renders_missing_images_without_broken_paths():
+    markdown = validation_checklist.render_checklist([], [{
+        "ids": ("empoleon-07", "empoleon-15"),
+        "english_name": "Empoleon",
+        "number": "DPBP#456",
+        "image_paths": ("", ""),
+    }])
+    assert markdown.count("Image unavailable") == 2
+    assert "../)" not in markdown
+
+
 def test_ci_rejects_stale_owner_checklist():
     workflow = (ROOT / ".github/workflows/hugo.yml").read_text()
     assert "python scripts/validation_checklist.py --check" in workflow
@@ -102,9 +113,11 @@ def test_checklist_is_complete_deduplicated_and_generated_from_live_records():
     assert len(pairs) == 16
     assert ("emolga-01", "emolga-31") in [pair["ids"] for pair in pairs]
     assert all(len(pair["image_paths"]) == 2 for pair in pairs)
-    assert all(Path(path).is_file() for pair in pairs for path in pair["image_paths"])
+    assert all(not path or Path(path).is_file() for pair in pairs for path in pair["image_paths"])
     expected = validation_checklist.render_checklist(items, pairs)
-    assert expected.count("![") == sum(bool(item["image_path"]) for item in items) + (2 * len(pairs))
+    assert expected.count("![") == sum(bool(item["image_path"]) for item in items) + sum(
+        bool(path) for pair in pairs for path in pair["image_paths"]
+    )
     assert expected.count("- [ ] ") == len(pairs)
     assert all(f"`{item['id']}`" in expected for item in items)
     assert "Bulbasaur · Printed:" in expected
