@@ -3619,7 +3619,7 @@ def test_load_previous_manifests_verifies_ref_and_uses_git_show_for_each_volume(
         if command[:3] == ["git", "rev-parse", "--verify"]:
             return subprocess.CompletedProcess(command, 0, stdout="abc123\n", stderr="")
         if command[:3] == ["git", "ls-tree", "--name-only"]:
-            source = "" if command[4].endswith(("/waifu.yaml", "/stamped-cards.yaml", "/pikachu-30th.yaml")) else command[4] + "\n"
+            source = "" if command[4].endswith(("/waifu.yaml", "/stamped-cards.yaml", "/pikachu-30th.yaml", "/empoleon.yaml")) else command[4] + "\n"
             return subprocess.CompletedProcess(command, 0, stdout=source, stderr="")
         if command[:2] == ["git", "show"]:
             volume_id = command[2].split("/")[-1].removesuffix(".yaml")
@@ -3645,6 +3645,7 @@ def test_load_previous_manifests_verifies_ref_and_uses_git_show_for_each_volume(
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/waifu.yaml"],
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/stamped-cards.yaml"],
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/pikachu-30th.yaml"],
+        ["git", "ls-tree", "--name-only", "abc123", "data/binders/empoleon.yaml"],
         ["git", "show", "abc123:data/binders/volume-1.yaml"],
         ["git", "show", "abc123:data/binders/volume-2.yaml"],
     ]
@@ -3787,7 +3788,7 @@ def test_check_passes_previous_ref_to_git_loader(tmp_path, monkeypatch):
         if command[:3] == ["git", "rev-parse", "--verify"]:
             return subprocess.CompletedProcess(command, 0, stdout="abc123\n", stderr="")
         if command[:3] == ["git", "ls-tree", "--name-only"]:
-            source = "" if command[4].endswith(("/waifu.yaml", "/stamped-cards.yaml", "/pikachu-30th.yaml")) else command[4] + "\n"
+            source = "" if command[4].endswith(("/waifu.yaml", "/stamped-cards.yaml", "/pikachu-30th.yaml", "/empoleon.yaml")) else command[4] + "\n"
             return subprocess.CompletedProcess(command, 0, stdout=source, stderr="")
         if command[:2] == ["git", "show"]:
             volume_id = command[2].split("/")[-1].removesuffix(".yaml")
@@ -3811,6 +3812,7 @@ def test_check_passes_previous_ref_to_git_loader(tmp_path, monkeypatch):
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/waifu.yaml"],
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/stamped-cards.yaml"],
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/pikachu-30th.yaml"],
+        ["git", "ls-tree", "--name-only", "abc123", "data/binders/empoleon.yaml"],
         ["git", "show", "abc123:data/binders/volume-1.yaml"],
         ["git", "show", "abc123:data/binders/volume-2.yaml"],
     ]
@@ -4833,6 +4835,11 @@ def write_valid_strict_public_binders(root: Path) -> None:
     )
     write_html_at(
         root,
+        "gallery/empoleon/index.html",
+        valid_public_binder_html("empoleon", "emp"),
+    )
+    write_html_at(
+        root,
         "gallery/waifu/index.html",
         valid_public_binder_html("waifu", "trainer"),
     )
@@ -5454,7 +5461,7 @@ def test_check_passes_valid_previous_ref_environment(tmp_path, monkeypatch):
         if command[:3] == ["git", "rev-parse", "--verify"]:
             return subprocess.CompletedProcess(command, 0, stdout="abc123\n", stderr="")
         if command[:3] == ["git", "ls-tree", "--name-only"]:
-            source = "" if command[4].endswith(("/waifu.yaml", "/stamped-cards.yaml", "/pikachu-30th.yaml")) else command[4] + "\n"
+            source = "" if command[4].endswith(("/waifu.yaml", "/stamped-cards.yaml", "/pikachu-30th.yaml", "/empoleon.yaml")) else command[4] + "\n"
             return subprocess.CompletedProcess(command, 0, stdout=source, stderr="")
         if command[:2] == ["git", "show"]:
             volume_id = command[2].split("/")[-1].removesuffix(".yaml")
@@ -5476,6 +5483,7 @@ def test_check_passes_valid_previous_ref_environment(tmp_path, monkeypatch):
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/waifu.yaml"],
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/stamped-cards.yaml"],
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/pikachu-30th.yaml"],
+        ["git", "ls-tree", "--name-only", "abc123", "data/binders/empoleon.yaml"],
         ["git", "show", "abc123:data/binders/volume-1.yaml"],
         ["git", "show", "abc123:data/binders/volume-2.yaml"],
     ]

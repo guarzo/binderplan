@@ -246,6 +246,9 @@
         if (!target) return;
         target.textContent = value || "";
         target.hidden = !value;
+        if (target.parentElement && target.parentElement.tagName === "DIV") {
+          target.parentElement.hidden = !value;
+        }
       }
 
       function collectionLabel(button) {
@@ -256,6 +259,7 @@
           "stamped-cards": "Stamped Cards",
           "emolga-masterset": "Emolga Masterset",
           "pikachu-30th": "Pikachu 30th Anniversary",
+          empoleon: "Empoleon",
           waifu: "Trainer Full Arts",
           keepers: "Keepers",
           holding: "Holding"
@@ -297,6 +301,7 @@
       }
 
       function languageText(language) {
+        if (language === "N/A") return "";
         return {
           EN: "English",
           JP: "Japanese",

@@ -68,7 +68,7 @@ def test_home_shelf_links_holding_and_digital_trade_page(site):
     html = (site / "index.html").read_text()
     links = Links()
     links.feed(html)
-    for route in ("volume-1", "volume-2", "stamped-cards", "holding", "waifu", "emolga-masterset", "pikachu-30th", "masaki", "chinese-exclusives", "definitive-pokemon", "personal-significance", "touchstones"):
+    for route in ("volume-1", "volume-2", "stamped-cards", "holding", "waifu", "emolga-masterset", "pikachu-30th", "empoleon", "masaki", "chinese-exclusives", "definitive-pokemon", "personal-significance", "touchstones"):
         assert any(urlparse(urljoin("https://collection.dpao.la/", href)).path == f"/gallery/{route}/" for href in links.hrefs if href), route
     assert "Holding binder" in links.link_text
     assert "Trade · actively available" in links.link_text
@@ -131,7 +131,7 @@ def test_live_public_copy_uses_consistent_spelling_and_no_em_dashes(site):
 
 
 def test_non_holding_binders_hide_repeated_leaf_eyebrows(site):
-    for route in ("volume-1", "volume-2", "waifu", "stamped-cards", "emolga-masterset", "pikachu-30th"):
+    for route in ("volume-1", "volume-2", "waifu", "stamped-cards", "emolga-masterset", "pikachu-30th", "empoleon"):
         html = (site / "gallery" / route / "index.html").read_text()
         assert 'data-binder-stage-title="true"' in html, route
 
@@ -175,7 +175,7 @@ def test_gallery_directory_links_holding_and_digital_trade_page(site):
     html = (site / "gallery" / "index.html").read_text()
     links = Links()
     links.feed(html)
-    for route in ("volume-1", "volume-2", "stamped-cards", "holding", "waifu", "emolga-masterset", "pikachu-30th", "masaki", "chinese-exclusives", "definitive-pokemon", "personal-significance", "touchstones"):
+    for route in ("volume-1", "volume-2", "stamped-cards", "holding", "waifu", "emolga-masterset", "pikachu-30th", "empoleon", "masaki", "chinese-exclusives", "definitive-pokemon", "personal-significance", "touchstones"):
         assert any(urlparse(urljoin("https://collection.dpao.la/gallery/", href)).path == f"/gallery/{route}/" for href in links.hrefs if href), route
     assert "Holding binder" in links.link_text
     assert "Trade · actively available" in links.link_text

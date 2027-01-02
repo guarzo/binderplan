@@ -962,6 +962,213 @@
     "number": "32/98",
     "confidence": "photo"
   },
+  "empoleon-01": {
+    "id": "empoleon-01",
+    "species": "Empoleon",
+    "card_name": "Empoleon",
+    "language": "EN",
+    "set": "Ultra Prism",
+    "number": "34/156",
+    "confidence": "photo"
+  },
+  "empoleon-02": {
+    "id": "empoleon-02",
+    "species": "Empoleon",
+    "card_name": "Empoleon LV.X",
+    "language": "EN",
+    "set": "Diamond & Pearl",
+    "number": "120/130",
+    "confidence": "photo"
+  },
+  "empoleon-03": {
+    "id": "empoleon-03",
+    "species": "Empoleon",
+    "card_name": "Empoleon FB Lv.50",
+    "language": "EN",
+    "set": "Supreme Victors",
+    "number": "27/147",
+    "confidence": "photo"
+  },
+  "empoleon-04": {
+    "id": "empoleon-04",
+    "species": "Empoleon",
+    "card_name": "エンペルト",
+    "language": "JP",
+    "set": "Spiral Force",
+    "number": "056/051",
+    "confidence": "photo"
+  },
+  "empoleon-05": {
+    "id": "empoleon-05",
+    "species": "Empoleon",
+    "card_name": "Empoleon",
+    "language": "EN",
+    "set": "Dark Explorers",
+    "number": "29/108",
+    "confidence": "photo"
+  },
+  "empoleon-06": {
+    "id": "empoleon-06",
+    "species": "Empoleon",
+    "card_name": "Empoleon Lv.47",
+    "language": "EN",
+    "set": "Platinum",
+    "number": "26/127",
+    "confidence": "photo"
+  },
+  "empoleon-07": {
+    "id": "empoleon-07",
+    "species": "Empoleon",
+    "card_name": "エンペルト Lv.42",
+    "language": "JP",
+    "set": "DP1",
+    "number": "DPBP#456",
+    "confidence": "photo"
+  },
+  "empoleon-08": {
+    "id": "empoleon-08",
+    "species": "Empoleon",
+    "card_name": "Empoleon (custom art)",
+    "language": "N/A",
+    "set": "",
+    "number": "",
+    "confidence": "uncertain"
+  },
+  "empoleon-09": {
+    "id": "empoleon-09",
+    "species": "Empoleon",
+    "card_name": "エンペルト",
+    "language": "JP",
+    "set": "Red Flash",
+    "number": "020/059",
+    "confidence": "photo"
+  },
+  "empoleon-10": {
+    "id": "empoleon-10",
+    "species": "Empoleon",
+    "card_name": "Empoleon",
+    "language": "EN",
+    "set": "Brilliant Stars",
+    "number": "037/172",
+    "confidence": "photo"
+  },
+  "empoleon-11": {
+    "id": "empoleon-11",
+    "species": "Empoleon",
+    "card_name": "Empoleon",
+    "language": "EN",
+    "set": "BREAKthrough",
+    "number": "38/162",
+    "confidence": "photo"
+  },
+  "empoleon-12": {
+    "id": "empoleon-12",
+    "species": "Empoleon",
+    "card_name": "Empoleon",
+    "language": "EN",
+    "set": "BREAKthrough",
+    "number": "38/162",
+    "confidence": "photo"
+  },
+  "empoleon-13": {
+    "id": "empoleon-13",
+    "species": "Empoleon",
+    "card_name": "Empoleon ex",
+    "language": "EN",
+    "set": "Phantasmal Flames",
+    "number": "070/094",
+    "confidence": "photo"
+  },
+  "empoleon-14": {
+    "id": "empoleon-14",
+    "species": "Empoleon",
+    "card_name": "エンペルトex",
+    "language": "JP",
+    "set": "Inferno X",
+    "number": "058/080",
+    "confidence": "photo"
+  },
+  "empoleon-15": {
+    "id": "empoleon-15",
+    "species": "Empoleon",
+    "card_name": "エンペルト Lv.42",
+    "language": "JP",
+    "set": "DP1",
+    "number": "DPBP#456",
+    "confidence": "photo"
+  },
+  "empoleon-16": {
+    "id": "empoleon-16",
+    "species": "Empoleon",
+    "card_name": "Empoleon Lv.42",
+    "language": "EN",
+    "set": "Diamond & Pearl",
+    "number": "4/130",
+    "confidence": "photo"
+  },
+  "empoleon-17": {
+    "id": "empoleon-17",
+    "species": "Empoleon",
+    "card_name": "Empoleon Lv.52",
+    "language": "EN",
+    "set": "Stormfront",
+    "number": "2/100",
+    "confidence": "photo"
+  },
+  "empoleon-18": {
+    "id": "empoleon-18",
+    "species": "Empoleon",
+    "card_name": "Empoleon",
+    "language": "EN",
+    "set": "Cosmic Eclipse",
+    "number": "56/236",
+    "confidence": "photo"
+  },
+  "empoleon-19": {
+    "id": "empoleon-19",
+    "species": "Empoleon",
+    "card_name": "エンペルト",
+    "language": "JP",
+    "set": "Dream League",
+    "number": "011/049",
+    "confidence": "photo"
+  },
+  "empoleon-20": {
+    "id": "empoleon-20",
+    "species": "Empoleon",
+    "card_name": "Empoleon",
+    "language": "EN",
+    "set": "BREAKthrough",
+    "number": "38/162",
+    "confidence": "photo"
+  },
+  "empoleon-21": {
+    "id": "empoleon-21",
+    "species": "Empoleon",
+    "card_name": "Empoleon ex",
+    "language": "EN",
+    "set": "Phantasmal Flames",
+    "number": "070/094",
+    "confidence": "photo"
+  },
+  "empoleon-22": {
+    "id": "empoleon-22",
+    "species": "Empoleon",
+    "card_name": "エンペルトex",
+    "language": "JP",
+    "set": "Inferno X",
+    "number": "058/080",
+    "confidence": "photo"
+  },
+  "empoleon-23": {
+    "id": "empoleon-23",
+    "species": "Empoleon",
+    "card_name": "Empoleon ex",
+    "language": "EN",
+    "set": "Phantasmal Flames",
+    "number": "070/094",
+    "confidence": "photo"
+  },
   "entei-01": {
     "id": "entei-01",
     "species": "Entei",
@@ -2420,6 +2627,51 @@
     "number": "71/100",
     "confidence": "photo"
   },
+  "piplup-03": {
+    "id": "piplup-03",
+    "species": "Piplup",
+    "card_name": "Piplup",
+    "language": "EN",
+    "set": "Phantasmal Flames",
+    "number": "027/094",
+    "confidence": "photo"
+  },
+  "piplup-04": {
+    "id": "piplup-04",
+    "species": "Piplup",
+    "card_name": "Piplup Lv.10",
+    "language": "EN",
+    "set": "Majestic Dawn",
+    "number": "71/100",
+    "confidence": "photo"
+  },
+  "piplup-05": {
+    "id": "piplup-05",
+    "species": "Piplup",
+    "card_name": "Piplup Lv.9",
+    "language": "EN",
+    "set": "Diamond & Pearl",
+    "number": "93/130",
+    "confidence": "photo"
+  },
+  "piplup-06": {
+    "id": "piplup-06",
+    "species": "Piplup",
+    "card_name": "Piplup",
+    "language": "EN",
+    "set": "Cosmic Eclipse",
+    "number": "54/236",
+    "confidence": "photo"
+  },
+  "piplup-07": {
+    "id": "piplup-07",
+    "species": "Piplup",
+    "card_name": "Piplup",
+    "language": "EN",
+    "set": "BREAKthrough",
+    "number": "36/162",
+    "confidence": "photo"
+  },
   "plusle-01": {
     "id": "plusle-01",
     "species": "Plusle",
@@ -2437,6 +2689,33 @@
     "set": "",
     "number": "",
     "confidence": "uncertain"
+  },
+  "prinplup-01": {
+    "id": "prinplup-01",
+    "species": "Prinplup",
+    "card_name": "Prinplup Lv.20",
+    "language": "EN",
+    "set": "Diamond & Pearl",
+    "number": "58/130",
+    "confidence": "photo"
+  },
+  "prinplup-02": {
+    "id": "prinplup-02",
+    "species": "Prinplup",
+    "card_name": "Prinplup Lv.25",
+    "language": "EN",
+    "set": "Platinum",
+    "number": "59/127",
+    "confidence": "photo"
+  },
+  "prinplup-03": {
+    "id": "prinplup-03",
+    "species": "Prinplup",
+    "card_name": "Prinplup",
+    "language": "EN",
+    "set": "Phantasmal Flames",
+    "number": "028/094",
+    "confidence": "photo"
   },
   "professor-cozmos-discovery-01": {
     "id": "professor-cozmos-discovery-01",

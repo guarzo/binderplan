@@ -63,7 +63,7 @@ def test_scan_and_exact_image_matches_leave_the_review_queue():
         if card["image"]["classification"] == "exact"
     }
 
-    assert len(published_photo_exact) == 110
+    assert len(published_photo_exact) == 138
     assert published_photo_exact.isdisjoint(items)
     assert len(holding_exact) == 62
     assert holding_exact.isdisjoint(items)
@@ -72,7 +72,8 @@ def test_scan_and_exact_image_matches_leave_the_review_queue():
 def test_rendered_checklist_groups_pictured_cards_by_binder_page():
     items = validation_checklist.collect_review_items(ROOT)
     markdown = validation_checklist.render_checklist(items, validation_checklist.collect_duplicate_candidates(ROOT))
-    assert all(item["image_path"] and Path(item["image_path"]).is_file() for item in items)
+    assert all(not item["image_path"] or Path(item["image_path"]).is_file() for item in items)
+    assert "Image unavailable" in markdown
     assert "PAGE: Leaf 1 \\newline" in markdown
     assert "PAGE: Photographed page 7133 \\newline" in markdown
     assert "![Porygon-Z Lv.X](../assets/images/holding/holding-p01-01.webp){ width=16mm }" in markdown
@@ -98,12 +99,12 @@ def test_checklist_is_complete_deduplicated_and_generated_from_live_records():
     assert len(ids) == len(set(ids))
     assert all(item["collection"] and item["location"] and item["reasons"] for item in items)
     pairs = validation_checklist.collect_duplicate_candidates(ROOT)
-    assert len(pairs) == 7
+    assert len(pairs) == 16
     assert ("emolga-01", "emolga-31") in [pair["ids"] for pair in pairs]
     assert all(len(pair["image_paths"]) == 2 for pair in pairs)
     assert all(Path(path).is_file() for pair in pairs for path in pair["image_paths"])
     expected = validation_checklist.render_checklist(items, pairs)
-    assert expected.count("![") == len(items) + (2 * len(pairs))
+    assert expected.count("![") == sum(bool(item["image_path"]) for item in items) + (2 * len(pairs))
     assert expected.count("- [ ] ") == len(pairs)
     assert all(f"`{item['id']}`" in expected for item in items)
     assert "Bulbasaur · Printed:" in expected

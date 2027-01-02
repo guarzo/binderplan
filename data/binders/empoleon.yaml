@@ -1,0 +1,95 @@
+version: 1
+volume_id: empoleon
+publication_status: published
+pocket_layout:
+  rows: 2
+  columns: 2
+leaves:
+- id: empoleon-01
+  kind: cards
+  physical_leaf: 1
+  chapter: Empoleon
+  chapter_order: 1
+  theme: Page 1
+  pockets:
+  - {position: 1, card_id: empoleon-01, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 1 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 2, card_id: empoleon-02, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 1 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 3, card_id: empoleon-03, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 1 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 4, card_id: empoleon-04, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 1 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+- id: empoleon-02
+  kind: cards
+  physical_leaf: 2
+  chapter: Empoleon
+  chapter_order: 1
+  theme: Page 2
+  pockets:
+  - {position: 1, card_id: prinplup-01, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 2 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 2, card_id: prinplup-02, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 2 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 3, card_id: empoleon-05, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 2 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 4, card_id: empoleon-06, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 2 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+- id: empoleon-03
+  kind: cards
+  physical_leaf: 3
+  chapter: Empoleon
+  chapter_order: 1
+  theme: Page 3
+  pockets:
+  - {position: 1, card_id: empoleon-07, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 3 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 2, card_id: empoleon-08, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 3 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 3, card_id: empoleon-09, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 3 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 4, card_id: empoleon-10, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 3 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+- id: empoleon-04
+  kind: cards
+  physical_leaf: 4
+  chapter: Empoleon
+  chapter_order: 1
+  theme: Page 4
+  pockets:
+  - {position: 1, card_id: empoleon-11, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 4 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 2, card_id: empoleon-12, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 4 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 3, card_id: empoleon-13, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 4 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 4, card_id: piplup-03, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 4 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+- id: empoleon-05
+  kind: cards
+  physical_leaf: 5
+  chapter: Empoleon
+  chapter_order: 1
+  theme: Page 5
+  pockets:
+  - {position: 1, card_id: empoleon-14, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 5 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 2, card_id: prinplup-03, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 5 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 3, card_id: piplup-04, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 5 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 4, card_id: piplup-05, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 5 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+- id: empoleon-06
+  kind: cards
+  physical_leaf: 6
+  chapter: Empoleon
+  chapter_order: 1
+  theme: Page 6
+  pockets:
+  - {position: 1, card_id: empoleon-15, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 6 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 2, card_id: empoleon-16, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 6 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 3, card_id: empoleon-17, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 6 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 4, card_id: piplup-06, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 6 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+- id: empoleon-07
+  kind: cards
+  physical_leaf: 7
+  chapter: Empoleon
+  chapter_order: 1
+  theme: Page 7
+  pockets:
+  - {position: 1, card_id: piplup-07, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 7 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 2, card_id: empoleon-18, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 7 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 3, card_id: empoleon-19, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 7 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 4, card_id: empoleon-20, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 7 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+- id: empoleon-08
+  kind: cards
+  physical_leaf: 8
+  chapter: Empoleon
+  chapter_order: 1
+  theme: Page 8
+  pockets:
+  - {position: 1, card_id: empoleon-21, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 8 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 2, card_id: empoleon-22, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 8 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 3, card_id: empoleon-23, placement: {status: confirmed, evidence: {type: private-owner-photo, source: "owner's binder page 8 photo, 2027-01-01, held privately", observed_on: '2027-01-01'}}}
+  - {position: 4, empty: true}

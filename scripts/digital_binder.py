@@ -30,7 +30,7 @@ GENERATED_FIELDS = (
 )
 
 VOLUME_IDS = ("volume-1", "volume-2")
-SIDE_BINDER_IDS = ("waifu", "stamped-cards", "pikachu-30th")
+SIDE_BINDER_IDS = ("waifu", "stamped-cards", "pikachu-30th", "empoleon")
 PUBLICATION_STATUSES = {"draft", "published"}
 LEAF_KINDS = {"cards", "transition"}
 TRANSITION_ROLES = {"volume-opening", "chapter", "volume-closing"}
@@ -62,6 +62,7 @@ PUBLIC_BINDER_ROUTES = {
     "volume-2": Path("gallery/volume-2/index.html"),
     "emolga-masterset": Path("gallery/emolga-masterset/index.html"),
     "pikachu-30th": Path("gallery/pikachu-30th/index.html"),
+    "empoleon": Path("gallery/empoleon/index.html"),
     "waifu": Path("gallery/waifu/index.html"),
     "stamped-cards": Path("gallery/stamped-cards/index.html"),
 }

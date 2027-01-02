@@ -3684,3 +3684,341 @@ cards:
     source_url: https://assets.tcgdex.net/en/me/30th/054/high.webp
     note: Artwork, number and attacks visually matched to the privately held owner
       binder page.
+  empoleon-01:
+    provider: doubleholo
+    upstream_id: '17289'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-01.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/17289/primary.webp
+    note: Printed artwork, English language and number visually match the owner photo;
+      finish is not certified.
+  empoleon-02:
+    provider: doubleholo
+    upstream_id: '309'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-02.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/309/primary.webp
+    note: Printed artwork, English language and LV.X identity visually match the owner
+      photo.
+  empoleon-03:
+    provider: doubleholo
+    upstream_id: '9262'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-03.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/9262/primary.webp
+    note: Printed artwork, English language and number visually match the owner photo;
+      reverse-foil finish remains unconfirmed.
+  empoleon-05:
+    provider: doubleholo
+    upstream_id: '11575'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-05.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/11575/primary.webp
+    note: Printed artwork, English language and number visually match the owner photo.
+  empoleon-06:
+    provider: doubleholo
+    upstream_id: '8815'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-06.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/8815/primary.webp
+    note: Printed artwork, English language and number visually match the owner photo;
+      reverse-foil finish remains unconfirmed.
+  empoleon-09:
+    provider: doubleholo
+    upstream_id: '76494'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-09.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/76494/primary.webp
+    note: Japanese artwork, language, number and 1st Edition identity visually match
+      the owner photo.
+  empoleon-11:
+    provider: doubleholo
+    upstream_id: '14923'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-11.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/14923/primary.webp
+    note: English artwork and number visually match the owner photo; reverse-foil
+      scan corresponds to the photographed reverse field.
+  empoleon-12:
+    provider: doubleholo
+    upstream_id: '14808'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-12.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/14808/primary.webp
+    note: English artwork and number visually match the owner photo; this is the non-reverse
+      copy.
+  empoleon-13:
+    provider: doubleholo
+    upstream_id: '49751'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-13.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/49751/primary.webp
+    note: English artwork and Phantasmal Flames 070/094 printing visually match the
+      owner photo.
+  empoleon-14:
+    provider: doubleholo
+    upstream_id: '31468'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-14.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/31468/primary.webp
+    note: Japanese artwork, language, RR number and Inferno X printing visually match
+      the owner photo.
+  empoleon-16:
+    provider: doubleholo
+    upstream_id: '314'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-16.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/314/primary.webp
+    note: English artwork and Diamond & Pearl 4/130 printing visually match the owner
+      photo.
+  empoleon-17:
+    provider: doubleholo
+    upstream_id: '8585'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-17.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/8585/primary.webp
+    note: English artwork and Stormfront 2/100 printing visually match the owner photo;
+      finish is not certified.
+  empoleon-18:
+    provider: doubleholo
+    upstream_id: '20061'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-18.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/20061/primary.webp
+    note: English artwork and Cosmic Eclipse 56/236 printing visually match the owner
+      photo.
+  empoleon-19:
+    provider: doubleholo
+    upstream_id: '34168'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-19.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/34168/primary.webp
+    note: Japanese artwork, language and Dream League 011/049 printing visually match
+      the owner photo.
+  empoleon-20:
+    provider: doubleholo
+    upstream_id: '14808'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-20.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/14808/primary.webp
+    note: English artwork and BREAKthrough 38/162 printing visually match the photographed
+      copy; foil finish remains unconfirmed.
+  empoleon-21:
+    provider: doubleholo
+    upstream_id: '49751'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-21.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/49751/primary.webp
+    note: English artwork and Phantasmal Flames 070/094 printing visually match this
+      separate owner-photo copy.
+  empoleon-22:
+    provider: doubleholo
+    upstream_id: '31468'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-22.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/31468/primary.webp
+    note: Japanese artwork, language, RR number and Inferno X printing visually match
+      this separate owner-photo copy.
+  empoleon-23:
+    provider: doubleholo
+    upstream_id: '49751'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/empoleon-23.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/49751/primary.webp
+    note: English artwork and Phantasmal Flames 070/094 printing visually match this
+      separate owner-photo copy.
+  prinplup-01:
+    provider: doubleholo
+    upstream_id: '7172'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/prinplup-01.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/7172/primary.webp
+    note: English artwork and Diamond & Pearl 58/130 printing visually match the owner
+      photo, including the picture stamp.
+  prinplup-02:
+    provider: doubleholo
+    upstream_id: '8950'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/prinplup-02.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/8950/primary.webp
+    note: English artwork and Platinum 59/127 printing visually match the owner photo;
+      reverse-holo scan corresponds to the photographed field.
+  prinplup-03:
+    provider: doubleholo
+    upstream_id: '49824'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/prinplup-03.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/49824/primary.webp
+    note: English artwork and Phantasmal Flames 028/094 printing visually match the
+      owner photo; reverse-holo scan corresponds to the photographed field.
+  piplup-03:
+    provider: doubleholo
+    upstream_id: '49725'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/piplup-03.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/49725/primary.webp
+    note: English artwork and Phantasmal Flames 027/094 printing visually match the
+      owner photo.
+  piplup-04:
+    provider: doubleholo
+    upstream_id: '8105'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/piplup-04.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/8105/primary.webp
+    note: English artwork and Majestic Dawn 71/100 printing visually match the owner
+      photo; reverse-holo scan corresponds to the photographed copy.
+  piplup-05:
+    provider: doubleholo
+    upstream_id: '7067'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/piplup-05.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/7067/primary.webp
+    note: English artwork and Diamond & Pearl 93/130 printing visually match this
+      separate owner-photo copy.
+  piplup-06:
+    provider: doubleholo
+    upstream_id: '20021'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/piplup-06.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/20021/primary.webp
+    note: English artwork and Cosmic Eclipse 54/236 printing visually match the owner
+      photo.
+  piplup-07:
+    provider: doubleholo
+    upstream_id: '14992'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/piplup-07.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/14992/primary.webp
+    note: English artwork and BREAKthrough 36/162 printing visually match the owner
+      photo; reverse-holo scan corresponds to the photographed copy.
+  empoleon-10:
+    provider: tcgdex
+    upstream_id: swsh9-037
+    classification: exact
+    asset_path: assets/images/cards/empoleon-10.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    source_url: https://assets.tcgdex.net/en/swsh/swsh9/037/high.webp
+    note: English artwork, language, Brilliant Stars number and owner-photo printing
+      visually match; finish is not certified.
+  empoleon-07:
+    classification: exact
+    asset_path: assets/images/cards/empoleon-07.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    provider: local-file
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/81358/primary.webp
+    usage_basis: Owner-authorized DoubleHolo Japanese catalogue image selected after
+      owner-photo comparison.
+    note: Japanese artwork, language, numberless DP1 printing and 1st Edition identity
+      visually match the owner photo.
+  empoleon-15:
+    classification: proxy
+    asset_path: assets/images/cards/empoleon-15.webp
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    provider: local-file
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/81358/primary.webp
+    usage_basis: Owner-authorized DoubleHolo Japanese catalogue image selected after
+      owner-photo comparison.
+    note: Reference image for the same Japanese DP1 artwork and language; the provider
+      scan has a 1st Edition identity while no 1st Edition mark is visible on this
+      separate photographed copy.
+  empoleon-04:
+    classification: missing
+    asset_path: ''
+    reviewed: true
+    reviewed_on: '2027-01-01'
+    note: TCGdex and the owner-authorized DoubleHolo index have no Japanese Spiral
+      Force 056/051 image; no English substitute used.
+  empoleon-08:
+    classification: photo-crop
+    asset_path: assets/images/cards/empoleon-08.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    provider: evidence-crop
+    source_path: docs/evidence/2027-01-01/empoleon/custom-empoleon-crop.png
+    crop_box:
+    - 0
+    - 0
+    - 1000
+    - 1397
+    note: Custom piece, not an official card; artist unknown. Approved owner crop with metadata stripped for publication.

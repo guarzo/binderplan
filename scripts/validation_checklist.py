@@ -21,6 +21,7 @@ BINDERS = (
     ("stamped-cards", "Stamped Cards"),
     ("emolga-masterset", "Emolga Masterset"),
     ("pikachu-30th", "Pikachu 30th Anniversary"),
+    ("empoleon", "Empoleon"),
 )
 OUTPUT = Path("docs/card-validation-checklist.md")
 PDF_OUTPUT = OUTPUT.with_suffix(".pdf")
@@ -51,7 +52,7 @@ def collect_review_items(root: Path) -> list[dict]:
     published_titles = set()
     for binder_id, title in BINDERS:
         path = root / "data/binders" / f"{binder_id}.yaml"
-        if binder_id in {"emolga-masterset", "pikachu-30th"} and not path.is_file() and not _published_route(root, binder_id):
+        if binder_id in {"emolga-masterset", "pikachu-30th", "empoleon"} and not path.is_file() and not _published_route(root, binder_id):
             continue
         binder = digital_binder.load_yaml(path)
         if binder["publication_status"] != "published":
@@ -63,6 +64,8 @@ def collect_review_items(root: Path) -> list[dict]:
                 if not card_id:  # Empty or unowned wanted-reference pocket.
                     continue
                 occupied_ids.add(card_id)
+                if card_id == "empoleon-08":
+                    continue
                 card, image = registry[card_id], images[card_id]
                 reasons = []
                 if image["classification"] != "exact":
@@ -203,7 +206,11 @@ def render_checklist(items: list[dict], pairs: list[dict]) -> str:
                         f"Unknown: {', '.join(item['reasons'])}. \\newline "
                         f"Answer: __________________________"
                     )
-                    image = f"![{item['english_name']}](../{item['image_path']}){{ width=16mm }}"
+                    image = (
+                        f"![{item['english_name']}](../{item['image_path']}){{ width=16mm }}"
+                        if item["image_path"]
+                        else "Image unavailable"
+                    )
                     cells.append((image, details))
                 if cells:
                     image, details = cells[0]

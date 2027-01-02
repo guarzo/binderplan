@@ -516,3 +516,71 @@ assert.equal(trainer.afterLocationEvent.hash, "#leaf-v1-04", "Trainer deep links
   assert.equal(imageNote.textContent, "Reference image · wanted print, not owned; finish unverified.",
     "wanted Emolga references state that the card is not owned");
 }
+
+// A custom piece with no printed language does not show a fabricated Language row.
+{
+  const document = new FakeDocument();
+  const binder = new FakeElement("section", { "data-binder": "empoleon", "data-home-exhibits": "" });
+  const card = new FakeElement("button", {
+    "data-card-id": "empoleon-08",
+    "data-card-inspector-trigger": "",
+    "data-card-name": "Empoleon (custom art)",
+    "data-card-english-name": "Empoleon",
+    "data-card-printed-name": "",
+    "data-card-language": "N/A",
+    "data-card-set": "",
+    "data-card-number": "",
+    "data-leaf-theme": "Page 3",
+    "data-pocket-position": "2",
+    "data-classification": "photo-crop",
+    "data-image-provenance": "Owner-approved crop",
+    "data-image-source": "",
+    "data-image-note": "Custom piece, not an official card; artist unknown.",
+    "data-placement-status": "confirmed",
+    "data-inspector-src": "/images/custom.webp",
+    "data-inspector-width": "1024",
+    "data-inspector-height": "1365",
+  });
+  const dialog = new FakeElement("dialog", { "data-card-inspector": "" });
+  const close = new FakeElement("button", { "data-card-inspector-close": "" });
+  const previous = new FakeElement("button", { "data-card-inspector-previous": "" });
+  const next = new FakeElement("button", { "data-card-inspector-next": "" });
+  const enlarge = new FakeElement("button", { "data-card-inspector-enlarge": "", "aria-pressed": "false" });
+  const image = new FakeElement("img", { "data-card-inspector-image": "" });
+  const stage = new FakeElement("div", { "data-card-inspector-stage": "", tabindex: "0" });
+  const imageError = new FakeElement("p", { "data-card-inspector-error": "", hidden: "" });
+  const imageNote = new FakeElement("figcaption", { "data-card-inspector-image-note": "" });
+  const position = new FakeElement("p", { "data-card-inspector-position": "" });
+  const name = new FakeElement("h2", { "data-card-inspector-name": "" });
+  const printedName = new FakeElement("p", { "data-card-inspector-printed-name": "" });
+  const sourceRecord = new FakeElement("div", { "data-card-inspector-source-record": "" });
+  const sourceSummary = new FakeElement("summary");
+  const fields = ["language", "set-number", "theme-pocket", "image-classification", "image-source", "image-note", "placement"]
+    .map((field) => new FakeElement("dd", { "data-card-inspector-field": field }));
+  const languageRow = new FakeElement("div");
+  const languageField = fields.find((field) => field.dataset.cardInspectorField === "language");
+  languageRow.append(languageField);
+  dialog.showModal = () => { dialog.open = true; };
+  dialog.close = () => { dialog.open = false; dialog.dispatchEvent({ type: "close" }); };
+  image.removeAttribute = (attribute) => image.attributes.delete(attribute);
+  stage.scrollTo = () => {};
+  [close, previous, enlarge, next, stage, sourceSummary, card].forEach((element) => {
+    element.focus = () => { document.activeElement = element; };
+    element.isConnected = true;
+  });
+  sourceRecord.append(sourceSummary);
+  stage.append(image, imageError);
+  dialog.append(position, close, previous, enlarge, next, stage, imageNote, name, printedName, sourceRecord,
+    languageRow, ...fields.filter((field) => field !== languageField));
+  binder.append(card, dialog);
+  document.append(binder);
+  const window = { location: { hash: "" }, matchMedia() { return { matches: false, addEventListener() {} }; }, addEventListener() {} };
+  vm.runInContext(binderScript, vm.createContext({ window, document, Element: FakeElement, console }));
+  document.dispatchEvent({ type: "DOMContentLoaded" });
+  card.dispatchEvent({ type: "click" });
+  assert.equal(name.textContent, "Empoleon (custom art)");
+  assert.equal(languageField.textContent, "");
+  assert.equal(languageField.hidden, true);
+  assert.equal(languageRow.hidden, true);
+  assert.equal(printedName.getAttribute("lang"), null);
+}
