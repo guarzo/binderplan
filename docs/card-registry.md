@@ -412,9 +412,9 @@ The column is left as recorded rather than rewritten: `first_seen` is provenance
 | zekrom-01 | Zekrom | Zekrom EX | EN | Black Bolt | 158/086 | confirmed | legendary_bearing_2.webp 2026-08-01 | Slash/Voltage Burst, checked in hand 2026-09-19 |
 | zygarde-01 | Zygarde | ジガルデ | JP | Awakening Psychic King | 040/078 | confirmed | threshold_1.webp 2026-08-01 | Aura Break attack, U rarity mark |
 
-## Trainer Full Arts digital sequence
+## Trainer Full Arts records
 
-These are the 29 Trainer entries in the owner-supplied 31-card DoubleHolo PDF; Larvitar and Pyroar ex are Pokémon and are excluded. The owner directed a four-page, nine-pocket digital sequence in PDF order; it does not assert that the photographed pages already held these placements. All physical cards are Japanese per the owner, including Olivia, whose PDF language is erroneous. `uncertain` means the exact physical printing is not independently verified. Pocket order belongs only in `data/binders/waifu.yaml`.
+The January 2 scans show 31 pieces: 27 Japanese Trainer cards, Chinese Nemona (`nemona-01`) and three custom Elesa artworks with Japanese text. The custom pieces are listed under Elesa above, without official set or number. The earlier PDF supplied 29 Trainer entries, not a reliable printing or language check. Tate & Liza (`tate-liza-01`), Lance (`lance-01`) and Hilda (`hilda-01`) retain historical IDs but are not in the current binder. The current scan order belongs in `data/binders/waifu.yaml`.
 
 | id | species | card_name | language | set | number | confidence | first_seen | notes |
 |---|---|---|---|---|---|---|---|---|
