@@ -35,6 +35,7 @@ COLUMNS = ["id", "species", "card_name", "language", "set", "number",
            "confidence", "first_seen", "notes"]
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*-\d{2}$")
 LANGUAGES = {"EN", "JP", "ZH"}
+CUSTOM_NO_LANGUAGE_ID = "empoleon-08"
 CONFIDENCES = {"confirmed", "photo", "uncertain"}
 
 
@@ -69,7 +70,14 @@ def validate(rows):
         if rid in seen_ids:
             errors.append(f"duplicate id: {rid!r}")
         seen_ids.add(rid)
-        if row["language"] not in LANGUAGES:
+        if row["language"] not in LANGUAGES and not (
+            rid == CUSTOM_NO_LANGUAGE_ID
+            and row["language"] == "N/A"
+            and row["card_name"] == "Empoleon (custom art)"
+            and not row["set"]
+            and not row["number"]
+            and row["confidence"] == "uncertain"
+        ):
             errors.append(f"{rid}: bad language {row['language']!r} (want one of {sorted(LANGUAGES)})")
         if row["confidence"] not in CONFIDENCES:
             errors.append(f"{rid}: bad confidence {row['confidence']!r} (want one of {sorted(CONFIDENCES)})")

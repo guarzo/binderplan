@@ -21,6 +21,7 @@ BINDERS = (
     ("stamped-cards", "Stamped Cards"),
     ("emolga-masterset", "Emolga Masterset"),
     ("pikachu-30th", "Pikachu 30th Anniversary"),
+    ("empoleon", "Empoleon"),
 )
 OUTPUT = Path("docs/card-validation-checklist.md")
 PDF_OUTPUT = OUTPUT.with_suffix(".pdf")
@@ -51,7 +52,7 @@ def collect_review_items(root: Path) -> list[dict]:
     published_titles = set()
     for binder_id, title in BINDERS:
         path = root / "data/binders" / f"{binder_id}.yaml"
-        if binder_id in {"emolga-masterset", "pikachu-30th"} and not path.is_file() and not _published_route(root, binder_id):
+        if binder_id in {"emolga-masterset", "pikachu-30th", "empoleon"} and not path.is_file() and not _published_route(root, binder_id):
             continue
         binder = digital_binder.load_yaml(path)
         if binder["publication_status"] != "published":
@@ -65,9 +66,10 @@ def collect_review_items(root: Path) -> list[dict]:
                 occupied_ids.add(card_id)
                 card, image = registry[card_id], images[card_id]
                 reasons = []
-                if image["classification"] != "exact":
+                custom_piece = card_id == "empoleon-08"
+                if not custom_piece and image["classification"] != "exact":
                     reasons.append(f"{image['classification']} image")
-                if card["confidence"] == "uncertain":
+                if not custom_piece and card["confidence"] == "uncertain":
                     reasons.append("printing uncertain")
                 if pocket["placement"]["status"] == "pending":
                     reasons.append("physical placement")
@@ -203,7 +205,11 @@ def render_checklist(items: list[dict], pairs: list[dict]) -> str:
                         f"Unknown: {', '.join(item['reasons'])}. \\newline "
                         f"Answer: __________________________"
                     )
-                    image = f"![{item['english_name']}](../{item['image_path']}){{ width=16mm }}"
+                    image = (
+                        f"![{item['english_name']}](../{item['image_path']}){{ width=16mm }}"
+                        if item["image_path"]
+                        else "Image unavailable"
+                    )
                     cells.append((image, details))
                 if cells:
                     image, details = cells[0]
@@ -227,9 +233,11 @@ def render_checklist(items: list[dict], pairs: list[dict]) -> str:
     for pair in pairs:
         left, right = pair["ids"]
         left_image, right_image = pair["image_paths"]
+        left_label = f"![{left}](../{left_image}){{ width=16mm }}" if left_image else "Image unavailable"
+        right_label = f"![{right}](../{right_image}){{ width=16mm }}" if right_image else "Image unavailable"
         lines.append(
-            f"| ![{left}](../{left_image}){{ width=16mm }} "
-            f"| ![{right}](../{right_image}){{ width=16mm }} "
+            f"| {left_label} "
+            f"| {right_label} "
             f"| English: **{pair['english_name']}** · Number: {pair['number']} \\newline "
             f"`{left}` / `{right}` \\newline "
             f"- [ ] Compare both physical copies, printing, ownership, and placement. \\newline "

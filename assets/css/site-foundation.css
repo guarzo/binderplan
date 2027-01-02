@@ -170,6 +170,7 @@ h1, h2, h3 { text-wrap: balance; }
 .room-shelf-entry--stamped-cards { --shelf-cover: oklch(0.34 0.05 150); width: 3.25rem; height: 12.5rem; }
 .room-shelf-entry--emolga-masterset { --shelf-cover: oklch(0.53 0.085 88); width: 3rem; height: 11.8rem; }
 .room-shelf-entry--pikachu-30th { --shelf-cover: oklch(0.52 0.13 95); width: 3.2rem; height: 12.15rem; }
+.room-shelf-entry--empoleon { --shelf-cover: oklch(0.42 0.12 245); width: 3.15rem; height: 12.3rem; }
 .room-shelf-entry--holding { --shelf-cover: oklch(0.29 0.02 60); width: 4rem; height: 13.1rem; }
 .room-binder-label {
   display: grid;

@@ -40,6 +40,12 @@ groups:
         description: A complete run of thirty numbered Pikachu, plus two Pikachu ex
         shelf_label: Pikachu 30th
         shelf_foot: "32"
+      - title: Empoleon
+        slug: empoleon
+        kind: binder
+        description: Empoleon and its earlier forms in English and Japanese, plus one custom piece
+        shelf_label: Empoleon
+        shelf_foot: "31"
       - title: Keepers
         slug: keepers
         kind: binder

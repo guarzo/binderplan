@@ -3619,7 +3619,7 @@ def test_load_previous_manifests_verifies_ref_and_uses_git_show_for_each_volume(
         if command[:3] == ["git", "rev-parse", "--verify"]:
             return subprocess.CompletedProcess(command, 0, stdout="abc123\n", stderr="")
         if command[:3] == ["git", "ls-tree", "--name-only"]:
-            source = "" if command[4].endswith(("/waifu.yaml", "/stamped-cards.yaml", "/pikachu-30th.yaml")) else command[4] + "\n"
+            source = "" if command[4].endswith(("/waifu.yaml", "/stamped-cards.yaml", "/pikachu-30th.yaml", "/empoleon.yaml")) else command[4] + "\n"
             return subprocess.CompletedProcess(command, 0, stdout=source, stderr="")
         if command[:2] == ["git", "show"]:
             volume_id = command[2].split("/")[-1].removesuffix(".yaml")
@@ -3645,6 +3645,7 @@ def test_load_previous_manifests_verifies_ref_and_uses_git_show_for_each_volume(
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/waifu.yaml"],
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/stamped-cards.yaml"],
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/pikachu-30th.yaml"],
+        ["git", "ls-tree", "--name-only", "abc123", "data/binders/empoleon.yaml"],
         ["git", "show", "abc123:data/binders/volume-1.yaml"],
         ["git", "show", "abc123:data/binders/volume-2.yaml"],
     ]
@@ -3787,7 +3788,7 @@ def test_check_passes_previous_ref_to_git_loader(tmp_path, monkeypatch):
         if command[:3] == ["git", "rev-parse", "--verify"]:
             return subprocess.CompletedProcess(command, 0, stdout="abc123\n", stderr="")
         if command[:3] == ["git", "ls-tree", "--name-only"]:
-            source = "" if command[4].endswith(("/waifu.yaml", "/stamped-cards.yaml", "/pikachu-30th.yaml")) else command[4] + "\n"
+            source = "" if command[4].endswith(("/waifu.yaml", "/stamped-cards.yaml", "/pikachu-30th.yaml", "/empoleon.yaml")) else command[4] + "\n"
             return subprocess.CompletedProcess(command, 0, stdout=source, stderr="")
         if command[:2] == ["git", "show"]:
             volume_id = command[2].split("/")[-1].removesuffix(".yaml")
@@ -3811,6 +3812,7 @@ def test_check_passes_previous_ref_to_git_loader(tmp_path, monkeypatch):
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/waifu.yaml"],
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/stamped-cards.yaml"],
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/pikachu-30th.yaml"],
+        ["git", "ls-tree", "--name-only", "abc123", "data/binders/empoleon.yaml"],
         ["git", "show", "abc123:data/binders/volume-1.yaml"],
         ["git", "show", "abc123:data/binders/volume-2.yaml"],
     ]
@@ -4456,7 +4458,8 @@ def test_binder_interaction_assets_declare_accessible_contract():
     assert syntax.returncode == 0, syntax.stderr
     assert ".innerHTML" not in javascript
     assert "textContent" in javascript
-    assert 'setField("set-number", setNumber || "Unresolved")' in javascript
+    assert 'const customPiece = button.dataset.cardId === "empoleon-08";' in javascript
+    assert 'setField("set-number", customPiece ? "Custom piece, not an official card" : setNumber || "Unresolved")' in javascript
     assert 'window.matchMedia("(max-width: 720px)")' in javascript
     assert 'dialog.showModal()' in javascript
     assert 'dialog.addEventListener("cancel"' in javascript
@@ -4830,6 +4833,11 @@ def write_valid_strict_public_binders(root: Path) -> None:
         root,
         "gallery/pikachu-30th/index.html",
         valid_public_binder_html("pikachu-30th", "p30"),
+    )
+    write_html_at(
+        root,
+        "gallery/empoleon/index.html",
+        valid_public_binder_html("empoleon", "emp"),
     )
     write_html_at(
         root,
@@ -5454,7 +5462,7 @@ def test_check_passes_valid_previous_ref_environment(tmp_path, monkeypatch):
         if command[:3] == ["git", "rev-parse", "--verify"]:
             return subprocess.CompletedProcess(command, 0, stdout="abc123\n", stderr="")
         if command[:3] == ["git", "ls-tree", "--name-only"]:
-            source = "" if command[4].endswith(("/waifu.yaml", "/stamped-cards.yaml", "/pikachu-30th.yaml")) else command[4] + "\n"
+            source = "" if command[4].endswith(("/waifu.yaml", "/stamped-cards.yaml", "/pikachu-30th.yaml", "/empoleon.yaml")) else command[4] + "\n"
             return subprocess.CompletedProcess(command, 0, stdout=source, stderr="")
         if command[:2] == ["git", "show"]:
             volume_id = command[2].split("/")[-1].removesuffix(".yaml")
@@ -5476,6 +5484,7 @@ def test_check_passes_valid_previous_ref_environment(tmp_path, monkeypatch):
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/waifu.yaml"],
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/stamped-cards.yaml"],
         ["git", "ls-tree", "--name-only", "abc123", "data/binders/pikachu-30th.yaml"],
+        ["git", "ls-tree", "--name-only", "abc123", "data/binders/empoleon.yaml"],
         ["git", "show", "abc123:data/binders/volume-1.yaml"],
         ["git", "show", "abc123:data/binders/volume-2.yaml"],
     ]

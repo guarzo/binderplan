@@ -246,6 +246,9 @@
         if (!target) return;
         target.textContent = value || "";
         target.hidden = !value;
+        if (target.parentElement && target.parentElement.tagName === "DIV") {
+          target.parentElement.hidden = !value;
+        }
       }
 
       function collectionLabel(button) {
@@ -256,6 +259,7 @@
           "stamped-cards": "Stamped Cards",
           "emolga-masterset": "Emolga Masterset",
           "pikachu-30th": "Pikachu 30th Anniversary",
+          empoleon: "Empoleon",
           waifu: "Trainer Full Arts",
           keepers: "Keepers",
           holding: "Holding"
@@ -297,6 +301,7 @@
       }
 
       function languageText(language) {
+        if (language === "N/A") return "";
         return {
           EN: "English",
           JP: "Japanese",
@@ -355,10 +360,11 @@
         const location = locationText(button);
         inspectorPosition.textContent = [collectionLabel(button), location].join(" · ");
         setField("language", languageText(button.dataset.cardLanguage));
+        const customPiece = button.dataset.cardId === "empoleon-08";
         const setNumber = [button.dataset.cardSet, button.dataset.cardNumber]
           .filter((value) => value && value.trim())
           .join(" · ");
-        setField("set-number", setNumber || "Unresolved");
+        setField("set-number", customPiece ? "Custom piece, not an official card" : setNumber || "Unresolved");
         setField("theme-pocket", location);
         setField("image-classification", classificationText(button.dataset.classification));
         setField("image-source", publicSourceText(button));
@@ -374,7 +380,7 @@
           setField("identity-confidence", "Identity confidence: " + button.dataset.identityConfidence + ".");
         } else if (button.dataset.cardIdentityNote) {
           setField("identity-confidence", "Identity note: " + button.dataset.cardIdentityNote + ".");
-        } else if (button.dataset.cardConfidence === "uncertain") {
+        } else if (!customPiece && button.dataset.cardConfidence === "uncertain") {
           setField("identity-confidence", "Printing not yet confirmed in hand.");
         } else {
           setField("identity-confidence", "");

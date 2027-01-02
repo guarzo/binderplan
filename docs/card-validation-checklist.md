@@ -6,7 +6,7 @@ Use the picture to find the card, answer only the listed unknowns, and write the
 
 A card identified from the owner's scan or photograph and matched to a reviewed exact catalogue image is settled for this queue, but remains distinct from an in-hand check. Its registry confidence stays `photo`; Holding retains the scan/image evidence while removing the unresolved queue label. This checklist covers non-exact images, uncertain identities, medium/limited Holding readings without an exact match, and unverified physical placement. The two Emolga wanted reference prints are unowned and are not entries here. The provisional Stamped Snivy is queued without an invented page-eight pocket. The five Trade cards remain owned; only their separately recorded availability is authoritative. Do not edit this generated source file to record checks.
 
-## Priority review (115)
+## Priority review (118)
 
 ### Volume I (5)
 
@@ -80,6 +80,14 @@ A card identified from the owner's scan or photograph and matched to a reviewed 
 | ![Emolga](../assets/images/cards/emolga-41.webp){ width=16mm } | PAGE: Leaf 11 \newline Emolga · Printed: エモンガ \newline Number: 006/021 · pocket 2 · `emolga-41` \newline Unknown: proxy image. \newline Answer: __________________________ | ![Emolga](../assets/images/cards/emolga-masterset-11-3.webp){ width=16mm } | Emolga · Printed: 电飞鼠 \newline Number: 066/131 · pocket 3 · `emolga-42` \newline Unknown: photo-crop image, printing uncertain. \newline Answer: __________________________ |
 | ![Emolga](../assets/images/cards/emolga-masterset-11-4.webp){ width=16mm } | Emolga · Printed: 电飞鼠 \newline Number: 041/SM-P · pocket 4 · `emolga-43` \newline Unknown: photo-crop image. \newline Answer: __________________________ |  |  |
 
+### Empoleon (3)
+
+| Card | Unknown / answer | Card | Unknown / answer |
+|:--:|:--|:--:|:--|
+| Image unavailable | PAGE: Leaf 1 \newline Empoleon · Printed: エンペルト \newline Number: 056/051 · pocket 4 · `empoleon-04` \newline Unknown: missing image. \newline Answer: __________________________ |  |  |
+| ![Empoleon](../assets/images/cards/empoleon-07.webp){ width=16mm } | PAGE: Leaf 3 \newline Empoleon · Printed: エンペルト Lv.42 \newline Number: DPBP#456 · pocket 1 · `empoleon-07` \newline Unknown: proxy image. \newline Answer: __________________________ |  |  |
+| ![Empoleon](../assets/images/cards/empoleon-15.webp){ width=16mm } | PAGE: Leaf 6 \newline Empoleon · Printed: エンペルト Lv.42 \newline Number: DPBP#456 · pocket 1 · `empoleon-15` \newline Unknown: proxy image. \newline Answer: __________________________ |  |  |
+
 ### Holding binder (39)
 
 | Card | Unknown / answer | Card | Unknown / answer |
@@ -110,7 +118,7 @@ A card identified from the owner's scan or photograph and matched to a reviewed 
 | ![Ditto](../assets/images/holding/holding-p05-03.webp){ width=16mm } | PAGE: Photographed page 7146 \newline Ditto · Recorded: Ditto — Japanese multiple-Ditto artwork \newline Number: not recorded · pocket 1 · `holding-p05-03` \newline Unknown: photo-crop image, identity needs in-hand review. \newline Answer: __________________________ |  |  |
 | ![Piplup](../assets/images/holding/holding-p09-09.webp){ width=16mm } | PAGE: Trade top loaders \newline Piplup · Recorded: Piplup — Diamond & Pearl symbol 93/130 \newline Number: 93/130 (recorded label; verify) · Trade top loader (middle-left; no physical pocket) · `holding-p09-09` \newline Unknown: photo-crop image, identity needs in-hand review. \newline Answer: __________________________ |  |  |
 
-## Possible duplicate-printing pairs (7)
+## Possible duplicate-printing pairs (16)
 
 These share recorded species, set, number and language, but can be distinct owned copies or bad catalogue matches. Check the physical cards and current placement before merging IDs or claiming a violation.
 
@@ -122,4 +130,13 @@ These share recorded species, set, number and language, but can be distinct owne
 | ![emolga-22](../assets/images/cards/emolga-22.webp){ width=16mm } | ![emolga-40](../assets/images/cards/emolga-40.webp){ width=16mm } | English: **Emolga** · Number: 057/203 \newline `emolga-22` / `emolga-40` \newline - [ ] Compare both physical copies, printing, ownership, and placement. \newline Answer: ________________________________________________ |
 | ![emolga-38](../assets/images/cards/emolga-masterset-10-3.webp){ width=16mm } | ![emolga-43](../assets/images/cards/emolga-masterset-11-4.webp){ width=16mm } | English: **Emolga** · Number: 041/SM-P \newline `emolga-38` / `emolga-43` \newline - [ ] Compare both physical copies, printing, ownership, and placement. \newline Answer: ________________________________________________ |
 | ![emolga-39](../assets/images/cards/emolga-39.webp){ width=16mm } | ![emolga-44](../assets/images/cards/emolga-44.webp){ width=16mm } | English: **Emolga** · Number: 32/98 \newline `emolga-39` / `emolga-44` \newline - [ ] Compare both physical copies, printing, ownership, and placement. \newline Answer: ________________________________________________ |
+| ![empoleon-07](../assets/images/cards/empoleon-07.webp){ width=16mm } | ![empoleon-15](../assets/images/cards/empoleon-15.webp){ width=16mm } | English: **Empoleon** · Number: DPBP#456 \newline `empoleon-07` / `empoleon-15` \newline - [ ] Compare both physical copies, printing, ownership, and placement. \newline Answer: ________________________________________________ |
+| ![empoleon-11](../assets/images/cards/empoleon-11.webp){ width=16mm } | ![empoleon-12](../assets/images/cards/empoleon-12.webp){ width=16mm } | English: **Empoleon** · Number: 38/162 \newline `empoleon-11` / `empoleon-12` \newline - [ ] Compare both physical copies, printing, ownership, and placement. \newline Answer: ________________________________________________ |
+| ![empoleon-11](../assets/images/cards/empoleon-11.webp){ width=16mm } | ![empoleon-20](../assets/images/cards/empoleon-20.webp){ width=16mm } | English: **Empoleon** · Number: 38/162 \newline `empoleon-11` / `empoleon-20` \newline - [ ] Compare both physical copies, printing, ownership, and placement. \newline Answer: ________________________________________________ |
+| ![empoleon-12](../assets/images/cards/empoleon-12.webp){ width=16mm } | ![empoleon-20](../assets/images/cards/empoleon-20.webp){ width=16mm } | English: **Empoleon** · Number: 38/162 \newline `empoleon-12` / `empoleon-20` \newline - [ ] Compare both physical copies, printing, ownership, and placement. \newline Answer: ________________________________________________ |
+| ![empoleon-13](../assets/images/cards/empoleon-13.webp){ width=16mm } | ![empoleon-21](../assets/images/cards/empoleon-21.webp){ width=16mm } | English: **Empoleon** · Number: 070/094 \newline `empoleon-13` / `empoleon-21` \newline - [ ] Compare both physical copies, printing, ownership, and placement. \newline Answer: ________________________________________________ |
+| ![empoleon-13](../assets/images/cards/empoleon-13.webp){ width=16mm } | ![empoleon-23](../assets/images/cards/empoleon-23.webp){ width=16mm } | English: **Empoleon** · Number: 070/094 \newline `empoleon-13` / `empoleon-23` \newline - [ ] Compare both physical copies, printing, ownership, and placement. \newline Answer: ________________________________________________ |
+| ![empoleon-14](../assets/images/cards/empoleon-14.webp){ width=16mm } | ![empoleon-22](../assets/images/cards/empoleon-22.webp){ width=16mm } | English: **Empoleon** · Number: 058/080 \newline `empoleon-14` / `empoleon-22` \newline - [ ] Compare both physical copies, printing, ownership, and placement. \newline Answer: ________________________________________________ |
+| ![empoleon-21](../assets/images/cards/empoleon-21.webp){ width=16mm } | ![empoleon-23](../assets/images/cards/empoleon-23.webp){ width=16mm } | English: **Empoleon** · Number: 070/094 \newline `empoleon-21` / `empoleon-23` \newline - [ ] Compare both physical copies, printing, ownership, and placement. \newline Answer: ________________________________________________ |
+| ![piplup-02](../assets/images/cards/piplup-02.webp){ width=16mm } | ![piplup-04](../assets/images/cards/piplup-04.webp){ width=16mm } | English: **Piplup** · Number: 71/100 \newline `piplup-02` / `piplup-04` \newline - [ ] Compare both physical copies, printing, ownership, and placement. \newline Answer: ________________________________________________ |
 | ![squirtle-04](../assets/images/cards/squirtle-04.webp){ width=16mm } | ![squirtle-05](../assets/images/cards/squirtle-05.webp){ width=16mm } | English: **Squirtle** · Number: 63/100 \newline `squirtle-04` / `squirtle-05` \newline - [ ] Compare both physical copies, printing, ownership, and placement. \newline Answer: ________________________________________________ |

@@ -55,7 +55,7 @@
             {{ errorf "missing card registry data for %q on binder leaf %q" .card_id $leaf.id }}
           {{ end }}
           {{ $displayName := $card.species }}
-          {{ if and $card.card_name (ne $card.language "EN") }}{{ $displayName = printf "%s · %s" $card.species $card.card_name }}{{ else if $card.card_name }}{{ $displayName = $card.card_name }}{{ end }}
+          {{ if eq $card.language "N/A" }}{{ $displayName = $card.card_name }}{{ else if and $card.card_name (ne $card.language "EN") }}{{ $displayName = printf "%s · %s" $card.species $card.card_name }}{{ else if $card.card_name }}{{ $displayName = $card.card_name }}{{ end }}
           {{ $mapping := index (index $.images "cards") .card_id }}
           {{ if not $mapping }}
             {{ errorf "missing card image mapping for %q on binder leaf %q" .card_id $leaf.id }}
@@ -94,7 +94,7 @@
                   data-ownership="owned"
                   data-card-confidence="{{ $card.confidence }}"
                   data-card-name="{{ $displayName }}"
-                  data-card-english-name="{{ $card.species }}" data-card-printed-name="{{ if ne $card.language "EN" }}{{ $card.card_name }}{{ end }}"
+                  data-card-english-name="{{ $card.species }}" data-card-printed-name="{{ if and (ne $card.language "EN") (ne $card.language "N/A") }}{{ $card.card_name }}{{ end }}"
                   data-card-language="{{ $card.language }}"
                   {{ if eq $.binderID "waifu" }}data-card-identity-confidence="{{ $card.confidence }}"
                   data-card-identity-note="Name from the owner-supplied list; exact physical printing unverified"{{ end }}
@@ -110,7 +110,7 @@
                   data-placement-physical-state="{{ if .placement.physical_state_unknown }}unknown{{ end }}"
                   data-inspector-src="{{ $inspectorSrc }}" data-inspector-width="{{ $inspectorWidth }}"
                   data-inspector-height="{{ $inspectorHeight }}"
-                  aria-label="Inspect {{ $displayName }}, {{ $leaf.theme }} pocket {{ .position }}{{ if and (ne $.binderID "waifu") (eq $classification "proxy") }}{{ if eq $.binderID "emolga-masterset" }}, catalog image, finish unverified{{ else }}, reference image{{ end }}{{ end }}{{ if eq $classification "missing" }}, image unavailable{{ end }}{{ if and (ne $.binderID "waifu") (eq .placement.status "pending") }}, placement pending{{ end }}{{ if eq $card.confidence "uncertain" }}, printing not yet confirmed in hand{{ end }}">
+                  aria-label="Inspect {{ $displayName }}, {{ $leaf.theme }} pocket {{ .position }}{{ if and (ne $.binderID "waifu") (eq $classification "proxy") }}{{ if eq $.binderID "emolga-masterset" }}, catalog image, finish unverified{{ else }}, reference image{{ end }}{{ end }}{{ if eq $classification "missing" }}, image unavailable{{ end }}{{ if and (ne $.binderID "waifu") (eq .placement.status "pending") }}, placement pending{{ end }}{{ if and (eq $card.confidence "uncertain") (ne .card_id "empoleon-08") }}, printing not yet confirmed in hand{{ end }}">
             {{ if eq $classification "missing" }}
               <span class="binder-missing">{{ $displayName }}<small>Image unavailable</small></span>
             {{ else }}
@@ -147,7 +147,7 @@
                 {{ if eq .placement.status "pending" }}<span class="pocket-state">Placement pending</span>{{ end }}
               </span>
             {{ end }}
-            {{ if eq $card.confidence "uncertain" }}<span class="pocket-uncertainty-mark" aria-hidden="true"></span>{{ end }}
+            {{ if and (eq $card.confidence "uncertain") (ne .card_id "empoleon-08") }}<span class="pocket-uncertainty-mark" aria-hidden="true"></span>{{ end }}
           </button>
         {{ end }}
       {{ end }}

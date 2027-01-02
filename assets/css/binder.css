@@ -628,6 +628,10 @@ button.binder-pocket:focus-visible {
   gap: 0.8rem;
 }
 
+.card-inspector-facts > div[hidden] {
+  display: none;
+}
+
 .card-inspector-facts dt {
   color: var(--text-faint);
   font-size: 0.76rem;

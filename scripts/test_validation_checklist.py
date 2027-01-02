@@ -63,7 +63,7 @@ def test_scan_and_exact_image_matches_leave_the_review_queue():
         if card["image"]["classification"] == "exact"
     }
 
-    assert len(published_photo_exact) == 110
+    assert len(published_photo_exact) == 137
     assert published_photo_exact.isdisjoint(items)
     assert len(holding_exact) == 62
     assert holding_exact.isdisjoint(items)
@@ -72,7 +72,8 @@ def test_scan_and_exact_image_matches_leave_the_review_queue():
 def test_rendered_checklist_groups_pictured_cards_by_binder_page():
     items = validation_checklist.collect_review_items(ROOT)
     markdown = validation_checklist.render_checklist(items, validation_checklist.collect_duplicate_candidates(ROOT))
-    assert all(item["image_path"] and Path(item["image_path"]).is_file() for item in items)
+    assert all(not item["image_path"] or Path(item["image_path"]).is_file() for item in items)
+    assert "Image unavailable" in markdown
     assert "PAGE: Leaf 1 \\newline" in markdown
     assert "PAGE: Photographed page 7133 \\newline" in markdown
     assert "![Porygon-Z Lv.X](../assets/images/holding/holding-p01-01.webp){ width=16mm }" in markdown
@@ -87,6 +88,17 @@ def test_rendered_checklist_groups_pictured_cards_by_binder_page():
     assert "\\newline" in duplicate_section
 
 
+def test_duplicate_pair_renders_missing_images_without_broken_paths():
+    markdown = validation_checklist.render_checklist([], [{
+        "ids": ("empoleon-07", "empoleon-15"),
+        "english_name": "Empoleon",
+        "number": "DPBP#456",
+        "image_paths": ("", ""),
+    }])
+    assert markdown.count("Image unavailable") == 2
+    assert "../)" not in markdown
+
+
 def test_ci_rejects_stale_owner_checklist():
     workflow = (ROOT / ".github/workflows/hugo.yml").read_text()
     assert "python scripts/validation_checklist.py --check" in workflow
@@ -98,12 +110,14 @@ def test_checklist_is_complete_deduplicated_and_generated_from_live_records():
     assert len(ids) == len(set(ids))
     assert all(item["collection"] and item["location"] and item["reasons"] for item in items)
     pairs = validation_checklist.collect_duplicate_candidates(ROOT)
-    assert len(pairs) == 7
+    assert len(pairs) == 16
     assert ("emolga-01", "emolga-31") in [pair["ids"] for pair in pairs]
     assert all(len(pair["image_paths"]) == 2 for pair in pairs)
-    assert all(Path(path).is_file() for pair in pairs for path in pair["image_paths"])
+    assert all(not path or Path(path).is_file() for pair in pairs for path in pair["image_paths"])
     expected = validation_checklist.render_checklist(items, pairs)
-    assert expected.count("![") == len(items) + (2 * len(pairs))
+    assert expected.count("![") == sum(bool(item["image_path"]) for item in items) + sum(
+        bool(path) for pair in pairs for path in pair["image_paths"]
+    )
     assert expected.count("- [ ] ") == len(pairs)
     assert all(f"`{item['id']}`" in expected for item in items)
     assert "Bulbasaur · Printed:" in expected
@@ -139,6 +153,27 @@ def test_optional_emolga_requires_a_public_manifest_only_when_route_is_published
     route.write_text('---\ntitle: Emolga Masterset\ndraft: true\n---\n')
     assert all(item["collection"] != "Emolga Masterset"
                for item in validation_checklist.collect_review_items(tmp_path))
+
+
+def test_custom_empoleon_skips_print_review_but_keeps_pending_placement(monkeypatch):
+    original = validation_checklist.digital_binder.load_yaml
+
+    def load_yaml(path):
+        manifest = original(path)
+        if path.name == "empoleon.yaml":
+            for leaf in manifest["leaves"]:
+                for pocket in leaf["pockets"]:
+                    if pocket.get("card_id") == "empoleon-08":
+                        pocket["placement"] = {
+                            "status": "pending",
+                            "physical_state_unknown": True,
+                            "note": "Check the current pocket",
+                        }
+        return manifest
+
+    monkeypatch.setattr(validation_checklist.digital_binder, "load_yaml", load_yaml)
+    items = {item["id"]: item for item in validation_checklist.collect_review_items(ROOT)}
+    assert items["empoleon-08"]["reasons"] == ["physical placement"]
 
 
 def test_unplaced_snivy_requires_published_stamped_manifest(monkeypatch):
