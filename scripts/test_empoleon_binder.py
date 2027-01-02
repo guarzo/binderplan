@@ -111,7 +111,7 @@ def test_database_only_dp1_images_are_honestly_missing():
         record = images[card_id]
         assert record["classification"] == "missing"
         assert record["asset_path"] == ""
-        assert "81358" not in str(record)
+        assert "source_url" not in record
         assert not (ROOT / "assets/images/cards" / f"{card_id}.webp").exists()
 
 
