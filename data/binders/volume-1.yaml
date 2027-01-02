@@ -525,13 +525,13 @@ leaves:
         source: docs/evidence/2026-09-22/digital-binder-migration/published-gallery/volume-1/legendary_bearing_1.webp
         observed_on: '2026-08-01'
   - position: 2
-    card_id: groudon-02
+    card_id: groudon-04
     placement:
       status: confirmed
       evidence:
-        type: published-photo
-        source: docs/evidence/2026-09-22/digital-binder-migration/published-gallery/volume-1/legendary_bearing_1.webp
-        observed_on: '2026-08-01'
+        type: owner-statement
+        source: docs/ledger.md
+        observed_on: '2027-01-02'
   - position: 3
     card_id: yveltal-02
     placement:
@@ -606,13 +606,13 @@ leaves:
         source: docs/evidence/2026-09-22/digital-binder-migration/published-gallery/volume-1/legendary_bearing_2.webp
         observed_on: '2026-08-01'
   - position: 2
-    card_id: blastoise-02
+    card_id: blastoise-03
     placement:
       status: confirmed
       evidence:
-        type: verified-after-photo
-        source: docs/evidence/2026-09-21/after/IMG_7103.jpeg
-        observed_on: '2026-09-21'
+        type: owner-statement
+        source: docs/ledger.md
+        observed_on: '2027-01-02'
   - position: 3
     card_id: mew-03
     placement:

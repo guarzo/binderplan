@@ -29,8 +29,7 @@ PDF_SOURCE = Path("docs/card-validation-checklist.pdf.sha256")
 COLLECTOR_NUMBER = re.compile(r"\b\d{1,3}/\d{1,3}\b")
 CJK_RUN = re.compile(r"[\u2e80-\u9fff\uf900-\ufaff\u3040-\u30ff\u31f0-\u31ff\uff00-\uffef\uac00-\ud7af]+")
 CARD_IMAGE_LINK = re.compile(r"(!\[[^\]]*\]\()\.\./(assets/[^)]+)(\)\{ width=16mm \})")
-# A photo-confirmed owner card with provisional inclusion but no pocket in a leaf.
-UNPLACED_OWNED = {"snivy-04": ("Stamped Cards", "Provisional page 8 · pocket unverified")}
+CUSTOM_PIECES = {"empoleon-08", "elesa-01", "elesa-02", "elesa-03"}
 
 
 def _published_route(root: Path, binder_id: str) -> bool:
@@ -48,8 +47,6 @@ def collect_review_items(root: Path) -> list[dict]:
     registry = digital_binder.load_registry(root / "docs/card-registry.md")
     images = digital_binder.load_yaml(root / "data/card-images.yaml")["cards"]
     items = []
-    occupied_ids = set()
-    published_titles = set()
     for binder_id, title in BINDERS:
         path = root / "data/binders" / f"{binder_id}.yaml"
         if binder_id in {"emolga-masterset", "pikachu-30th", "empoleon"} and not path.is_file() and not _published_route(root, binder_id):
@@ -57,16 +54,14 @@ def collect_review_items(root: Path) -> list[dict]:
         binder = digital_binder.load_yaml(path)
         if binder["publication_status"] != "published":
             continue
-        published_titles.add(title)
         for leaf in binder["leaves"]:
             for pocket in leaf.get("pockets", []):
                 card_id = pocket.get("card_id")
                 if not card_id:  # Empty or unowned wanted-reference pocket.
                     continue
-                occupied_ids.add(card_id)
                 card, image = registry[card_id], images[card_id]
                 reasons = []
-                custom_piece = card_id == "empoleon-08"
+                custom_piece = card_id in CUSTOM_PIECES
                 if not custom_piece and image["classification"] != "exact":
                     reasons.append(f"{image['classification']} image")
                 if not custom_piece and card["confidence"] == "uncertain":
@@ -89,19 +84,6 @@ def collect_review_items(root: Path) -> list[dict]:
                     "reasons": reasons,
                     "tier": "priority",
                 })
-
-    for card_id, (title, location) in UNPLACED_OWNED.items():
-        if title not in published_titles or card_id in occupied_ids:
-            continue
-        card, image = registry[card_id], images[card_id]
-        items.append({
-            "id": card_id, "name": card["card_name"] or card["species"],
-            "english_name": card["species"], "number": card["number"] or "", "number_basis": "",
-            "collection": title, "page": "Provisional page 8", "location": location,
-            "image_path": image["asset_path"],
-            "reasons": [f"{image['classification']} image", "stamp/edition verification", "physical placement"],
-            "tier": "priority",
-        })
 
     holding = digital_binder.load_yaml(root / "data/holding-binder.yaml")
     holding_cards = (
@@ -169,8 +151,8 @@ def render_checklist(items: list[dict], pairs: list[dict]) -> str:
         "`photo`; Holding retains the scan/image evidence while removing the unresolved queue label. "
         "This checklist covers non-exact images, uncertain identities, medium/limited Holding readings without "
         "an exact match, and unverified physical placement. "
-        "The two Emolga wanted reference prints are unowned and are not entries here. "
-        "The provisional Stamped Snivy is queued without an invented page-eight pocket. "
+        "The wanted Emolga and the never-released placeholder are unowned and are not entries here. "
+        "Stamped page 8 and Emolga page 11 use display order pending physical pocket checks. "
         "The five Trade cards remain owned; only their separately recorded availability is authoritative. "
         "Do not edit this generated source file to record checks.",
         "",

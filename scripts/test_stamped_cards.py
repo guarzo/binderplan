@@ -34,17 +34,16 @@ def test_manifest_preserves_observed_pockets_and_does_not_guess_page_eight():
         assert [p["position"] for p in leaf["pockets"]] == list(range(1, 10))
     assert leaves[6]["pockets"][6] == {"position": 7, "empty": True}
     assert leaves[4]["pockets"][0]["card_id"] == "mudsdale-01"
-    assert sum("card_id" in p for leaf in leaves[:7] for p in leaf["pockets"]) == 62
-    assert leaves[7]["kind"] == "transition"
-    assert "pockets" not in leaves[7]
-    assert "provisional" in leaves[7]["copy"].lower()
+    assert sum("card_id" in p for leaf in leaves[:7] for p in leaf["pockets"]) == 60
+    assert leaves[7]["kind"] == "cards"
+    assert [p["card_id"] for p in leaves[7]["pockets"][:3]] == ["shiftry-01", "smeargle-01", "snivy-04"]
     errors = []
     occupied = digital_binder._validate_volume_manifest(
         ROOT, "stamped-cards", manifest,
         digital_binder.load_registry(ROOT / "docs/card-registry.md"), errors,
     )
     assert errors == []
-    assert len(occupied) == 62
+    assert len(occupied) == 63
     assert all(p["placement"]["status"] == "confirmed"
                for leaf in leaves[:7] for p in leaf["pockets"] if "card_id" in p)
     assert all("physical_state_unknown" not in p["placement"]
@@ -83,13 +82,14 @@ def test_photo_conflicts_are_not_replaced_with_catalogue_fields():
     assert registry["pikachu-10"]["confidence"] != "confirmed"
     assert registry["double-colorless-energy-01"]["language"] == "EN"
     assert registry["bulbasaur-05"]["number"] == "SWSH231"
-    assert registry["lucario-03"]["confidence"] == "uncertain"
+    assert registry["lucario-03"]["confidence"] == "photo"
+    assert registry["lucario-03"]["number"] == "051/131"
 
 
 def test_selected_stamp_variants_use_verified_local_scans_and_unresolved_ones_keep_crops():
     manifest = yaml.safe_load((ROOT / "data/binders/stamped-cards.yaml").read_text())
     images = yaml.safe_load((ROOT / "data/card-images.yaml").read_text())["cards"]
-    cards = [p["card_id"] for leaf in manifest["leaves"][:7] for p in leaf["pockets"] if "card_id" in p]
+    cards = [p["card_id"] for leaf in manifest["leaves"] for p in leaf["pockets"] if "card_id" in p]
     selected = {
         "comfey-01": "29910", "oranguru-01": "30433",
         "tyranitar-02": "26207", "bulbasaur-05": "29664", "yanmega-01": "30554",
@@ -107,6 +107,12 @@ def test_selected_stamp_variants_use_verified_local_scans_and_unresolved_ones_ke
         "latios-04": "32495", "combusken-02": "5560", "pikachu-10": "54229",
         "togepi-02": "6757", "slowking-01": "5907",
     }
+    scan_matches = {
+        "leafeon-01": "8202", "bulbasaur-04": "31506", "ariados-01": "5736",
+        "pikachu-08": "43167", "emolga-02": "66193", "bidoof-01": "32613",
+        "garbodor-01": "30579", "lucario-03": "26209", "chimecho-01": "5497",
+        "shiftry-01": "6137", "smeargle-01": "6790",
+    }
     tcgdex = {"oricorio-01": "smp-SM19", "delcatty-01": "smp-SM132"}
     for card_id in cards:
         record = images[card_id]
@@ -121,13 +127,20 @@ def test_selected_stamp_variants_use_verified_local_scans_and_unresolved_ones_ke
             assert record["classification"] == "exact"
             assert record["provider"] == "tcgdex"
             assert record["upstream_id"] == tcgdex[card_id]
+        elif card_id in scan_matches:
+            assert record["classification"] == "exact"
+            assert record["provider"] == "doubleholo"
+            assert record["upstream_id"] == scan_matches[card_id]
+        elif card_id == "meganium-01":
+            assert record["classification"] == "exact"
+            assert record["source_url"].endswith("/51605/primary.webp")
         else:
             assert record["classification"] == "photo-crop"
             assert record["provider"] == "evidence-crop"
             assert record["source_path"].startswith("docs/evidence/")
             assert (ROOT / record["source_path"]).is_file()
     assert images["solgaleo-01"]["classification"] == "photo-crop"
-    assert images["pikachu-08"]["classification"] == "photo-crop"
+    assert images["pikachu-08"]["classification"] == "exact"
     registry_rows = digital_binder.load_registry_module().parse_registry(
         (ROOT / "docs/card-registry.md").read_text()
     )
@@ -143,7 +156,7 @@ def test_selected_stamp_variants_use_verified_local_scans_and_unresolved_ones_ke
     assert errors == []
 
 
-def test_public_route_uses_local_binder_images_and_keeps_page_eight_provisional(tmp_path):
+def test_public_route_uses_local_binder_images_and_keeps_page_eight_pending(tmp_path):
     result = subprocess.run(
         ["hugo", "--destination", str(tmp_path)], cwd=ROOT,
         capture_output=True, text=True,
@@ -158,14 +171,14 @@ def test_public_route_uses_local_binder_images_and_keeps_page_eight_provisional(
     assert 'data-binder-leaf="stamped-08"' in public
     assert 'data-binder-navigation="skip"' not in public
     assert 'data-binder-transition-source' not in public
-    assert 'data-binder-legend' in public
-    assert public.count('class="pocket-uncertainty-mark"') >= 1
-    assert 'Printing not yet confirmed in hand. Select a card for details.' in public
+    assert 'data-binder-legend' not in public
+    assert 'class="pocket-uncertainty-mark"' not in public
+    assert 'Printing not yet confirmed in hand. Select a card for details.' not in public
     assert 'PRINTING UNCERTAIN' not in public
     assert 'data-pocket-position="7"' in public
     assert 'data-inspector-src=' in public
-    assert 'data-placement-status="pending"' not in public
-    assert public.count('data-placement-status="confirmed"') == 62
+    assert public.count('data-placement-status="pending"') == 3
+    assert public.count('data-placement-status="confirmed"') == 60
     for provider in ("evidence-crop", "doubleholo", "tcgdex"):
         assert f'data-image-provenance="{provider}"' in public
     assert "Snivy" in public
@@ -175,5 +188,21 @@ def test_public_route_uses_local_binder_images_and_keeps_page_eight_provisional(
     assert not (tmp_path / "images/binder/stamped-cards").exists()
     binder_markup = public.split('data-binder="stamped-cards"', 1)[1]
     image_urls = re.findall(r'<img[^>]+src="([^"]+)"', binder_markup)
-    assert len(image_urls) >= 62
+    assert len(image_urls) >= 63
     assert all(src.startswith("/") for src in image_urls)
+
+
+def test_owner_removals_and_page_eight_order_do_not_invent_pockets():
+    manifest = yaml.safe_load((ROOT / "data/binders/stamped-cards.yaml").read_text())
+    leaves = manifest["leaves"]
+    for page, position in ((3, 3), (7, 2)):
+        pocket = leaves[page - 1]["pockets"][position - 1]
+        assert pocket == {"position": position, "empty": True, "evidence": {
+            "type": "owner-statement", "source": "docs/ledger.md", "observed_on": "2027-01-02"}}
+    assert leaves[4]["pockets"][6]["card_id"] == "squirtle-04"
+    page_eight = leaves[7]["pockets"]
+    assert [p.get("card_id") for p in page_eight[:3]] == ["shiftry-01", "smeargle-01", "snivy-04"]
+    for pocket in page_eight[:3]:
+        assert pocket["placement"]["status"] == "pending"
+        assert pocket["placement"]["physical_state_unknown"] is True
+    assert all(p.get("empty") for p in page_eight[3:])

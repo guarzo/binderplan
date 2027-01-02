@@ -1,5 +1,192 @@
 version: 1
 cards:
+  elesa-01:
+    classification: photo-crop
+    asset_path: assets/images/cards/elesa-01.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    provider: evidence-crop
+    source_path: docs/evidence/2027-01-02/custom-elesa/elesa-01.png
+    crop_box:
+    - 0
+    - 0
+    - 1200
+    - 1680
+    note: Custom piece, not an official Pokémon card. Owner-approved metadata-stripped,
+      straightened card-only scan crop; no retouching or verified artist attribution.
+      No in-hand check.
+    usage_basis: Owner explicitly authorized publication of metadata-stripped, straightened
+      card-only crops of these three custom Elesa pieces.
+  elesa-02:
+    classification: photo-crop
+    asset_path: assets/images/cards/elesa-02.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    provider: evidence-crop
+    source_path: docs/evidence/2027-01-02/custom-elesa/elesa-02.png
+    crop_box:
+    - 0
+    - 0
+    - 1200
+    - 1680
+    note: Custom piece, not an official Pokémon card. Owner-approved metadata-stripped,
+      straightened card-only scan crop; no retouching or verified artist attribution.
+      No in-hand check.
+    usage_basis: Owner explicitly authorized publication of metadata-stripped, straightened
+      card-only crops of these three custom Elesa pieces.
+  elesa-03:
+    classification: photo-crop
+    asset_path: assets/images/cards/elesa-03.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    provider: evidence-crop
+    source_path: docs/evidence/2027-01-02/custom-elesa/elesa-03.png
+    crop_box:
+    - 0
+    - 0
+    - 1200
+    - 1680
+    note: Custom piece, not an official Pokémon card. Owner-approved metadata-stripped,
+      straightened card-only scan crop; no retouching or verified artist attribution.
+      No in-hand check.
+    usage_basis: Owner explicitly authorized publication of metadata-stripped, straightened
+      card-only crops of these three custom Elesa pieces.
+  groudon-04:
+    classification: exact
+    asset_path: assets/images/cards/groudon-04.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    provider: local-file
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/86585/large.webp
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    note: 'Private owner scan, 2027-01-02: JP 084/076 artwork and printed language
+      match DoubleHolo 86585 (Groudon, Pokemon Japanese Storm Emeralda). Not an in-hand
+      check.'
+  blastoise-03:
+    provider: doubleholo
+    upstream_id: '29084'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/blastoise-03.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/29084/primary.webp
+    note: English SWSH103, VMAX artwork and promo mark match the private owner scan
+      of 2027-01-02.
+  ribombee-01:
+    provider: doubleholo
+    upstream_id: '31095'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/ribombee-01.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/31095/primary.webp
+    note: 'Private owner scan, 2027-01-02: EN 164/159 artwork and printed language
+      match DoubleHolo 31095 (Lillie''s Ribombee, Pokemon Journey Together). Not an
+      in-hand check.'
+  houndoom-06:
+    provider: doubleholo
+    upstream_id: '2254'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/houndoom-06.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/2254/primary.webp
+    note: 'Private owner scan, 2027-01-02: EN 4/75 artwork and printed language match
+      DoubleHolo 2254 (Houndoom, Pokemon Neo Discovery). Not an in-hand check.'
+  cynthias-ambition-02:
+    classification: exact
+    asset_path: assets/images/cards/cynthias-ambition-02.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    provider: local-file
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/37788/primary.webp
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    note: 'Private owner scan, 2027-01-02: JP 239/172 artwork and printed language
+      match DoubleHolo 37788 (Cynthia''s Aspiration, Pokemon Japanese Vstar Universe).
+      Not an in-hand check.'
+  zinnias-trust-02:
+    classification: exact
+    asset_path: assets/images/cards/zinnias-trust-02.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    provider: local-file
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/86662/large.webp
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    note: 'Private owner scan, 2027-01-02: JP 112/076 artwork and printed language
+      match DoubleHolo 86662 (Zinnia''s Trust, Pokemon Japanese Storm Emeralda). Not
+      an in-hand check.'
+  emolga-45:
+    provider: doubleholo
+    upstream_id: '74316'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    identity_basis: curator visually confirmed printing; DoubleHolo set-name alias
+      differs from registry
+    classification: exact
+    asset_path: assets/images/cards/emolga-45.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/74316/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 144/414 artwork and printed language
+      match DoubleHolo 74316 (Emolga, Pokemon Japanese Start Deck 100). Not an in-hand
+      check.'
+  emolga-46:
+    classification: missing
+    asset_path: ''
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    note: No verified matching catalogue image available.
+  emolga-47:
+    provider: doubleholo
+    upstream_id: '28754'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/emolga-47.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/28754/primary.webp
+    note: 'Private owner scan, 2027-01-02: EN 047/159 artwork and printed language
+      match DoubleHolo 28754 (Emolga, Pokemon Crown Zenith). Not an in-hand check.'
+  emolga-48:
+    provider: doubleholo
+    upstream_id: '74317'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    identity_basis: curator visually confirmed printing; DoubleHolo set-name alias
+      differs from registry
+    classification: exact
+    asset_path: assets/images/cards/emolga-48.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/74317/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 145/414 artwork and printed language
+      match DoubleHolo 74317 (Emolga, Pokemon Japanese Start Deck 100). Not an in-hand
+      check.'
+  shiftry-01:
+    provider: doubleholo
+    upstream_id: '6137'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/shiftry-01.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/6137/primary.webp
+    note: 'Private owner scan, 2027-01-02: EN 12/92 artwork and printed language match
+      DoubleHolo 6137 (Shiftry [Reverse Holo], Pokemon Legend Maker). Not an in-hand
+      check.'
+  smeargle-01:
+    provider: doubleholo
+    upstream_id: '6790'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
+    asset_path: assets/images/cards/smeargle-01.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/6790/primary.webp
+    note: 'Private owner scan, 2027-01-02: EN 39/101 artwork and printed language
+      match DoubleHolo 6790 (Smeargle [Reverse Holo], Pokemon Dragon Frontiers). Not
+      an in-hand check.'
   absol-01:
     classification: exact
     asset_path: assets/images/cards/absol-01.webp
@@ -407,14 +594,15 @@ cards:
     provider: doubleholo
     upstream_id: '66193'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    identity_basis: curator visually confirmed printing; DoubleHolo set-name alias
+      differs from registry
+    classification: exact
     asset_path: assets/images/cards/emolga-04.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2027-01-02'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/66193/primary.webp
-    note: 'Low-resolution 200×281 DoubleHolo McDonald’s Collection 2012 6/12: pictured
-      6/12 footer, M logo, patterned cloud artwork and English attacks match the archived
-      photo; holo pattern and exact finish remain unverified.'
+    note: 'Private owner scan, 2027-01-02: EN 6/12 artwork and printed language match
+      DoubleHolo 66193 (Emolga, Pokemon McDonalds 2012). Not an in-hand check.'
   emolga-05:
     provider: tcgdex
     upstream_id: bw3-37
@@ -475,13 +663,14 @@ cards:
     provider: doubleholo
     upstream_id: '75142'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-10.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2027-01-02'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/75142/primary.webp
-    note: Japanese Dragon Blade 017/050 art matches; provider labels 1st Edition,
-      but edition and foil unverified in archived photo.
+    note: 'Private owner scan, 2027-01-02: JP 017/050 artwork and printed language
+      match DoubleHolo 75142 (Emolga [1st Edition], Pokemon Japanese Dragon Blade).
+      Not an in-hand check.'
   emolga-11:
     classification: photo-crop
     asset_path: assets/images/cards/emolga-masterset-03-4.webp
@@ -629,25 +818,29 @@ cards:
     note: Published page photo visually matches the Japanese Jet-Black Spirit 023/070
       catalogue printing.
   emolga-24:
-    provider: tcgdex
-    upstream_id: swsh12-054
+    provider: doubleholo
+    upstream_id: '24932'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
     classification: exact
     asset_path: assets/images/cards/emolga-24.webp
     reviewed: true
-    reviewed_on: '2026-11-30'
-    source_url: https://assets.tcgdex.net/en/swsh/swsh12/054/high.webp
-    note: Published page photo visually matches the Silver Tempest 054/195 catalogue
-      printing.
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/24932/primary.webp
+    note: 'Private owner scan, 2027-01-02: EN 054/195 artwork and printed language
+      match DoubleHolo 24932 (Emolga [Reverse Holo], Pokemon Silver Tempest). Not
+      an in-hand check.'
   emolga-25:
-    provider: tcgdex
-    upstream_id: S11-038
-    classification: proxy
+    provider: doubleholo
+    upstream_id: '69712'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
     asset_path: assets/images/cards/emolga-25.webp
     reviewed: true
-    reviewed_on: '2026-11-30'
-    source_url: https://assets.tcgdex.net/ja/S/S11/038/high.webp
-    note: Published photo matches Lost Abyss 038/100 artwork and printed number; provider
-      text is localized in Japanese and finish variant remains unverified.
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/69712/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 038/100 artwork and printed language
+      match DoubleHolo 69712 (Emolga, Pokemon Japanese Lost Abyss). Not an in-hand
+      check.'
   emolga-26:
     provider: tcgdex
     upstream_id: sv06-069
@@ -659,16 +852,19 @@ cards:
     note: Published page photo visually matches the Twilight Masquerade 069/167 catalogue
       printing.
   emolga-27:
-    provider: tcgdex
-    upstream_id: SV6-042
-    classification: proxy
+    provider: doubleholo
+    upstream_id: '68416'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    identity_basis: curator visually confirmed printing; DoubleHolo set-name alias
+      differs from registry
+    classification: exact
     asset_path: assets/images/cards/emolga-27.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
-    source_url: https://assets.tcgdex.net/ja/SV/SV6/042/high.webp
-    note: JP Transformation Mask 042/101 catalog artwork, language and printed number
-      match archived photo; foil/edition or other finish variant cannot be confirmed
-      from the photo.
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/68416/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 042/101 artwork and printed language
+      match DoubleHolo 68416 (Emolga, Pokemon Japanese Mask of Change). Not an in-hand
+      check.'
   emolga-28:
     provider: tcgdex
     upstream_id: sv10.5b-029
@@ -727,13 +923,14 @@ cards:
     provider: doubleholo
     upstream_id: '75876'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-33.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2027-01-02'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/75876/primary.webp
-    note: Japanese Collection Y 023/060 RR EX art and number match; provider labels
-      1st Edition, but edition and foil finish unverified.
+    note: 'Private owner scan, 2027-01-02: JP 023/060 artwork and printed language
+      match DoubleHolo 75876 (Emolga EX [1st Edition], Pokemon Japanese Collection
+      Y). Not an in-hand check.'
   emolga-34:
     provider: tcgdex
     upstream_id: xy1-143
@@ -748,13 +945,14 @@ cards:
     provider: doubleholo
     upstream_id: '75877'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/emolga-35.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2027-01-02'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/75877/primary.webp
-    note: Japanese Collection Y 062/060 SR full-art EX matches; provider labels 1st
-      Edition, but edition and finish unverified.
+    note: 'Private owner scan, 2027-01-02: JP 062/060 artwork and printed language
+      match DoubleHolo 75877 (Emolga EX [1st Edition], Pokemon Japanese Collection
+      Y). Not an in-hand check.'
   emolga-36:
     classification: photo-crop
     asset_path: assets/images/cards/emolga-masterset-10-1.webp
@@ -856,15 +1054,17 @@ cards:
     reviewed_on: '2026-09-24'
     note: Published page photo; distinct pocket from page 10; authenticity unverified.
   emolga-44:
-    provider: tcgdex
-    upstream_id: bw2-32
-    classification: proxy
+    provider: doubleholo
+    upstream_id: '11008'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
     asset_path: assets/images/cards/emolga-44.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
-    source_url: https://assets.tcgdex.net/en/bw/bw2/32/high.webp
-    note: English Emerging Powers 32/98 art and number match separate Masterset copy;
-      foil or other variant cannot be confirmed from the archived photo.
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/11008/primary.webp
+    note: 'Private owner scan, 2027-01-02: EN 32/98 artwork and printed language match
+      DoubleHolo 11008 (Emolga [Reverse Holo], Pokemon Emerging Powers). Not an in-hand
+      check.'
   entei-01:
     provider: doubleholo
     upstream_id: '32699'
@@ -1638,12 +1838,17 @@ cards:
     reviewed_on: '2026-09-23'
     source_url: https://assets.tcgdex.net/en/ecard/ecard3/84/high.webp
   pikachu-06:
-    classification: photo-crop
+    provider: doubleholo
+    upstream_id: '31151'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
     asset_path: assets/images/cards/pikachu-06.webp
     reviewed: true
-    reviewed_on: '2026-09-22'
-    provider: evidence-crop
-    source_path: docs/evidence/2026-09-22/owner-supplied-card-images/pikachu-illustration-contest.webp
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/31151/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 242/SV-P artwork and printed language
+      match DoubleHolo 31151 (Pikachu /SV-P, Pokemon Japanese SV-P Promos). Not an
+      in-hand check.'
   pikachu-07:
     provider: tcgdex
     upstream_id: pop5-12
@@ -2200,47 +2405,40 @@ cards:
     reviewed_on: '2026-09-23'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/75724/primary.webp
   ariados-01:
-    classification: photo-crop
+    provider: doubleholo
+    upstream_id: '5736'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
     asset_path: assets/images/cards/ariados-01.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
-    provider: evidence-crop
-    source_path: docs/evidence/2026-09-24/stamped-cards/published-pages/stamp_1.jpg
-    crop_box:
-    - 28
-    - 378
-    - 262
-    - 714
-    note: Crop from archived photographed page, not proof of exact stamped variant
-      or current position. Published derivative, camera original/capture date unknown.
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/5736/primary.webp
+    note: 'Private owner scan, 2027-01-02: EN 2/115 artwork and printed language match
+      DoubleHolo 5736 (Ariados [Reverse Holo], Pokemon Unseen Forces). Not an in-hand
+      check.'
   bidoof-01:
-    classification: photo-crop
+    provider: doubleholo
+    upstream_id: '32613'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
     asset_path: assets/images/cards/bidoof-01.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
-    provider: evidence-crop
-    source_path: docs/evidence/2026-09-24/stamped-cards/published-pages/stamp_2.jpg
-    crop_box:
-    - 40
-    - 850
-    - 300
-    - 1180
-    note: Crop from archived photographed page, not proof of exact stamped variant
-      or current position. Published derivative, camera original/capture date unknown.
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/32613/primary.webp
+    note: 'Private owner scan, 2027-01-02: EN 059/078 artwork and printed language
+      match DoubleHolo 32613 (Bidoof [Ditto], Pokemon Go). Not an in-hand check.'
   bulbasaur-04:
-    classification: photo-crop
+    provider: doubleholo
+    upstream_id: '31506'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
     asset_path: assets/images/cards/bulbasaur-04.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
-    provider: evidence-crop
-    source_path: docs/evidence/2026-09-24/stamped-cards/published-pages/stamp_1.jpg
-    crop_box:
-    - 328
-    - 3
-    - 555
-    - 315
-    note: Crop from archived photographed page, not proof of exact stamped variant
-      or current position. Published derivative, camera original/capture date unknown.
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/31506/primary.webp
+    note: 'Private owner scan, 2027-01-02: EN 133/132 artwork and printed language
+      match DoubleHolo 31506 (Bulbasaur [Stamped], Pokemon Mega Evolution). Not an
+      in-hand check.'
   bulbasaur-05:
     classification: exact
     asset_path: assets/images/cards/bulbasaur-05.webp
@@ -2267,19 +2465,17 @@ cards:
       page photo; exact visible printing only, not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   chimecho-01:
-    classification: photo-crop
+    provider: doubleholo
+    upstream_id: '5497'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
     asset_path: assets/images/cards/chimecho-01.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
-    provider: evidence-crop
-    source_path: docs/evidence/2026-09-24/stamped-cards/published-pages/stamp_5.jpg
-    crop_box:
-    - 733
-    - 965
-    - 1035
-    - 1348
-    note: Crop from archived photographed page, not proof of exact stamped variant
-      or current position. Published derivative, camera original/capture date unknown.
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/5497/primary.webp
+    note: 'Private owner scan, 2027-01-02: EN 12/106 artwork and printed language
+      match DoubleHolo 5497 (Chimecho [Reverse Holo], Pokemon Emerald). Not an in-hand
+      check.'
   clawitzer-01:
     classification: photo-crop
     asset_path: assets/images/cards/clawitzer-01.webp
@@ -2446,33 +2642,32 @@ cards:
       not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   emolga-02:
-    classification: photo-crop
+    provider: doubleholo
+    upstream_id: '66193'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    identity_basis: curator visually confirmed printing; DoubleHolo set-name alias
+      differs from registry
+    classification: exact
     asset_path: assets/images/cards/emolga-02.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
-    provider: evidence-crop
-    source_path: docs/evidence/2026-09-24/stamped-cards/published-pages/stamp_2.jpg
-    crop_box:
-    - 40
-    - 465
-    - 300
-    - 798
-    note: Crop from archived photographed page, not proof of exact stamped variant
-      or current position. Published derivative, camera original/capture date unknown.
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/66193/primary.webp
+    note: 'Private owner scan, 2027-01-02: EN 6/12 artwork and printed language match
+      DoubleHolo 66193 (Emolga, Pokemon McDonalds 2012). Not an in-hand check.'
   garbodor-01:
-    classification: photo-crop
+    provider: doubleholo
+    upstream_id: '30579'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    identity_basis: curator visually confirmed printing; DoubleHolo set-name alias
+      differs from registry
+    classification: exact
     asset_path: assets/images/cards/garbodor-01.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
-    provider: evidence-crop
-    source_path: docs/evidence/2026-09-24/stamped-cards/published-pages/stamp_2.jpg
-    crop_box:
-    - 357
-    - 850
-    - 610
-    - 1180
-    note: Crop from archived photographed page, not proof of exact stamped variant
-      or current position. Published derivative, camera original/capture date unknown.
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/30579/primary.webp
+    note: 'Private owner scan, 2027-01-02: EN SWSH025 artwork and printed language
+      match DoubleHolo 30579 (Garbodor, Pokemon Sword & Shield Promos). Not an in-hand
+      check.'
   glass-trumpet-01:
     classification: exact
     asset_path: assets/images/cards/glass-trumpet-01.webp
@@ -2563,33 +2758,29 @@ cards:
       scan lacks mark. Match reviewed against archived page crop and provider image;
       no in-hand confirmation of edition or finish beyond visible evidence.
   leafeon-01:
-    classification: photo-crop
+    provider: doubleholo
+    upstream_id: '8202'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
     asset_path: assets/images/cards/leafeon-01.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
-    provider: evidence-crop
-    source_path: docs/evidence/2026-09-24/stamped-cards/published-pages/stamp_1.jpg
-    crop_box:
-    - 28
-    - 3
-    - 262
-    - 315
-    note: Crop from archived photographed page, not proof of exact stamped variant
-      or current position. Published derivative, camera original/capture date unknown.
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/8202/primary.webp
+    note: 'Private owner scan, 2027-01-02: EN 24/100 artwork and printed language
+      match DoubleHolo 8202 (Leafeon [Stamped], Pokemon Majestic Dawn). Not an in-hand
+      check.'
   lucario-03:
-    classification: photo-crop
+    provider: doubleholo
+    upstream_id: '26209'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
     asset_path: assets/images/cards/lucario-03.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
-    provider: evidence-crop
-    source_path: docs/evidence/2026-09-24/stamped-cards/published-pages/stamp_5.jpg
-    crop_box:
-    - 380
-    - 502
-    - 686
-    - 885
-    note: Crop from archived photographed page, not proof of exact stamped variant
-      or current position. Published derivative, camera original/capture date unknown.
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/26209/primary.webp
+    note: 'Private owner scan, 2027-01-02: EN 051/131 artwork and printed language
+      match DoubleHolo 26209 (Lucario [Stamped], Pokemon Prismatic Evolutions). Not
+      an in-hand check.'
   luvdisc-01:
     classification: exact
     asset_path: assets/images/cards/luvdisc-01.webp
@@ -2615,19 +2806,16 @@ cards:
       not current placement or in-hand confirmation.
     usage_basis: Owner-authorized DoubleHolo card catalog image.
   meganium-01:
-    classification: photo-crop
+    classification: exact
     asset_path: assets/images/cards/meganium-01.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
-    provider: evidence-crop
-    source_path: docs/evidence/2026-09-24/stamped-cards/published-pages/stamp_1.jpg
-    crop_box:
-    - 328
-    - 774
-    - 555
-    - 1095
-    note: Crop from archived photographed page, not proof of exact stamped variant
-      or current position. Published derivative, camera original/capture date unknown.
+    reviewed_on: '2027-01-02'
+    provider: local-file
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/51605/primary.webp
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    note: 'Private owner scan, 2027-01-02: EN MEP 001 artwork and printed language
+      match DoubleHolo 51605 (Meganium [Stamped], Pokemon Mega Evolution Promos).
+      Not an in-hand check.'
   mudkip-03:
     classification: exact
     asset_path: assets/images/cards/mudkip-03.webp
@@ -2715,20 +2903,17 @@ cards:
       and provider image; no in-hand confirmation of edition or finish beyond visible
       evidence.
   pikachu-08:
-    classification: photo-crop
+    provider: doubleholo
+    upstream_id: '43167'
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    classification: exact
     asset_path: assets/images/cards/pikachu-08.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
-    provider: evidence-crop
-    source_path: docs/evidence/2026-09-24/stamped-cards/published-pages/stamp_1.jpg
-    crop_box:
-    - 0
-    - 758
-    - 264
-    - 1098
-    note: Pokémon GO artwork logo matches, but photographed finish cannot distinguish
-      DoubleHolo 32602 holo from other variants; PDF Holo label is not physical verification.
-      Photograph capture date and current pocket placement unknown.
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/43167/primary.webp
+    note: 'Private owner scan, 2027-01-02: EN 028/078 artwork and printed language
+      match DoubleHolo 43167 (Pikachu [Reverse Holo], Pokemon Go). Not an in-hand
+      check.'
   pikachu-09:
     classification: exact
     asset_path: assets/images/cards/pikachu-09.webp
@@ -3012,46 +3197,54 @@ cards:
     provider: doubleholo
     upstream_id: '22801'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    identity_basis: curator visually confirmed printing; DoubleHolo set-name alias
+      differs from registry
+    classification: exact
     asset_path: assets/images/cards/erikas-invitation-01.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2027-01-02'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/22801/primary.webp
-    note: Artwork visually matches photographed pocket; exact printing and variant
-      remain unverified.
+    note: 'Private owner scan, 2027-01-02: JP 196/165 artwork and printed language
+      match DoubleHolo 22801 (Erika''s Invitation, Pokemon Japanese Scarlet & Violet
+      151). Not an in-hand check.'
   raifort-01:
     provider: doubleholo
     upstream_id: '46882'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    identity_basis: curator visually confirmed printing; DoubleHolo set-name alias
+      differs from registry
+    classification: exact
     asset_path: assets/images/cards/raifort-01.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2027-01-02'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/46882/primary.webp
-    note: Artwork visually matches photographed pocket; exact printing and variant
-      remain unverified.
+    note: 'Private owner scan, 2027-01-02: JP 199/187 artwork and printed language
+      match DoubleHolo 46882 (Raifort, Pokemon Japanese Terastal Festival). Not an
+      in-hand check.'
   professors-research-02:
     provider: doubleholo
     upstream_id: '73297'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/professors-research-02.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2027-01-02'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/73297/primary.webp
-    note: Artwork visually matches photographed pocket; exact printing and variant
-      remain unverified.
+    note: 'Private owner scan, 2027-01-02: JP 266/184 artwork and printed language
+      match DoubleHolo 73297 (Professor''s Research, Pokemon Japanese VMAX Climax).
+      Not an in-hand check.'
   jacinthe-01:
     provider: doubleholo
     upstream_id: '52641'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/jacinthe-01.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2027-01-02'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/52641/primary.webp
-    note: Artwork visually matches photographed pocket; exact printing and variant
-      remain unverified.
+    note: 'Private owner scan, 2027-01-02: JP 116/080 artwork and printed language
+      match DoubleHolo 52641 (Jacinthe, Pokemon Japanese Nihil Zero). Not an in-hand
+      check.'
   olivia-01:
     classification: photo-crop
     usage_basis: Owner-published photographed page; Japanese printing unverified.
@@ -3070,189 +3263,205 @@ cards:
     provider: doubleholo
     upstream_id: '34996'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/furisode-girl-01.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2027-01-02'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/34996/primary.webp
-    note: Artwork visually matches photographed pocket; exact printing and variant
-      remain unverified.
+    note: 'Private owner scan, 2027-01-02: JP 082/068 artwork and printed language
+      match DoubleHolo 34996 (Furisode Girl, Pokemon Japanese Incandescent Arcana).
+      Not an in-hand check.'
   tulip-01:
-    classification: proxy
-    asset_path: assets/images/cards/tulip-01.webp
-    reviewed: true
-    reviewed_on: '2026-09-25'
     provider: doubleholo
     upstream_id: '34512'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/34512/large.webp
-    note: Image selected from owner-supplied 31-card PDF lot; exact physical printing
-      remains unverified.
-  iris-fighting-spirit-01:
-    classification: proxy
-    asset_path: assets/images/cards/iris-fighting-spirit-01.webp
+    classification: exact
+    asset_path: assets/images/cards/tulip-01.webp
     reviewed: true
-    reviewed_on: '2026-09-25'
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/34512/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 092/066 artwork and printed language
+      match DoubleHolo 34512 (Tulip, Pokemon Japanese Future Flash). Not an in-hand
+      check.'
+  iris-fighting-spirit-01:
     provider: doubleholo
     upstream_id: '33366'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/33366/large.webp
-    note: Image selected from owner-supplied 31-card PDF lot; exact physical printing
-      remains unverified.
+    classification: exact
+    asset_path: assets/images/cards/iris-fighting-spirit-01.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/33366/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 121/100 artwork and printed language
+      match DoubleHolo 33366 (Iris''s Fighting Spirit, Pokemon Japanese Battle Partners).
+      Not an in-hand check.'
   nemona-01:
     provider: doubleholo
-    upstream_id: '73302'
+    upstream_id: '32309'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    identity_basis: curator visually confirmed printing; DoubleHolo set-name alias
+      differs from registry
+    classification: exact
     asset_path: assets/images/cards/nemona-01.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/73302/primary.webp
-    note: Artwork visually matches photographed pocket; exact printing and variant
-      remain unverified.
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/32309/primary.webp
+    note: 'Private owner scan, 2027-01-02: ZH 1704/04 artwork and printed language
+      match DoubleHolo 32309 (Nemona, Pokemon Chinese Gem Pack). Not an in-hand check.'
   iris-fighting-spirit-02:
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/iris-fighting-spirit-02.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
-    provider: doubleholo
-    upstream_id: '52710'
-    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    reviewed_on: '2027-01-02'
+    provider: local-file
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/52710/large.webp
-    note: Object ID verified in owner-supplied DoubleHolo lot; artwork matches photograph;
-      exact physical printing and variant remain unverified.
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    note: 'Private owner scan, 2027-01-02: JP 247/193 artwork and printed language
+      match DoubleHolo 52710 (Iris''s Fighting Spirit, Pokemon Japanese Mega Dream
+      Ex). Not an in-hand check.'
   mistys-spirit-01:
     provider: doubleholo
     upstream_id: '85089'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    classification: proxy
+    identity_basis: curator visually confirmed printing; DoubleHolo set-name alias
+      differs from registry
+    classification: exact
     asset_path: assets/images/cards/mistys-spirit-01.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
+    reviewed_on: '2027-01-02'
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/85089/primary.webp
-    note: Artwork visually matches photographed pocket; exact printing and variant
-      remain unverified.
+    note: 'Private owner scan, 2027-01-02: JP 108/081 artwork and printed language
+      match DoubleHolo 85089 (Misty''s Spirit, Pokemon Japanese Abyss Eye). Not an
+      in-hand check.'
   zinnias-trust-01:
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/zinnias-trust-01.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
-    provider: doubleholo
-    upstream_id: '86661'
-    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    reviewed_on: '2027-01-02'
+    provider: local-file
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/86661/large.webp
-    note: Object ID verified in owner-supplied DoubleHolo lot; artwork matches photograph;
-      exact physical printing and variant remain unverified.
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    note: 'Private owner scan, 2027-01-02: JP 102/076 artwork and printed language
+      match DoubleHolo 86661 (Zinnia''s Trust, Pokemon Japanese Storm Emeralda). Not
+      an in-hand check.'
   tate-lizas-training-01:
-    classification: proxy
+    classification: exact
     asset_path: assets/images/cards/tate-lizas-training-01.webp
     reviewed: true
-    reviewed_on: '2026-09-24'
-    provider: doubleholo
-    upstream_id: '86651'
-    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    reviewed_on: '2027-01-02'
+    provider: local-file
     source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/86651/large.webp
-    note: Object ID verified in owner-supplied DoubleHolo lot; artwork matches photograph;
-      exact physical printing and variant remain unverified.
+    usage_basis: Owner-authorized DoubleHolo card catalog image.
+    note: 'Private owner scan, 2027-01-02: JP 103/076 artwork and printed language
+      match DoubleHolo 86651 (Tate & Liza''s Training, Pokemon Japanese Storm Emeralda).
+      Not an in-hand check.'
   mela-01:
-    classification: proxy
-    asset_path: assets/images/cards/mela-01.webp
-    reviewed: true
-    reviewed_on: '2026-09-25'
     provider: doubleholo
     upstream_id: '33184'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/33184/large.webp
-    note: Image selected from owner-supplied 31-card PDF lot; exact physical printing
-      remains unverified.
-  worker-01:
-    classification: proxy
-    asset_path: assets/images/cards/worker-01.webp
+    classification: exact
+    asset_path: assets/images/cards/mela-01.webp
     reviewed: true
-    reviewed_on: '2026-09-25'
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/33184/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 087/066 artwork and printed language
+      match DoubleHolo 33184 (Mela, Pokemon Japanese Ancient Roar). Not an in-hand
+      check.'
+  worker-01:
     provider: doubleholo
     upstream_id: '35795'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/35795/large.webp
-    note: Image selected from owner-supplied 31-card PDF lot; exact physical printing
-      remains unverified.
-  peonia-01:
-    classification: proxy
-    asset_path: assets/images/cards/peonia-01.webp
+    classification: exact
+    asset_path: assets/images/cards/worker-01.webp
     reviewed: true
-    reviewed_on: '2026-09-25'
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/35795/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 111/098 artwork and printed language
+      match DoubleHolo 35795 (Worker, Pokemon Japanese Paradigm Trigger). Not an in-hand
+      check.'
+  peonia-01:
     provider: doubleholo
     upstream_id: '35095'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/35095/large.webp
-    note: Image selected from owner-supplied 31-card PDF lot; exact physical printing
-      remains unverified.
-  cynthias-ambition-01:
-    classification: proxy
-    asset_path: assets/images/cards/cynthias-ambition-01.webp
+    classification: exact
+    asset_path: assets/images/cards/peonia-01.webp
     reviewed: true
-    reviewed_on: '2026-09-25'
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/35095/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 082/070 artwork and printed language
+      match DoubleHolo 35095 (Peonia, Pokemon Japanese Jet-Black Spirit). Not an in-hand
+      check.'
+  cynthias-ambition-01:
     provider: doubleholo
     upstream_id: '37050'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/37050/large.webp
-    note: Image selected from owner-supplied 31-card PDF lot; exact physical printing
-      remains unverified.
-  karens-conviction-01:
-    classification: proxy
-    asset_path: assets/images/cards/karens-conviction-01.webp
+    classification: exact
+    asset_path: assets/images/cards/cynthias-ambition-01.webp
     reviewed: true
-    reviewed_on: '2026-09-25'
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/37050/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 114/100 artwork and printed language
+      match DoubleHolo 37050 (Cynthia''s Ambition, Pokemon Japanese Star Birth). Not
+      an in-hand check.'
+  karens-conviction-01:
     provider: doubleholo
     upstream_id: '35293'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/35293/large.webp
-    note: Image selected from owner-supplied 31-card PDF lot; exact physical printing
-      remains unverified.
-  aroma-lady-01:
-    classification: proxy
-    asset_path: assets/images/cards/aroma-lady-01.webp
+    classification: exact
+    asset_path: assets/images/cards/karens-conviction-01.webp
     reviewed: true
-    reviewed_on: '2026-09-25'
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/35293/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 081/070 artwork and printed language
+      match DoubleHolo 35293 (Karen''s Conviction, Pokemon Japanese Matchless Fighter).
+      Not an in-hand check.'
+  aroma-lady-01:
     provider: doubleholo
     upstream_id: '34300'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/34300/large.webp
-    note: Image selected from owner-supplied 31-card PDF lot; exact physical printing
-      remains unverified.
-  bea-01:
-    classification: proxy
-    asset_path: assets/images/cards/bea-01.webp
+    classification: exact
+    asset_path: assets/images/cards/aroma-lady-01.webp
     reviewed: true
-    reviewed_on: '2026-09-25'
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/34300/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 086/069 artwork and printed language
+      match DoubleHolo 34300 (Aroma Lady, Pokemon Japanese Eevee Heroes). Not an in-hand
+      check.'
+  bea-01:
     provider: doubleholo
     upstream_id: '70694'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/70694/large.webp
-    note: Image selected from owner-supplied 31-card PDF lot; exact physical printing
-      remains unverified.
-  nemona-02:
-    classification: proxy
-    asset_path: assets/images/cards/nemona-02.webp
+    classification: exact
+    asset_path: assets/images/cards/bea-01.webp
     reviewed: true
-    reviewed_on: '2026-09-25'
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/70694/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 261/184 artwork and printed language
+      match DoubleHolo 70694 (Bea, Pokemon Japanese VMAX Climax). Not an in-hand check.'
+  nemona-02:
     provider: doubleholo
     upstream_id: '36764'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/36764/large.webp
-    note: Image selected from owner-supplied 31-card PDF lot; exact physical printing
-      remains unverified.
-  jacinthe-02:
-    classification: proxy
-    asset_path: assets/images/cards/jacinthe-02.webp
+    classification: exact
+    asset_path: assets/images/cards/nemona-02.webp
     reviewed: true
-    reviewed_on: '2026-09-25'
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/36764/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 343/190 artwork and printed language
+      match DoubleHolo 36764 (Nemona, Pokemon Japanese Shiny Treasure ex). Not an
+      in-hand check.'
+  jacinthe-02:
     provider: doubleholo
     upstream_id: '52633'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/52633/large.webp
-    note: Image selected from owner-supplied 31-card PDF lot; exact physical printing
-      remains unverified.
+    classification: exact
+    asset_path: assets/images/cards/jacinthe-02.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/52633/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 108/080 artwork and printed language
+      match DoubleHolo 52633 (Jacinthe, Pokemon Japanese Nihil Zero). Not an in-hand
+      check.'
   tate-liza-01:
     classification: proxy
     asset_path: assets/images/cards/tate-liza-01.webp
@@ -3276,49 +3485,55 @@ cards:
     note: Image selected from owner-supplied 31-card PDF lot; exact physical printing
       remains unverified.
   arven-01:
-    classification: proxy
-    asset_path: assets/images/cards/arven-01.webp
-    reviewed: true
-    reviewed_on: '2026-09-25'
     provider: doubleholo
     upstream_id: '36753'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/36753/large.webp
-    note: Image selected from owner-supplied 31-card PDF lot; exact physical printing
-      remains unverified.
-  honey-s-p-01:
-    classification: proxy
-    asset_path: assets/images/cards/honey-s-p-01.webp
+    classification: exact
+    asset_path: assets/images/cards/arven-01.webp
     reviewed: true
-    reviewed_on: '2026-09-25'
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/36753/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 353/190 artwork and printed language
+      match DoubleHolo 36753 (Arven, Pokemon Japanese Shiny Treasure ex). Not an in-hand
+      check.'
+  honey-s-p-01:
     provider: doubleholo
     upstream_id: '79894'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/79894/large.webp
-    note: Image selected from owner-supplied 31-card PDF lot; exact physical printing
-      remains unverified.
-  candice-01:
-    classification: proxy
-    asset_path: assets/images/cards/candice-01.webp
+    identity_basis: curator visually confirmed printing; DoubleHolo set-name alias
+      differs from registry
+    classification: exact
+    asset_path: assets/images/cards/honey-s-p-01.webp
     reviewed: true
-    reviewed_on: '2026-09-25'
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/79894/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 157/S-P artwork and printed language
+      match DoubleHolo 79894 (Honey/S-P, Pokemon Japanese Sword & Shield Promos).
+      Not an in-hand check.'
+  candice-01:
     provider: doubleholo
     upstream_id: '35780'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/35780/large.webp
-    note: Image selected from owner-supplied 31-card PDF lot; exact physical printing
-      remains unverified.
-  rosas-encouragement-01:
-    classification: proxy
-    asset_path: assets/images/cards/rosas-encouragement-01.webp
+    classification: exact
+    asset_path: assets/images/cards/candice-01.webp
     reviewed: true
-    reviewed_on: '2026-09-25'
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/35780/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 113/098 artwork and printed language
+      match DoubleHolo 35780 (Candice, Pokemon Japanese Paradigm Trigger). Not an
+      in-hand check.'
+  rosas-encouragement-01:
     provider: doubleholo
     upstream_id: '52640'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/52640/large.webp
-    note: Image selected from owner-supplied 31-card PDF lot; exact physical printing
-      remains unverified.
+    classification: exact
+    asset_path: assets/images/cards/rosas-encouragement-01.webp
+    reviewed: true
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/52640/primary.webp
+    note: 'Private owner scan, 2027-01-02: JP 115/080 artwork and printed language
+      match DoubleHolo 52640 (Rosa''s Encouragement, Pokemon Japanese Nihil Zero).
+      Not an in-hand check.'
   hilda-01:
     classification: proxy
     asset_path: assets/images/cards/hilda-01.webp
@@ -3532,8 +3747,8 @@ cards:
     reviewed: true
     reviewed_on: '2027-01-01'
     source_url: https://assets.tcgdex.net/en/me/30th/039/high.webp
-    note: Printed number only partly readable; catalogue number identified from
-      artwork and attack match to the privately held owner binder page.
+    note: Printed number only partly readable; catalogue number identified from artwork
+      and attack match to the privately held owner binder page.
   pikachu-28:
     provider: tcgdex
     upstream_id: 30th-040
@@ -3542,8 +3757,8 @@ cards:
     reviewed: true
     reviewed_on: '2027-01-01'
     source_url: https://assets.tcgdex.net/en/me/30th/040/high.webp
-    note: Printed number only partly readable; catalogue number identified from
-      artwork and attack match to the privately held owner binder page.
+    note: Printed number only partly readable; catalogue number identified from artwork
+      and attack match to the privately held owner binder page.
   pikachu-29:
     provider: tcgdex
     upstream_id: 30th-041
@@ -4023,4 +4238,5 @@ cards:
     - 0
     - 1000
     - 1397
-    note: Custom piece, not an official card; artist unknown. Approved owner crop with metadata stripped for publication.
+    note: Custom piece, not an official card; artist unknown. Approved owner crop
+      with metadata stripped for publication.

@@ -22,7 +22,7 @@ groups:
       - title: Trainer Full Arts
         slug: waifu
         kind: binder
-        description: Japanese trainer cards chosen for illustration and composition
+        description: Thirty-one Trainer pieces, including three custom Elesa artworks
         shelf_label: Trainer Full Arts
       - title: Stamped Cards
         slug: stamped-cards

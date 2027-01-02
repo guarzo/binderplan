@@ -31,6 +31,29 @@ def cards(data):
         yield item["card"]
 
 
+def test_owner_scans_record_collector_numbers_without_in_hand_claims():
+    by_id = {card["id"]: card for card in cards(yaml.safe_load(MANIFEST.read_text()))}
+    for key, number in {
+        "holding-p01-03": "87/147", "holding-p02-01": "017/128",
+        "holding-p05-01": "001/P", "holding-p07-06": "049/DPt-P",
+        "holding-p07-08": "43/82", "holding-p09-03": "132/165",
+        "holding-p07-07": "009/019", "holding-p09-09": "93/130",
+    }.items():
+        assert by_id[key]["number"] == number
+        assert "Owner photo scan 2027-01-02" in by_id[key]["identity_note"]
+        assert "not checked in hand" in by_id[key]["identity_note"]
+    assert by_id["holding-p03-07"]["number"] == "008/016"
+    assert by_id["holding-p06-06"]["number"] == "005/024"
+    assert by_id["holding-p03-02"]["number"] == "23/111"
+    assert "DPBP#188" in by_id["holding-p10-01"]["identity_note"]
+    assert not by_id["holding-p10-01"].get("number")
+    assert "Master Ball variant not established" in by_id["holding-p09-03"]["identity_note"]
+    assert by_id["holding-p12-08"]["set"] == "Majestic Dawn"
+    assert "number" not in by_id["holding-p12-07"]
+    assert by_id["holding-p09-09"]["status"] == "Trade"
+    assert by_id["holding-p09-09"]["availability"] is True
+
+
 def test_manifest_matches_approved_physical_inventory():
     data = yaml.safe_load(MANIFEST.read_text())
     assert [page["id"] for page in data["pages"]] == [str(n) for n in range(7133, 7147)]
@@ -84,7 +107,9 @@ def test_manifest_matches_approved_physical_inventory():
     assert by_ref["HB-P11-05"]["language"] == "JP"
     assert by_ref["HB-P11-05"]["set"] == "XY8"
     assert "Bulbasaur" in by_ref["HB-P09-06"]["name"] and "Venusaur" not in by_ref["HB-P09-06"]["name"]
-    assert by_ref["HB-P03-07"]["name"] == "Groudon ex — Japanese, printing unresolved"
+    assert by_ref["HB-P03-07"]["name"] == "Groudon ex — Japanese"
+    assert by_ref["HB-P03-07"]["number"] == "008/016"
+    assert "set unresolved" in by_ref["HB-P03-07"]["identity_note"]
     assert "Butler" in by_ref["HB-P07-07"]["name"]
     assert "Lv.28" in by_ref["HB-P09-02"]["name"]
     for ref, collector_number in (("observed-dedenne-perfect-order", "093/088"),

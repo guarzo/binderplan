@@ -2,7 +2,7 @@
 
 Generated from `docs/card-registry.md` by `python3 scripts/check-registry.py docs/card-registry.md --worklist --write`. Every section below is recomputed from the registry except "4. Gaps and known issues", which is hand-written; regeneration reads the previous version of this document and carries that section forward automatically.
 
-**Honest numbers, recomputed from the current file.** 319 rows total. 121 `photo` (37.9%), 54 `uncertain` (16.9%). 258 rows have both `set` and `number` read (80.9%) — 4 have `number` only, 8 have `set` only, 49 have neither field. The confirmation queue (section 3) holds 54 rows across 48 species: 5 clusters (11 rows) and 43 singletons.
+**Honest numbers, recomputed from the current file.** 400 rows total. 242 `photo` (60.5%), 14 `uncertain` (3.5%). 379 rows have both `set` and `number` read (94.8%) — 4 have `number` only, 8 have `set` only, 9 have neither field. The confirmation queue (section 3) holds 14 rows across 11 species: 2 clusters (5 rows) and 9 singletons.
 
 ## 1. Blocked — species unreadable
 
@@ -10,109 +10,64 @@ None. The registry has no state for a card that was seen but never identified to
 
 ## 2. Duplicate printing candidates
 
-**7 found:**
+**17 found:**
 
 - emolga-01 / emolga-31: Emolga sv11B 116/086 JP
+- emolga-02 / emolga-04: Emolga McDonald's Collection 2012 6/12 EN
 - emolga-06 / emolga-41: Emolga Victini Formation Deck 006/021 JP
 - emolga-20 / emolga-37: Emolga Team Up 46/181 EN
 - emolga-22 / emolga-40: Emolga Evolving Skies 057/203 EN
 - emolga-38 / emolga-43: Emolga SM-P 041/SM-P ZH
 - emolga-39 / emolga-44: Emolga Emerging Powers 32/98 EN
+- empoleon-07 / empoleon-15: Empoleon DP1 DPBP#456 JP
+- empoleon-11 / empoleon-12: Empoleon BREAKthrough 38/162 EN
+- empoleon-11 / empoleon-20: Empoleon BREAKthrough 38/162 EN
+- empoleon-12 / empoleon-20: Empoleon BREAKthrough 38/162 EN
+- empoleon-13 / empoleon-21: Empoleon Phantasmal Flames 070/094 EN
+- empoleon-13 / empoleon-23: Empoleon Phantasmal Flames 070/094 EN
+- empoleon-21 / empoleon-23: Empoleon Phantasmal Flames 070/094 EN
+- empoleon-14 / empoleon-22: Empoleon Inferno X 058/080 JP
+- piplup-02 / piplup-04: Piplup Majestic Dawn 71/100 EN
 - squirtle-04 / squirtle-05: Squirtle Crystal Guardians 63/100 EN
 
-Take that as a weak result, not a clean bill of health. The check requires all four fields — `species`, `set`, `number`, `language` — to match on two rows, and only **258 of 319 rows (80.9%)** have both `set` and `number` read. The remaining 61 rows (19.1%) are missing one or both fields and are structurally invisible to this check: two physical duplicates sitting in the registry right now would not be flagged unless both happened to land among those 258 fully identified rows.
+Take that as a weak result, not a clean bill of health. The check requires all four fields — `species`, `set`, `number`, `language` — to match on two rows, and only **379 of 400 rows (94.8%)** have both `set` and `number` read. The remaining 21 rows (5.2%) are missing one or both fields and are structurally invisible to this check: two physical duplicates sitting in the registry right now would not be flagged unless both happened to land among those 379 fully identified rows.
 
 ## 3. Confirmation queue — clusters first
 
-54 rows, 48 species. **5 species (11 rows) hold two or more unresolved rows** and lead the list, because that is where an undetected duplicate printing could hide. The remaining 43 species have a single unresolved row each.
+14 rows, 11 species. **2 species (5 rows) hold two or more unresolved rows** and lead the list, because that is where an undetected duplicate printing could hide. The remaining 9 species have a single unresolved row each.
 
 The "Unreadable" column is the row's own `notes` field: what specifically blocked the read.
 
 ### Clusters (species with 2+ unresolved rows)
 
-**emolga** (3)
+**elesa** (3)
 
 | ID | Card name | Source image | Unreadable |
 |---|---|---|---|
-| emolga-02 | Emolga (EN) | stamp_2.jpg | Published by 2026-03-18; actual capture date unknown. PDF candidate Emerging Powers 32; distinguish from separately wanted 025/BW-P and 081/BW-P, not ownership evidence for those. |
-| emolga-36 | 电飞鼠 (ZH) | emolga_10.webp | Chinese-language stat-style Emolga print, SR; not established as a standard Pokémon TCG card. |
+| elesa-01 | Elesa (custom art) (JP) | owner | Custom piece, not an official Pokémon card. Japanese text visible; no official set or number assigned. Approved metadata-stripped owner card-only crop; artist not verified. No in-hand check. |
+| elesa-02 | Elesa (custom art) (JP) | owner | Custom piece, not an official Pokémon card. Japanese text visible; no official set or number assigned. Approved metadata-stripped owner card-only crop; artist not verified. No in-hand check. |
+| elesa-03 | Elesa (custom art) (JP) | owner | Custom piece, not an official Pokémon card. Japanese text visible; no official set or number assigned. Approved metadata-stripped owner card-only crop; artist not verified. No in-hand check. |
+
+**emolga** (2)
+
+| ID | Card name | Source image | Unreadable |
+|---|---|---|---|
+| emolga-36 | 电飞鼠 (ZH) | emolga_10.webp | Identified from owner scan received 2027-01-02; printed number KDJLW-105 visible. Chinese stat-style object; not established as standard Pokémon TCG printing. Not checked in hand. |
 | emolga-42 | 电飞鼠 (ZH) | emolga_11.webp | Chinese-language flower-lined water artwork; set code not confidently legible. |
 
-**bulbasaur** (2)
+### Singletons (9 species, one unresolved row each)
 
 | ID | Card name | Source image | Unreadable |
 |---|---|---|---|
-| bulbasaur-02 | フシギダネ (JP) | joyful_action_1.webp | set supplied by owner 2026-09-20; character and printed Pokedex number checked in hand, no blanket set/printing verification from checklist ticks |
-| bulbasaur-04 | Bulbasaur? (EN) | stamp_1.jpg | Published by 2026-03-18; actual capture date unknown. Species and printing hard to read in the published derivative; PDF candidate Mega Evolution 133, not verified. |
-
-**iris's-fighting-spirit** (2)
-
-| ID | Card name | Source image | Unreadable |
-|---|---|---|---|
-| iris-fighting-spirit-01 | アイリスの闘志 (JP) | waifu_1.jpg | Photographed artwork differs from the PDF entry; separate from the second Iris card |
-| iris-fighting-spirit-02 | アイリスの闘志 (JP) | waifu_2.jpg | Separate photographed artwork from the first Iris card; printing unresolved |
-
-**jacinthe** (2)
-
-| ID | Card name | Source image | Unreadable |
-|---|---|---|---|
-| jacinthe-01 | ユカリ (JP) | waifu_1.jpg | Feast artwork matches export Nihil Zero Jacinthe 116; printing unverified |
-| jacinthe-02 |  (JP) | trainers.pdf | PDF candidate Nihil Zero 108; separate from Jacinthe 116 |
-
-**nemona** (2)
-
-| ID | Card name | Source image | Unreadable |
-|---|---|---|---|
-| nemona-01 | ネモ (JP) | waifu_1.jpg | Two Nemona entries in export; exact physical printing unverified |
-| nemona-02 |  (JP) | trainers.pdf | PDF candidate Shiny Treasure ex 343; separate from Nemona 351 |
-
-### Singletons (43 species, one unresolved row each)
-
-| ID | Card name | Source image | Unreadable |
-|---|---|---|---|
-| ariados-01 | Ariados (EN) | stamp_1.jpg | Published by 2026-03-18; actual capture date unknown. PDF candidate Unseen Forces 2; printing and stamp unverified. |
-| aroma-lady-01 |  (JP) | trainers.pdf | PDF candidate Eevee Heroes 86 |
-| arven-01 |  (JP) | trainers.pdf | PDF candidate Shiny Treasure ex 353 |
-| bea-01 |  (JP) | trainers.pdf | PDF candidate VMAX Climax 261 |
-| bidoof-01 | Bidoof [Ditto] (EN) | stamp_2.jpg | Published by 2026-03-18; actual capture date unknown. Ditto mark visible on photographed Bidoof; PDF candidate Pokémon GO 59; printing unverified. |
 | blastoise-02 | 水箭龟VMAX (ZH) | IMG_7080.jpeg | holding photo R1C5; Chinese-language VMAX using SWSH103 artwork; exact Chinese set and number unresolved; entered Legendary Bearing p2 in verified 2026-09-21 swap |
-| candice-01 |  (JP) | trainers.pdf | PDF candidate Paradigm Trigger 113 |
-| chimecho-01 | Chimecho (EN) | stamp_5.jpg | Published by 2026-03-18; actual capture date unknown. PDF candidate Emerald 12 Reverse Holo; finish unverified. |
-| clawitzer-01 | Clawitzer (EN) | stamp_5.jpg | Published by 2026-03-18; actual capture date unknown. PDF candidate XY146; printing unverified. |
-| cynthias-ambition-01 |  (JP) | trainers.pdf | PDF candidate Star Birth 114 |
-| double-colorless-energy-01 | Double Colorless Energy (EN) | stamp_3.jpg | Published by 2026-03-18; actual capture date unknown. English card text visible; PDF lists Japanese Expansion Pack unnumbered, a language/printing conflict. Exact print unverified. |
-| dratini-03 | Dratini (EN) | stamp_3.jpg | Published by 2026-03-18; actual capture date unknown. PDF candidate Team Rocket Returns 53 Reverse Holo; not an existing thematic-binder Dratini copy. |
-| erikas-invitation-01 | エリカの招待 (JP) | waifu_1.jpg | Cherry-blossom artwork matches export Erika's Invitation, not Erika's Hospitality; printing unverified |
-| furisode-girl-01 | ふりそで (JP) | waifu_1.jpg | Autumn kimono artwork matches export Incandescent Arcana Furisode Girl 82; printing unverified |
-| garbodor-01 | Garbodor (EN) | stamp_2.jpg | Published by 2026-03-18; actual capture date unknown. PDF candidate Prerelease & Staff Promos SWSH025; staff status unverified. |
+| empoleon-08 | Empoleon (custom art) (N/A) | owner's | This custom piece is not an official card; artist unknown. It has no printed language, set or number; approved owner crop used. No in-hand check. |
 | hilda-01 |  (JP) | trainers.pdf | PDF candidate White Flare 173 |
-| honey-s-p-01 |  (JP) | trainers.pdf | PDF candidate Sword & Shield promo 157 |
-| karens-conviction-01 |  (JP) | trainers.pdf | PDF candidate Matchless Fighter 81 |
+| jirachi-04 | 七夜のジラーチ (JP) | IMG_6865.HEIC | Private scan 2027-01-02 shows the 10th movie logo, not the previously attributed Temple of Anger printing. Earlier observation: みらいよち/はめつのねがい attacks, distinct from jirachi-01..03, no number printed, checked in hand 2026-09-19 |
 | kirlia-01 | キルリア (JP) | IMG_7119.HEIC | holding copy; exact set and number unresolved; owner confirmed Beautiful Misfits classification |
 | lance-01 |  (JP) | trainers.pdf | PDF candidate Paradigm Trigger 114 |
-| leafeon-01 | Leafeon (EN) | stamp_1.jpg | Published by 2026-03-18; actual capture date unknown. PDF candidate Majestic Dawn 24; stamped printing unverified. |
-| lucario-03 | Lucario ex (EN) | stamp_5.jpg | Published by 2026-03-18; actual capture date unknown. Photographed card absent from PDF under this name; do not substitute export Salamence ex. |
-| meganium-01 | Meganium (EN) | stamp_1.jpg | Published by 2026-03-18; actual capture date unknown. PDF candidate Mega Evolution Promo 1 Staff; staff designation not visually verified. |
-| mela-01 |  (JP) | trainers.pdf | PDF candidate Ancient Roar 87 |
-| mistys-spirit-01 | カスミのやる気 (JP) | trainer.jpeg | Photo supports artwork, not exact printing |
-| olivia-01 | ライチ (JP) | waifu_1.jpg | Owner confirms Japanese card; export Olivia 111 incorrectly lists English; exact printing unverified |
-| pansear-01 | バオップ (JP) | stamp_4.jpg | Published by 2026-03-18; actual capture date unknown. Japanese photographed card; PDF includes JP Black Collection 11 and EN Stellar Crown 21; no English metadata copied. |
-| peonia-01 |  (JP) | trainers.pdf | PDF candidate Jet-Black Spirit 82 |
-| pikachu-08 | Pikachu (EN) | stamp_1.jpg | Published by 2026-03-18; actual capture date unknown. Pokémon GO logo visible; PDF candidate GO 28; finish and printing not verified. Visual match to DoubleHolo object 32602; Pokémon GO logo and artwork match archived Stamped Cards photograph; foil sheen in page derivative is not independently legible. No in-hand confirmation. Specific stamp/foil variant remains unverified; photo crop retained. |
-| pokemon-ranger-01 | Pokémon Ranger (EN) | stamp_3.jpg | Published by 2026-03-18; actual capture date unknown. PDF candidate Steam Siege 104; printing unverified. |
-| professors-research-02 | 博士の研究 (JP) | waifu_1.jpg | Photographed artwork matches the export's VMAX Climax Professor's Research; separate card from volume-2 Professor Willow promo |
-| professor-cozmos-discovery-01 | Professor Cozmo's Discovery (EN) | stamp_1.jpg | Published by 2026-03-18; actual capture date unknown. PDF candidate Deoxys 90; printing and stamp unverified. |
-| raifort-01 | レホール (JP) | waifu_1.jpg | No exact printing confirmed |
-| rosas-encouragement-01 |  (JP) | trainers.pdf | PDF candidate Nihil Zero 115 |
-| solgaleo-01 | Solgaleo GX? (EN) | stamp_3.jpg | Published by 2026-03-18; actual capture date unknown. GX identification tentative in derivative; PDF candidate Sun & Moon 89. Photo-to-doubleholo object 456 review: 250 HP, full-size GX illustration, foil art and attacks match archived Stamped Cards photograph; no event stamp is visible. Jumbo variant differs. No in-hand confirmation. Specific stamp/foil variant remains unverified; photo crop retained. |
 | tate-liza-01 |  (JP) | trainers.pdf | PDF candidate Sky-Splitting Charisma 103; not Tate & Liza's Training |
-| tate-lizas-training-01 | フウとランの特訓 (JP) | trainer.jpeg | Different artwork from the older Tate & Liza entry in the PDF |
-| tulip-01 | リップ (JP) | waifu_1.jpg | Photographed artwork differs from the PDF entry; printing unresolved |
 | typhlosion-02 | バクフーン (JP) | legendary_bearing_1.webp | Lv.46 print, distinct from typhlosion-01, vintage Pokedex-number print, era not identifiable |
-| tyranitar-01 | Tyranitar (EN) | stamp_1.jpg | Published by 2026-03-18; actual capture date unknown. PDF candidate Paldea Evolved 135 Cosmos Holo; finish not visually verified. |
 | umbreon-03 | Umbreon (EN) | elemental_solitude_1.webp | Confuse Ray/Shadow Shutdown, distinct from umbreon-01/02, set code not textual |
-| worker-01 |  (JP) | trainers.pdf | PDF candidate Paradigm Trigger 111 |
-| zinnias-trust-01 | ヒガナの信頼 (JP) | trainer.jpeg | Supplemental HEIC 112/076 is reference only; export 102 unverified |
 
 ## 4. Gaps and known issues
 
@@ -221,12 +176,6 @@ The same rows as section 3, grouped by historical `first_seen` source-image mapp
 
 Photographs record what was on a page when the shoot happened, so a card since swapped out can still appear under its old page. Multiple movements are now recorded; check `ledger.md` before hunting for a card that is no longer there.
 
-### V1 · Joyful Action
-
-| ID | Card name | Unreadable |
-|---|---|---|
-| bulbasaur-02 | フシギダネ (JP) | set supplied by owner 2026-09-20; character and printed Pokedex number checked in hand, no blanket set/printing verification from checklist ticks |
-
 ### V1 · Legendary Bearing p1
 
 | ID | Card name | Unreadable |
@@ -238,6 +187,12 @@ Photographs record what was on a page when the shoot happened, so a card since s
 | ID | Card name | Unreadable |
 |---|---|---|
 | umbreon-03 | Umbreon (EN) | Confuse Ray/Shadow Shutdown, distinct from umbreon-01/02, set code not textual |
+
+### V2 · Threshold
+
+| ID | Card name | Unreadable |
+|---|---|---|
+| jirachi-04 | 七夜のジラーチ (JP) | Private scan 2027-01-02 shows the 10th movie logo, not the previously attributed Temple of Anger printing. Earlier observation: みらいよち/はめつのねがい attacks, distinct from jirachi-01..03, no number printed, checked in hand 2026-09-19 |
 
 ### Unmapped source image · IMG_7080.jpeg
 
@@ -255,7 +210,7 @@ Photographs record what was on a page when the shoot happened, so a card since s
 
 | ID | Card name | Unreadable |
 |---|---|---|
-| emolga-36 | 电飞鼠 (ZH) | Chinese-language stat-style Emolga print, SR; not established as a standard Pokémon TCG card. |
+| emolga-36 | 电飞鼠 (ZH) | Identified from owner scan received 2027-01-02; printed number KDJLW-105 visible. Chinese stat-style object; not established as standard Pokémon TCG printing. Not checked in hand. |
 
 ### Unmapped source image · emolga_11.webp
 
@@ -263,95 +218,25 @@ Photographs record what was on a page when the shoot happened, so a card since s
 |---|---|---|
 | emolga-42 | 电飞鼠 (ZH) | Chinese-language flower-lined water artwork; set code not confidently legible. |
 
-### Unmapped source image · stamp_1.jpg
+### Unmapped source image · owner
 
 | ID | Card name | Unreadable |
 |---|---|---|
-| ariados-01 | Ariados (EN) | Published by 2026-03-18; actual capture date unknown. PDF candidate Unseen Forces 2; printing and stamp unverified. |
-| bulbasaur-04 | Bulbasaur? (EN) | Published by 2026-03-18; actual capture date unknown. Species and printing hard to read in the published derivative; PDF candidate Mega Evolution 133, not verified. |
-| leafeon-01 | Leafeon (EN) | Published by 2026-03-18; actual capture date unknown. PDF candidate Majestic Dawn 24; stamped printing unverified. |
-| meganium-01 | Meganium (EN) | Published by 2026-03-18; actual capture date unknown. PDF candidate Mega Evolution Promo 1 Staff; staff designation not visually verified. |
-| pikachu-08 | Pikachu (EN) | Published by 2026-03-18; actual capture date unknown. Pokémon GO logo visible; PDF candidate GO 28; finish and printing not verified. Visual match to DoubleHolo object 32602; Pokémon GO logo and artwork match archived Stamped Cards photograph; foil sheen in page derivative is not independently legible. No in-hand confirmation. Specific stamp/foil variant remains unverified; photo crop retained. |
-| professor-cozmos-discovery-01 | Professor Cozmo's Discovery (EN) | Published by 2026-03-18; actual capture date unknown. PDF candidate Deoxys 90; printing and stamp unverified. |
-| tyranitar-01 | Tyranitar (EN) | Published by 2026-03-18; actual capture date unknown. PDF candidate Paldea Evolved 135 Cosmos Holo; finish not visually verified. |
+| elesa-01 | Elesa (custom art) (JP) | Custom piece, not an official Pokémon card. Japanese text visible; no official set or number assigned. Approved metadata-stripped owner card-only crop; artist not verified. No in-hand check. |
+| elesa-02 | Elesa (custom art) (JP) | Custom piece, not an official Pokémon card. Japanese text visible; no official set or number assigned. Approved metadata-stripped owner card-only crop; artist not verified. No in-hand check. |
+| elesa-03 | Elesa (custom art) (JP) | Custom piece, not an official Pokémon card. Japanese text visible; no official set or number assigned. Approved metadata-stripped owner card-only crop; artist not verified. No in-hand check. |
 
-### Unmapped source image · stamp_2.jpg
+### Unmapped source image · owner's
 
 | ID | Card name | Unreadable |
 |---|---|---|
-| bidoof-01 | Bidoof [Ditto] (EN) | Published by 2026-03-18; actual capture date unknown. Ditto mark visible on photographed Bidoof; PDF candidate Pokémon GO 59; printing unverified. |
-| emolga-02 | Emolga (EN) | Published by 2026-03-18; actual capture date unknown. PDF candidate Emerging Powers 32; distinguish from separately wanted 025/BW-P and 081/BW-P, not ownership evidence for those. |
-| garbodor-01 | Garbodor (EN) | Published by 2026-03-18; actual capture date unknown. PDF candidate Prerelease & Staff Promos SWSH025; staff status unverified. |
-
-### Unmapped source image · stamp_3.jpg
-
-| ID | Card name | Unreadable |
-|---|---|---|
-| double-colorless-energy-01 | Double Colorless Energy (EN) | Published by 2026-03-18; actual capture date unknown. English card text visible; PDF lists Japanese Expansion Pack unnumbered, a language/printing conflict. Exact print unverified. |
-| dratini-03 | Dratini (EN) | Published by 2026-03-18; actual capture date unknown. PDF candidate Team Rocket Returns 53 Reverse Holo; not an existing thematic-binder Dratini copy. |
-| pokemon-ranger-01 | Pokémon Ranger (EN) | Published by 2026-03-18; actual capture date unknown. PDF candidate Steam Siege 104; printing unverified. |
-| solgaleo-01 | Solgaleo GX? (EN) | Published by 2026-03-18; actual capture date unknown. GX identification tentative in derivative; PDF candidate Sun & Moon 89. Photo-to-doubleholo object 456 review: 250 HP, full-size GX illustration, foil art and attacks match archived Stamped Cards photograph; no event stamp is visible. Jumbo variant differs. No in-hand confirmation. Specific stamp/foil variant remains unverified; photo crop retained. |
-
-### Unmapped source image · stamp_4.jpg
-
-| ID | Card name | Unreadable |
-|---|---|---|
-| pansear-01 | バオップ (JP) | Published by 2026-03-18; actual capture date unknown. Japanese photographed card; PDF includes JP Black Collection 11 and EN Stellar Crown 21; no English metadata copied. |
-
-### Unmapped source image · stamp_5.jpg
-
-| ID | Card name | Unreadable |
-|---|---|---|
-| chimecho-01 | Chimecho (EN) | Published by 2026-03-18; actual capture date unknown. PDF candidate Emerald 12 Reverse Holo; finish unverified. |
-| clawitzer-01 | Clawitzer (EN) | Published by 2026-03-18; actual capture date unknown. PDF candidate XY146; printing unverified. |
-| lucario-03 | Lucario ex (EN) | Published by 2026-03-18; actual capture date unknown. Photographed card absent from PDF under this name; do not substitute export Salamence ex. |
-
-### Unmapped source image · trainer.jpeg
-
-| ID | Card name | Unreadable |
-|---|---|---|
-| mistys-spirit-01 | カスミのやる気 (JP) | Photo supports artwork, not exact printing |
-| tate-lizas-training-01 | フウとランの特訓 (JP) | Different artwork from the older Tate & Liza entry in the PDF |
-| zinnias-trust-01 | ヒガナの信頼 (JP) | Supplemental HEIC 112/076 is reference only; export 102 unverified |
+| empoleon-08 | Empoleon (custom art) (N/A) | This custom piece is not an official card; artist unknown. It has no printed language, set or number; approved owner crop used. No in-hand check. |
 
 ### Unmapped source image · trainers.pdf
 
 | ID | Card name | Unreadable |
 |---|---|---|
-| aroma-lady-01 |  (JP) | PDF candidate Eevee Heroes 86 |
-| arven-01 |  (JP) | PDF candidate Shiny Treasure ex 353 |
-| bea-01 |  (JP) | PDF candidate VMAX Climax 261 |
-| candice-01 |  (JP) | PDF candidate Paradigm Trigger 113 |
-| cynthias-ambition-01 |  (JP) | PDF candidate Star Birth 114 |
 | hilda-01 |  (JP) | PDF candidate White Flare 173 |
-| honey-s-p-01 |  (JP) | PDF candidate Sword & Shield promo 157 |
-| jacinthe-02 |  (JP) | PDF candidate Nihil Zero 108; separate from Jacinthe 116 |
-| karens-conviction-01 |  (JP) | PDF candidate Matchless Fighter 81 |
 | lance-01 |  (JP) | PDF candidate Paradigm Trigger 114 |
-| mela-01 |  (JP) | PDF candidate Ancient Roar 87 |
-| nemona-02 |  (JP) | PDF candidate Shiny Treasure ex 343; separate from Nemona 351 |
-| peonia-01 |  (JP) | PDF candidate Jet-Black Spirit 82 |
-| rosas-encouragement-01 |  (JP) | PDF candidate Nihil Zero 115 |
 | tate-liza-01 |  (JP) | PDF candidate Sky-Splitting Charisma 103; not Tate & Liza's Training |
-| worker-01 |  (JP) | PDF candidate Paradigm Trigger 111 |
-
-### Unmapped source image · waifu_1.jpg
-
-| ID | Card name | Unreadable |
-|---|---|---|
-| erikas-invitation-01 | エリカの招待 (JP) | Cherry-blossom artwork matches export Erika's Invitation, not Erika's Hospitality; printing unverified |
-| furisode-girl-01 | ふりそで (JP) | Autumn kimono artwork matches export Incandescent Arcana Furisode Girl 82; printing unverified |
-| iris-fighting-spirit-01 | アイリスの闘志 (JP) | Photographed artwork differs from the PDF entry; separate from the second Iris card |
-| jacinthe-01 | ユカリ (JP) | Feast artwork matches export Nihil Zero Jacinthe 116; printing unverified |
-| nemona-01 | ネモ (JP) | Two Nemona entries in export; exact physical printing unverified |
-| olivia-01 | ライチ (JP) | Owner confirms Japanese card; export Olivia 111 incorrectly lists English; exact printing unverified |
-| professors-research-02 | 博士の研究 (JP) | Photographed artwork matches the export's VMAX Climax Professor's Research; separate card from volume-2 Professor Willow promo |
-| raifort-01 | レホール (JP) | No exact printing confirmed |
-| tulip-01 | リップ (JP) | Photographed artwork differs from the PDF entry; printing unresolved |
-
-### Unmapped source image · waifu_2.jpg
-
-| ID | Card name | Unreadable |
-|---|---|---|
-| iris-fighting-spirit-02 | アイリスの闘志 (JP) | Separate photographed artwork from the first Iris card; printing unresolved |
 

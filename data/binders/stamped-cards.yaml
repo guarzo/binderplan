@@ -1,10 +1,9 @@
 version: 1
 volume_id: stamped-cards
 publication_status: published
-note: Pages 1–6 use derivatives published by 2026-03-18; page 7 uses the owner's replacement received
-  2026-09-20. The photos establish observed pocket positions, but capture dates are unknown. The owner
-  states the scan followed the photographed seven-page order. The PDF is an identity lead, not pocket
-  or variant evidence; unresolved rows concern printing identity and the provisional eighth page.
+note: Pages 1–7 retain photographed pocket order except the owner's two removals on 2027-01-02. Page 8
+  contains Shiftry, Smeargle and Snivy in owner-stated sequence; displayed pocket positions are not physically
+  confirmed. Scan readings establish printing identity, not an in-hand check.
 leaves:
 - id: stamped-01
   kind: cards
@@ -175,7 +174,8 @@ leaves:
   chapter_order: 1
   theme: Page 3
   theme_page: 3
-  caption: Photographed pocket order, page 3; printing discrepancies remain under review.
+  caption: Photographed pocket order, page 3; Solgaleo removed by owner on 2027-01-02 because it has no
+    stamp.
   pockets:
   - position: 1
     card_id: comfey-01
@@ -194,13 +194,11 @@ leaves:
         source: docs/evidence/2026-09-24/stamped-cards/published-pages/stamp_3.jpg
         observed_on: '2026-03-18'
   - position: 3
-    card_id: solgaleo-01
-    placement:
-      status: confirmed
-      evidence:
-        type: published-photo
-        source: docs/evidence/2026-09-24/stamped-cards/published-pages/stamp_3.jpg
-        observed_on: '2026-03-18'
+    empty: true
+    evidence:
+      type: owner-statement
+      source: docs/ledger.md
+      observed_on: '2027-01-02'
   - position: 4
     card_id: oricorio-01
     placement:
@@ -499,7 +497,8 @@ leaves:
   chapter_order: 1
   theme: Page 7
   theme_page: 7
-  caption: Photographed pocket order, page 7; printing discrepancies remain under review.
+  caption: Photographed pocket order, page 7; duplicate Squirtle removed by owner on 2027-01-02. The page-5
+    copy remains.
   pockets:
   - position: 1
     card_id: dialga-02
@@ -510,13 +509,11 @@ leaves:
         source: docs/evidence/2026-09-20/validation/stamped.jpeg
         observed_on: '2026-09-20'
   - position: 2
-    card_id: squirtle-05
-    placement:
-      status: confirmed
-      evidence:
-        type: owner-supplied-photo
-        source: docs/evidence/2026-09-20/validation/stamped.jpeg
-        observed_on: '2026-09-20'
+    empty: true
+    evidence:
+      type: owner-statement
+      source: docs/ledger.md
+      observed_on: '2027-01-02'
   - position: 3
     card_id: combusken-01
     placement:
@@ -568,9 +565,53 @@ leaves:
         source: docs/evidence/2026-09-20/validation/stamped.jpeg
         observed_on: '2026-09-20'
 - id: stamped-08
-  kind: transition
+  kind: cards
   physical_leaf: 8
-  role: chapter
-  heading: Page 8 — provisional
-  copy: Owner provisionally includes Japanese Snivy 034/BW-P (IMG_7148.HEIC). No page-8 spread or pocket positions
-    are known; no cards are placed on this leaf.
+  chapter: Stamped cards
+  chapter_order: 1
+  theme: Page 8
+  theme_page: 8
+  caption: Owner-stated end-of-binder sequence; displayed pocket order is not physically confirmed.
+  pockets:
+  - position: 1
+    card_id: shiftry-01
+    placement:
+      status: pending
+      physical_state_unknown: true
+      note: Owner stated the page and sequence, not exact physical pockets.
+      evidence:
+        type: owner-statement
+        source: docs/ledger.md
+        observed_on: '2027-01-02'
+  - position: 2
+    card_id: smeargle-01
+    placement:
+      status: pending
+      physical_state_unknown: true
+      note: Owner stated the page and sequence, not exact physical pockets.
+      evidence:
+        type: owner-statement
+        source: docs/ledger.md
+        observed_on: '2027-01-02'
+  - position: 3
+    card_id: snivy-04
+    placement:
+      status: pending
+      physical_state_unknown: true
+      note: Owner stated the page and sequence, not exact physical pockets.
+      evidence:
+        type: owner-statement
+        source: docs/ledger.md
+        observed_on: '2027-01-02'
+  - position: 4
+    empty: true
+  - position: 5
+    empty: true
+  - position: 6
+    empty: true
+  - position: 7
+    empty: true
+  - position: 8
+    empty: true
+  - position: 9
+    empty: true

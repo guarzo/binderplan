@@ -3337,6 +3337,36 @@ def test_pending_to_confirmed_rejects_unrelated_card(tmp_path):
     assert any("pending card" in error for error in errors)
 
 
+@pytest.mark.parametrize("binder,page,slot,old,new", [
+    ("stamped-cards", 3, 3, "solgaleo-01", "empty"),
+    ("emolga-masterset", 11, 4, "emolga-43", "empty"),
+    ("waifu", 1, 1, "tate-lizas-training-01", "erikas-invitation-01"),
+    ("waifu", 4, 4, "empty", "zinnias-trust-02"),
+])
+def test_scan_reconciliation_requires_exact_ledger_entry(binder, page, slot, old, new):
+    evidence = {"type": "owner-scan-order" if binder == "waifu" else "owner-statement",
+                "source": "docs/ledger.md", "observed_on": "2027-01-02"}
+
+    def manifest(card, status):
+        pocket = {"position": slot}
+        if card == "empty":
+            pocket.update(empty=True, evidence=evidence)
+        else:
+            pocket.update(card_id=card, placement={"status": status, "evidence": evidence})
+        return {binder: {"leaves": [{"kind": "cards", "physical_leaf": page, "pockets": [pocket]}]}}
+
+    previous = manifest(old, "pending" if binder == "waifu" else "confirmed")
+    current = manifest(new, "confirmed")
+    ledger = f"## 2027-01-02 — Owner scans\n- {binder} page {page} pocket {slot}: {old} → {new}"
+    assert not digital_binder.validate_transition(previous, current, ledger)
+    for invalid in ("", ledger.replace(old, "other-01"), ledger.replace(new, "other-02"),
+                    ledger.replace("pocket ", "pocket 9"), ledger.replace(binder, "other"),
+                    ledger.replace("01-02", "01-03")):
+        assert digital_binder.validate_transition(previous, current, invalid)
+    evidence["source"] = "other.md"
+    assert digital_binder.validate_transition(previous, current, ledger)
+
+
 def test_confirmed_to_empty_requires_pending_state(tmp_path):
     previous = confirmed_project(tmp_path, card_id="abra-01")
     current = project_manifest(pockets=[empty_pocket(position) for position in range(1, 10)])
@@ -3856,7 +3886,12 @@ def test_printable_exact_image_checklist_matches_published_non_exact_cards():
     ).read_text(encoding="utf-8")
     listed_ids = re.findall(r"\\cardrow\{([^}]+)\}", checklist)
 
-    volume_1_count = len(expected_by_volume["volume-1"])
+    # Keep the dated worksheet intact; two of its rows were resolved in January.
+    assert listed_ids == ["pikachu-06", "bulbasaur-02", "latias-01", "yveltal-02",
+                          "blastoise-02", "mimikyu-01", "dawns-stadium-01", "jirachi-04"]
+    assert images["pikachu-06"]["classification"] == "exact"
+    listed_ids = [key for key in listed_ids if key not in {"pikachu-06", "blastoise-02"}]
+    volume_1_count = 3
     assert expected_by_volume == {
         "volume-1": listed_ids[:volume_1_count],
         "volume-2": listed_ids[volume_1_count:],
@@ -3911,7 +3946,6 @@ def test_seeded_repository_reflects_september_ledger_swaps():
         "volume-2": digital_binder.load_yaml(root / "data/binders/volume-2.yaml"),
     }
     expected = {
-        ("volume-1", 12, 2): ("blastoise-02", "docs/evidence/2026-09-21/after/IMG_7103.jpeg"),
         ("volume-1", 15, 5): ("charizard-03", "docs/evidence/2026-09-21/after/IMG_7102.jpeg"),
         ("volume-1", 15, 8): ("lucario-02", "docs/evidence/2026-09-21/after/IMG_7102.jpeg"),
         ("volume-2", 4, 7): ("ursaring-01", "docs/evidence/2026-09-21/after/IMG_7106.jpeg"),
@@ -3922,6 +3956,7 @@ def test_seeded_repository_reflects_september_ledger_swaps():
     outgoing = {
         "ns-plan-01", "snorlax-02", "ursaring-02", "rockets-trap-01",
         "dratini-02", "kasumis-tears-01", "hoopa-02",
+        "blastoise-02", "groudon-02", "professors-research-01", "houndoom-04",
     }
     occupied = {}
     for volume_id, volume in volumes.items():
@@ -3934,6 +3969,14 @@ def test_seeded_repository_reflects_september_ledger_swaps():
                 key = (volume_id, leaf["physical_leaf"], pocket["position"])
                 occupied[key] = pocket
 
+    for key, card_id in {
+        ("volume-1", 12, 2): "blastoise-03", ("volume-1", 11, 2): "groudon-04",
+        ("volume-2", 4, 6): "ribombee-01", ("volume-2", 9, 8): "houndoom-06",
+    }.items():
+        assert occupied[key]["card_id"] == card_id
+        assert occupied[key]["placement"] == {"status": "confirmed", "evidence": {
+            "type": "owner-statement", "source": "docs/ledger.md", "observed_on": "2027-01-02",
+        }}
     assert set(expected) <= set(occupied)
     for key, (card_id, source) in expected.items():
         pocket = occupied[key]
@@ -4015,15 +4058,23 @@ def test_seeded_repository_uses_source_specific_evidence_dates_and_crop_boxes():
                 elif evidence["source"] == "docs/ledger.md":
                     owner_statement_pockets += 1
                     assert evidence["type"] == "owner-statement"
-                    assert evidence["observed_on"] == "2026-12-31"
+                    december = {"jirachi-05", "gengar-06", "espeon-03"}
+                    assert evidence["observed_on"] == ("2026-12-31" if pocket["card_id"] in december else "2027-01-02")
 
-    assert all_migration_pockets == 161
-    assert affected_migration_pockets == 37
-    assert after_photo_pockets == 7
-    assert owner_statement_pockets == 3
+    assert all_migration_pockets == 158
+    assert affected_migration_pockets == 36
+    assert after_photo_pockets == 6
+    assert owner_statement_pockets == 7
     assert set(incoming) <= set(pockets_by_key)
     for key, (card_id, source, crop_box) in incoming.items():
         pocket = pockets_by_key[key]
+        if card_id == "blastoise-02":
+            record = images["cards"][card_id]
+            assert record["provider"] == "evidence-crop"
+            assert record["source_path"] == source
+            assert record["crop_box"] == crop_box
+            assert pocket["card_id"] == "blastoise-03"
+            continue
         assert pocket["card_id"] == card_id
         assert pocket["placement"]["status"] == "confirmed"
         assert pocket["placement"]["evidence"] == {
@@ -4032,13 +4083,8 @@ def test_seeded_repository_uses_source_specific_evidence_dates_and_crop_boxes():
             "observed_on": "2026-09-21",
         }
         record = images["cards"][card_id]
-        if card_id == "blastoise-02":
-            assert record["provider"] == "evidence-crop"
-            assert record["source_path"] == source
-            assert record["crop_box"] == crop_box
-        else:
-            assert record["provider"] == "doubleholo"
-            assert record["classification"] == "exact"
+        assert record["provider"] == "doubleholo"
+        assert record["classification"] == "exact"
 
 
 def parse_sha256sums(text):
@@ -4392,7 +4438,7 @@ def test_rendered_public_volume_routes_use_binder_markup_without_remote_card_ima
                 assert int(button["data-inspector-width"]) > 0
                 assert int(button["data-inspector-height"]) > 0
 
-        if volume_id == "volume-1":
+        if volume_id == "volume-2":
             assert 'data-binder-legend' in html
             assert 'Printing not yet confirmed in hand. Select a card for details.' in html
         assert "Active spread notes" not in html
@@ -4431,10 +4477,10 @@ def test_rendered_public_volume_routes_use_binder_markup_without_remote_card_ima
 
     side_html = (destination / "gallery/waifu/index.html").read_text(encoding="utf-8")
     assert 'data-binder="waifu"' in side_html
-    assert side_html.count('data-card-id="') == 29
-    assert side_html.count('data-inspector-width="') == 29
-    assert side_html.count('data-inspector-height="') == 29
-    assert side_html.count('class="binder-pocket is-empty"') == 7
+    assert side_html.count('data-card-id="') == 31
+    assert side_html.count('data-inspector-width="') == 31
+    assert side_html.count('data-inspector-height="') == 31
+    assert side_html.count('class="binder-pocket is-empty"') == 5
     assert 'data-binder-script' in side_html
     assert 'images/binder/waifu/' not in side_html
 
@@ -4458,7 +4504,7 @@ def test_binder_interaction_assets_declare_accessible_contract():
     assert syntax.returncode == 0, syntax.stderr
     assert ".innerHTML" not in javascript
     assert "textContent" in javascript
-    assert 'const customPiece = button.dataset.cardId === "empoleon-08";' in javascript
+    assert '["empoleon-08", "elesa-01", "elesa-02", "elesa-03"].includes(button.dataset.cardId)' in javascript
     assert 'setField("set-number", customPiece ? "Custom piece, not an official card" : setNumber || "Unresolved")' in javascript
     assert 'window.matchMedia("(max-width: 720px)")' in javascript
     assert 'dialog.showModal()' in javascript
@@ -5269,7 +5315,7 @@ def test_stamped_manifest_uses_shared_cross_binder_validation():
 
     assert errors == []
     assert "stamped-cards" in manifests
-    assert sum(leaf["kind"] == "cards" for leaf in manifests["stamped-cards"]["leaves"]) == 7
+    assert sum(leaf["kind"] == "cards" for leaf in manifests["stamped-cards"]["leaves"]) == 8
 
 
 def test_missing_published_stamped_manifest_cannot_silently_pass(tmp_path):

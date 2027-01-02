@@ -36,7 +36,7 @@
     {{ range $leaf.pockets }}
       {{ with .card_id }}
         {{ $card := index $cards . }}
-        {{ if and $card (eq $card.confidence "uncertain") (ne . "empoleon-08") }}{{ $uncertain.Set "present" true }}{{ end }}
+        {{ if and $card (eq $card.confidence "uncertain") (not (in (slice "empoleon-08" "elesa-01" "elesa-02" "elesa-03") .)) }}{{ $uncertain.Set "present" true }}{{ end }}
       {{ end }}
     {{ end }}
   {{ end }}
