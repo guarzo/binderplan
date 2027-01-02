@@ -64,13 +64,12 @@ def collect_review_items(root: Path) -> list[dict]:
                 if not card_id:  # Empty or unowned wanted-reference pocket.
                     continue
                 occupied_ids.add(card_id)
-                if card_id == "empoleon-08":
-                    continue
                 card, image = registry[card_id], images[card_id]
                 reasons = []
-                if image["classification"] != "exact":
+                custom_piece = card_id == "empoleon-08"
+                if not custom_piece and image["classification"] != "exact":
                     reasons.append(f"{image['classification']} image")
-                if card["confidence"] == "uncertain":
+                if not custom_piece and card["confidence"] == "uncertain":
                     reasons.append("printing uncertain")
                 if pocket["placement"]["status"] == "pending":
                     reasons.append("physical placement")

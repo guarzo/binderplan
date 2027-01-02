@@ -142,6 +142,27 @@ def test_optional_emolga_requires_a_public_manifest_only_when_route_is_published
                for item in validation_checklist.collect_review_items(tmp_path))
 
 
+def test_custom_empoleon_skips_print_review_but_keeps_pending_placement(monkeypatch):
+    original = validation_checklist.digital_binder.load_yaml
+
+    def load_yaml(path):
+        manifest = original(path)
+        if path.name == "empoleon.yaml":
+            for leaf in manifest["leaves"]:
+                for pocket in leaf["pockets"]:
+                    if pocket.get("card_id") == "empoleon-08":
+                        pocket["placement"] = {
+                            "status": "pending",
+                            "physical_state_unknown": True,
+                            "note": "Check the current pocket",
+                        }
+        return manifest
+
+    monkeypatch.setattr(validation_checklist.digital_binder, "load_yaml", load_yaml)
+    items = {item["id"]: item for item in validation_checklist.collect_review_items(ROOT)}
+    assert items["empoleon-08"]["reasons"] == ["physical placement"]
+
+
 def test_unplaced_snivy_requires_published_stamped_manifest(monkeypatch):
     original = validation_checklist.digital_binder.load_yaml
 
