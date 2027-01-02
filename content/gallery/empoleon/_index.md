@@ -4,4 +4,4 @@ description: "Empoleon and its earlier forms, in English and Japanese, plus one 
 binder: "empoleon"
 ---
 
-I keep Empoleon and its earlier forms here in English and Japanese, along with one custom piece.
+Emolga is my favorite Pokémon, and Empoleon is my wife's. That's why I have this binder: Empoleon and its earlier forms in English and Japanese, along with one custom piece.
