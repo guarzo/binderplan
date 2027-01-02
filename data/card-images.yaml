@@ -3894,15 +3894,15 @@ cards:
       photo, including the picture stamp.
   prinplup-02:
     provider: doubleholo
-    upstream_id: '8950'
+    upstream_id: '8859'
     usage_basis: Owner-authorized DoubleHolo card catalog image.
     classification: exact
     asset_path: assets/images/cards/prinplup-02.webp
     reviewed: true
-    reviewed_on: '2027-01-01'
-    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/8950/primary.webp
-    note: English artwork and Platinum 59/127 printing visually match the owner photo;
-      reverse-holo scan corresponds to the photographed field.
+    reviewed_on: '2027-01-02'
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/8859/primary.webp
+    note: Clean full-card English Platinum 59/127 picture matches the owner-photo
+      artwork and number; standard-finish source used, photographed finish unconfirmed.
   prinplup-03:
     provider: doubleholo
     upstream_id: '49824'
@@ -3980,19 +3980,30 @@ cards:
     note: English artwork, language, Brilliant Stars number and owner-photo printing
       visually match; finish is not certified.
   empoleon-07:
-    classification: missing
-    asset_path: ''
+    classification: proxy
+    asset_path: assets/images/cards/empoleon-07.webp
     reviewed: true
     reviewed_on: '2027-01-01'
-    note: The authorized TCGdex and public DoubleHolo searches have no matching Japanese
-      DP1 image.
+    provider: local-file
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/81358/primary.webp
+    usage_basis: Owner approved this one DoubleHolo picture for the two Japanese Diamond
+      & Pearl Empoleon copies.
+    note: Owner-approved picture 81358 is a proxy for the same Japanese DP1 artwork
+      and DPBP#456 number. The picture has no visible 1st Edition mark and has a rarity
+      star; empoleon-07 has both marks, so exact version remains unconfirmed.
   empoleon-15:
-    classification: missing
-    asset_path: ''
+    classification: proxy
+    asset_path: assets/images/cards/empoleon-15.webp
     reviewed: true
     reviewed_on: '2027-01-01'
-    note: The authorized TCGdex and public DoubleHolo searches have no matching Japanese
-      DP1 image for this separate copy.
+    provider: local-file
+    source_url: https://navythaxplgdibyahpqb.supabase.co/storage/v1/object/public/card-images/card_images/81358/primary.webp
+    usage_basis: Owner approved this one DoubleHolo picture for the two Japanese Diamond
+      & Pearl Empoleon copies.
+    note: Owner-approved picture 81358 is a proxy for the same Japanese DP1 artwork
+      and DPBP#456 number. The picture has no visible 1st Edition mark and has a rarity
+      star; empoleon-15 has no 1st Edition mark and no visible star, so exact version
+      remains unconfirmed.
   empoleon-04:
     classification: missing
     asset_path: ''

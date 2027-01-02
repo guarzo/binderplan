@@ -103,16 +103,18 @@ def test_empoleon_manifest_preserves_owner_page_order_and_private_evidence():
     )
 
 
-def test_database_only_dp1_images_are_honestly_missing():
+def test_owner_approved_dp1_picture_is_proxy_for_both_copies():
     import digital_binder
 
     images = digital_binder.load_yaml(ROOT / "data/card-images.yaml")["cards"]
     for card_id in ("empoleon-07", "empoleon-15"):
         record = images[card_id]
-        assert record["classification"] == "missing"
-        assert record["asset_path"] == ""
-        assert "source_url" not in record
-        assert not (ROOT / "assets/images/cards" / f"{card_id}.webp").exists()
+        assert record["classification"] == "proxy"
+        assert record["source_url"].endswith("/81358/primary.webp")
+        assert (ROOT / record["asset_path"]).is_file()
+    assert "1st Edition" in images["empoleon-07"]["note"]
+    assert "rarity star" in images["empoleon-07"]["note"]
+    assert "no 1st Edition mark" in images["empoleon-15"]["note"]
 
 
 def test_custom_card_is_non_official_and_not_a_number_review_item():
