@@ -1049,6 +1049,8 @@ def validate_transition(previous: dict, current: dict, ledger_text: str = "") ->
         previous_status = previous_pocket.get("status") if previous_pocket else "missing"
         current_status = current_pocket.get("status") if current_pocket else "missing"
         current_occupied = _is_occupied_pocket_state(current_pocket)
+        if _scan_reconciliation(pocket_key, previous_pocket, current_pocket, ledger_text):
+            continue
 
         if previous_status == "confirmed":
             if not current_occupied:
@@ -1097,6 +1099,34 @@ def validate_transition(previous: dict, current: dict, ledger_text: str = "") ->
                 f"{_format_pocket_key(pocket_key)}: confirmed card appeared without pending state"
             )
     return errors
+
+
+def _scan_reconciliation(key: tuple[str, int, int], previous: dict | None,
+                         current: dict | None, ledger: str) -> bool:
+    """The January scan replaced a digital sequence and explicitly cleared three pockets."""
+    if not previous or not current:
+        return False
+    binder, page, slot = key
+    removals = {
+        ("stamped-cards", 3, 3): "solgaleo-01",
+        ("stamped-cards", 7, 2): "squirtle-05",
+        ("emolga-masterset", 11, 4): "emolga-43",
+    }
+    if (binder == "waifu" and previous["status"] in {"pending", "empty"}
+            and current["status"] == "confirmed"):
+        evidence_type = "owner-scan-order"
+    elif (key in removals and previous["status"] == "confirmed"
+          and previous.get("card_id") == removals[key] and current["status"] == "empty"):
+        evidence_type = "owner-statement"
+    else:
+        return False
+    date = "2027-01-02"
+    if current.get("evidence") != {"type": evidence_type, "source": "docs/ledger.md", "observed_on": date}:
+        return False
+    old = previous.get("card_id", "empty")
+    new = current.get("card_id", "empty")
+    entry = f"- {binder} page {page} pocket {slot}: {old} → {new}"
+    return entry in _dated_ledger_records(ledger, date)
 
 
 def _is_occupied_pocket_state(pocket: dict | None) -> bool:
@@ -1198,7 +1228,7 @@ def _physical_pockets(project: dict) -> dict[tuple[str, int, int], dict]:
                     continue
                 key = (volume_id, physical_leaf, position)
                 if pocket.get("empty") is True:
-                    pockets[key] = {"status": "empty"}
+                    pockets[key] = {"status": "empty", "evidence": pocket.get("evidence")}
                     continue
                 placement = pocket.get("placement") if isinstance(pocket.get("placement"), dict) else {}
                 pockets[key] = {

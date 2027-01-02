@@ -11,17 +11,17 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import validation_checklist
 
 
-def test_priority_items_include_uncertain_images_and_pending_pdf_order():
+def test_priority_items_include_unresolved_images_and_display_order():
     items = {item["id"]: item for item in validation_checklist.collect_review_items(ROOT)}
-    assert items["tate-lizas-training-01"]["tier"] == "priority"
-    assert items["tate-lizas-training-01"]["english_name"] == "Tate & Liza's Training"
-    assert items["tate-lizas-training-01"]["number"] == ""
+    assert items["olivia-01"]["reasons"] == ["photo-crop image"]
+    assert items["olivia-01"]["number"] == "053/SM-P"
+    assert {"tate-lizas-training-01", "elesa-01", "elesa-02", "elesa-03"}.isdisjoint(items)
     assert items["bulbasaur-02"]["english_name"] == "Bulbasaur"
     assert items["bulbasaur-02"]["number"] == "No.001"
     assert items["holding-p09-09"]["number"] == "93/130"
-    assert items["holding-p09-09"]["number_basis"] == "recorded label; verify"
-    assert "physical placement" in items["tate-lizas-training-01"]["reasons"]
-    assert "proxy image" in items["tate-lizas-training-01"]["reasons"]
+    assert items["holding-p09-09"]["number_basis"] == ""
+    assert items["shiftry-01"]["reasons"] == ["physical placement"]
+    assert items["smeargle-01"]["reasons"] == ["physical placement"]
     assert items["holding-p01-01"]["tier"] == "priority"
     assert "photo-crop image" in items["holding-p01-01"]["reasons"]
     assert "holding-p01-02" not in items  # Exact image matched to the owned scan settles D7.
@@ -31,7 +31,7 @@ def test_priority_items_include_uncertain_images_and_pending_pdf_order():
     assert "025/BW-P" not in items  # Wanted references are not owned review cards.
     assert items["snivy-04"]["tier"] == "priority"
     assert "physical placement" in items["snivy-04"]["reasons"]
-    assert "pocket unverified" in items["snivy-04"]["location"]
+    assert "not a physical pocket claim" in items["snivy-04"]["location"]
 
 
 def test_scan_and_exact_image_matches_leave_the_review_queue():
@@ -49,6 +49,7 @@ def test_scan_and_exact_image_matches_leave_the_review_queue():
         )["leaves"]
         for pocket in leaf.get("pockets", [])
         if (card_id := pocket.get("card_id"))
+        and pocket["placement"]["status"] == "confirmed"
         and registry[card_id]["confidence"] == "photo"
         and images[card_id]["classification"] == "exact"
     }
@@ -63,7 +64,7 @@ def test_scan_and_exact_image_matches_leave_the_review_queue():
         if card["image"]["classification"] == "exact"
     }
 
-    assert len(published_photo_exact) == 137
+    assert len(published_photo_exact) == 177
     assert published_photo_exact.isdisjoint(items)
     assert len(holding_exact) == 62
     assert holding_exact.isdisjoint(items)
@@ -110,7 +111,7 @@ def test_checklist_is_complete_deduplicated_and_generated_from_live_records():
     assert len(ids) == len(set(ids))
     assert all(item["collection"] and item["location"] and item["reasons"] for item in items)
     pairs = validation_checklist.collect_duplicate_candidates(ROOT)
-    assert len(pairs) == 16
+    assert len(pairs) == 17
     assert ("emolga-01", "emolga-31") in [pair["ids"] for pair in pairs]
     assert all(len(pair["image_paths"]) == 2 for pair in pairs)
     assert all(not path or Path(path).is_file() for pair in pairs for path in pair["image_paths"])
@@ -123,7 +124,7 @@ def test_checklist_is_complete_deduplicated_and_generated_from_live_records():
     assert "Bulbasaur · Printed:" in expected
     assert "Printed: フシギダネ" in expected
     assert "Number: No.001" in expected
-    assert "Number: 93/130 (recorded label; verify)" in expected
+    assert "Number: 93/130" in expected
     assert "Number: not recorded" in expected
     assert "English: **Emolga** · Number: 116/086" in expected
     assert expected == (ROOT / "docs/card-validation-checklist.md").read_text(encoding="utf-8")
@@ -176,7 +177,7 @@ def test_custom_empoleon_skips_print_review_but_keeps_pending_placement(monkeypa
     assert items["empoleon-08"]["reasons"] == ["physical placement"]
 
 
-def test_unplaced_snivy_requires_published_stamped_manifest(monkeypatch):
+def test_pending_snivy_requires_published_stamped_manifest(monkeypatch):
     original = validation_checklist.digital_binder.load_yaml
 
     def load_yaml(path):

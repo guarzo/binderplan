@@ -34,5 +34,5 @@ def test_repository_has_one_canonical_agent_guide_and_current_product_context():
     product = (ROOT / "PRODUCT.md").read_text(encoding="utf-8")
     assert "\nbrand\n" in product
     assert "five still-owned Holding cards" in product
-    assert "Trainer Full Arts is a four-page digital sequence" in product
+    assert "Trainer Full Arts follows the owner’s page-by-page scan order across four pages" in product
     assert "remaining side-binder galleries are photographic" not in product

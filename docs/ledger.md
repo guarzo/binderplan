@@ -244,3 +244,147 @@ The owner confirmed that all three swaps below were physically completed on 2026
 | Espeon GX (`espeon-02`) | Japanese Espeon GX (`espeon-03`) | `v1-12` pocket 9 |
 
 Jirachi's SWSH299 number was confirmed by the owner on 2026-12-01. The Gengar 157/264 and Espeon 220/150 SSR numbers were read from the owner's private photographs by the coordinator; neither is an in-hand identity check. The three Chinese cards were given away and are no longer tracked as collection locations, while their permanent registry IDs remain as historical identifiers.
+
+## 2027-01-02 — Owner swaps and binder scans
+
+The owner physically completed these four swaps. Destinations do not add cards to published Holding or Trade pages.
+
+| Out | In | Pocket | Destination |
+|---|---|---|---|
+| Chinese Blastoise VMAX (`blastoise-02`) | English Blastoise VMAX SWSH103 (`blastoise-03`) | Volume I 12/2 | Owner’s trade binder |
+| Groudon 049/131 (`groudon-02`) | Japanese Groudon 084/076 (`groudon-04`) | Volume I 11/2 | Holding |
+| Professor’s Research, Willow (`professors-research-01`) | Lillie’s Ribombee 164/159 (`ribombee-01`) | Volume II 4/6 | Holding |
+| Houndoom 23/75 (`houndoom-04`) | Holo Houndoom 4/75 (`houndoom-06`) | Volume II 9/8 | Holding |
+
+The owner removed unstamped Solgaleo and a duplicate Crystal Guardians Squirtle (“page 5 stayed”). Shiftry, Smeargle and Snivy go “at the end”. Their page-eight order below is for display, not a verified pocket order.
+
+The 31 Trainer scans are the whole binder, scanned in page and pocket order. The previous entries were PDF slots, not observed physical locations. Tate & Liza, Lance and Hilda leave the sequence. The three Elesa pieces are custom art, not official printings.
+
+The owner confirmed Emolga pages 6–10. The patterned reverse foil in scan 12 matches emolga-40, not emolga-22. Page 11 keeps three Chinese cards; their order below is for display only. Other duplicates leave the sequence. The owner’s research identifies 025/BW-P as never released. The stand-in for 081/BW-P does not establish ownership. Removed IDs remain historical. Private scans are not in-hand printing checks.
+
+### Previous and current slots
+
+- stamped-cards page 3 pocket 3: solgaleo-01 → empty
+- stamped-cards page 7 pocket 2: squirtle-05 → empty
+- stamped-cards page 8 pocket 1: empty → shiftry-01
+- stamped-cards page 8 pocket 2: empty → smeargle-01
+- stamped-cards page 8 pocket 3: empty → snivy-04
+- waifu page 1 pocket 1: tate-lizas-training-01 → erikas-invitation-01
+- waifu page 1 pocket 2: zinnias-trust-01 → raifort-01
+- waifu page 1 pocket 3: mistys-spirit-01 → professors-research-02
+- waifu page 1 pocket 4: mela-01 → jacinthe-01
+- waifu page 1 pocket 5: worker-01 → olivia-01
+- waifu page 1 pocket 6: peonia-01 → furisode-girl-01
+- waifu page 1 pocket 7: cynthias-ambition-01 → tulip-01
+- waifu page 1 pocket 8: karens-conviction-01 → iris-fighting-spirit-01
+- waifu page 1 pocket 9: aroma-lady-01 → nemona-01
+- waifu page 2 pocket 1: bea-01 → iris-fighting-spirit-02
+- waifu page 2 pocket 2: nemona-02 → rosas-encouragement-01
+- waifu page 2 pocket 3: jacinthe-02 → candice-01
+- waifu page 2 pocket 4: tate-liza-01 → arven-01
+- waifu page 2 pocket 5: lance-01 → cynthias-ambition-02
+- waifu page 2 pocket 6: arven-01 → honey-s-p-01
+- waifu page 2 pocket 7: honey-s-p-01 → elesa-01
+- waifu page 2 pocket 8: candice-01 → elesa-02
+- waifu page 2 pocket 9: rosas-encouragement-01 → elesa-03
+- waifu page 3 pocket 1: iris-fighting-spirit-02 → jacinthe-02
+- waifu page 3 pocket 2: nemona-01 → nemona-02
+- waifu page 3 pocket 3: iris-fighting-spirit-01 → bea-01
+- waifu page 3 pocket 4: tulip-01 → cynthias-ambition-01
+- waifu page 3 pocket 5: jacinthe-01 → karens-conviction-01
+- waifu page 3 pocket 6: olivia-01 → aroma-lady-01
+- waifu page 3 pocket 7: hilda-01 → peonia-01
+- waifu page 3 pocket 8: furisode-girl-01 → worker-01
+- waifu page 3 pocket 9: professors-research-02 → mela-01
+- waifu page 4 pocket 1: raifort-01 → mistys-spirit-01
+- waifu page 4 pocket 2: erikas-invitation-01 → zinnias-trust-01
+- waifu page 4 pocket 3: empty → tate-lizas-training-01
+- waifu page 4 pocket 4: empty → zinnias-trust-02
+- emolga-masterset page 6 pocket 3: emolga-22 -> emolga-40
+- emolga-masterset page 7 pocket 1: emolga-24 -> emolga-45
+- emolga-masterset page 7 pocket 2: emolga-25 -> emolga-46
+- emolga-masterset page 7 pocket 3: emolga-26 -> emolga-47
+- emolga-masterset page 7 pocket 4: emolga-27 -> emolga-48
+- emolga-masterset page 8 pocket 1: emolga-28 -> emolga-24
+- emolga-masterset page 8 pocket 2: emolga-29 -> emolga-25
+- emolga-masterset page 8 pocket 3: emolga-30 -> emolga-26
+- emolga-masterset page 8 pocket 4: emolga-31 -> emolga-27
+- emolga-masterset page 9 pocket 1: emolga-32 -> emolga-28
+- emolga-masterset page 9 pocket 2: emolga-33 -> emolga-29
+- emolga-masterset page 9 pocket 3: emolga-34 -> emolga-30
+- emolga-masterset page 9 pocket 4: emolga-35 -> emolga-31
+- emolga-masterset page 10 pocket 1: emolga-36 -> emolga-32
+- emolga-masterset page 10 pocket 2: emolga-37 -> emolga-33
+- emolga-masterset page 10 pocket 3: emolga-38 -> emolga-34
+- emolga-masterset page 10 pocket 4: emolga-39 -> emolga-35
+- emolga-masterset page 11 pocket 1: emolga-40 → emolga-36
+- emolga-masterset page 11 pocket 2: emolga-41 → emolga-42
+- emolga-masterset page 11 pocket 3: emolga-42 → emolga-38
+- emolga-masterset page 11 pocket 4: emolga-43 → empty
+
+### Card key for the January slot records
+
+- Aroma Lady 086/069 (`aroma-lady-01`)
+- Arven 353/190 (`arven-01`)
+- Bea 261/184 (`bea-01`)
+- Candice 113/098 (`candice-01`)
+- Cynthia's Ambition 114/100 (`cynthias-ambition-01`)
+- Cynthia's Ambition 239/172 (`cynthias-ambition-02`)
+- Elesa (`elesa-01`)
+- Elesa (`elesa-02`)
+- Elesa (`elesa-03`)
+- Emolga 002/024 (`emolga-46`)
+- Emolga 006/021 (`emolga-41`)
+- Emolga 023/060 (`emolga-33`)
+- Emolga 029/086 (`emolga-28`)
+- Emolga 032/086 (`emolga-29`)
+- Emolga 038/100 (`emolga-25`)
+- Emolga 041/SM-P (`emolga-38`)
+- Emolga 041/SM-P (`emolga-43`)
+- Emolga 042/101 (`emolga-27`)
+- Emolga 047/159 (`emolga-47`)
+- Emolga 054/195 (`emolga-24`)
+- Emolga 057/203 (`emolga-22`)
+- Emolga 057/203 (`emolga-40`)
+- Emolga 062/060 (`emolga-35`)
+- Emolga 066/131 (`emolga-42`)
+- Emolga 069/167 (`emolga-26`)
+- Emolga 112/086 (`emolga-30`)
+- Emolga 116/086 (`emolga-31`)
+- Emolga 143/146 (`emolga-34`)
+- Emolga 144/414 (`emolga-45`)
+- Emolga 145/414 (`emolga-48`)
+- Emolga 32/98 (`emolga-39`)
+- Emolga 46/146 (`emolga-32`)
+- Emolga 46/181 (`emolga-37`)
+- Emolga KDJLW-105 (`emolga-36`)
+- Erika's Invitation 196/165 (`erikas-invitation-01`)
+- Furisode Girl 082/068 (`furisode-girl-01`)
+- Hilda (`hilda-01`)
+- Honey 157/S-P (`honey-s-p-01`)
+- Iris's Fighting Spirit 121/100 (`iris-fighting-spirit-01`)
+- Iris's Fighting Spirit 247/193 (`iris-fighting-spirit-02`)
+- Jacinthe 108/080 (`jacinthe-02`)
+- Jacinthe 116/080 (`jacinthe-01`)
+- Karen's Conviction 081/070 (`karens-conviction-01`)
+- Lance (`lance-01`)
+- Mela 087/066 (`mela-01`)
+- Misty's Spirit 108/081 (`mistys-spirit-01`)
+- Nemona 1704/04 (`nemona-01`)
+- Nemona 343/190 (`nemona-02`)
+- Olivia 053/SM-P (`olivia-01`)
+- Peonia 082/070 (`peonia-01`)
+- Professor's Research 266/184 (`professors-research-02`)
+- Raifort 199/187 (`raifort-01`)
+- Rosa's Encouragement 115/080 (`rosas-encouragement-01`)
+- Shiftry 12/92 (`shiftry-01`)
+- Smeargle 39/101 (`smeargle-01`)
+- Snivy 034/BW-P (`snivy-04`)
+- Solgaleo 89/149 (`solgaleo-01`)
+- Squirtle 63/100 (`squirtle-05`)
+- Tate & Liza (`tate-liza-01`)
+- Tate & Liza's Training 103/076 (`tate-lizas-training-01`)
+- Tulip 092/066 (`tulip-01`)
+- Worker 111/098 (`worker-01`)
+- Zinnia's Trust 102/076 (`zinnias-trust-01`)
+- Zinnia's Trust 112/076 (`zinnias-trust-02`)

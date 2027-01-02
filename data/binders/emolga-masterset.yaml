@@ -116,8 +116,8 @@ leaves:
     card_id: emolga-21
     placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_6.webp', observed_on: '2026-09-24'}}
   - position: 3
-    card_id: emolga-22
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_6.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-40
+    placement: {status: confirmed, evidence: {type: owner-statement, source: 'docs/ledger.md', observed_on: '2027-01-02'}}
   - position: 4
     card_id: emolga-23
     placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_6.webp', observed_on: '2026-09-24'}}
@@ -129,17 +129,17 @@ leaves:
   theme: Page 7
   pockets:
   - position: 1
-    card_id: emolga-24
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_7.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-45
+    placement: {status: confirmed, evidence: {type: owner-statement, source: 'docs/ledger.md', observed_on: '2027-01-02'}}
   - position: 2
-    card_id: emolga-25
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_7.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-46
+    placement: {status: confirmed, evidence: {type: owner-statement, source: 'docs/ledger.md', observed_on: '2027-01-02'}}
   - position: 3
-    card_id: emolga-26
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_7.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-47
+    placement: {status: confirmed, evidence: {type: owner-statement, source: 'docs/ledger.md', observed_on: '2027-01-02'}}
   - position: 4
-    card_id: emolga-27
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_7.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-48
+    placement: {status: confirmed, evidence: {type: owner-statement, source: 'docs/ledger.md', observed_on: '2027-01-02'}}
 - id: em-08
   kind: cards
   physical_leaf: 8
@@ -148,17 +148,17 @@ leaves:
   theme: Page 8
   pockets:
   - position: 1
-    card_id: emolga-28
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_8.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-24
+    placement: {status: confirmed, evidence: {type: owner-statement, source: 'docs/ledger.md', observed_on: '2027-01-02'}}
   - position: 2
-    card_id: emolga-29
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_8.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-25
+    placement: {status: confirmed, evidence: {type: owner-statement, source: 'docs/ledger.md', observed_on: '2027-01-02'}}
   - position: 3
-    card_id: emolga-30
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_8.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-26
+    placement: {status: confirmed, evidence: {type: owner-statement, source: 'docs/ledger.md', observed_on: '2027-01-02'}}
   - position: 4
-    card_id: emolga-31
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_8.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-27
+    placement: {status: confirmed, evidence: {type: owner-statement, source: 'docs/ledger.md', observed_on: '2027-01-02'}}
 - id: em-09
   kind: cards
   physical_leaf: 9
@@ -167,17 +167,17 @@ leaves:
   theme: Page 9
   pockets:
   - position: 1
-    card_id: emolga-32
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_9.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-28
+    placement: {status: confirmed, evidence: {type: owner-statement, source: 'docs/ledger.md', observed_on: '2027-01-02'}}
   - position: 2
-    card_id: emolga-33
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_9.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-29
+    placement: {status: confirmed, evidence: {type: owner-statement, source: 'docs/ledger.md', observed_on: '2027-01-02'}}
   - position: 3
-    card_id: emolga-34
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_9.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-30
+    placement: {status: confirmed, evidence: {type: owner-statement, source: 'docs/ledger.md', observed_on: '2027-01-02'}}
   - position: 4
-    card_id: emolga-35
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_9.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-31
+    placement: {status: confirmed, evidence: {type: owner-statement, source: 'docs/ledger.md', observed_on: '2027-01-02'}}
 - id: em-10
   kind: cards
   physical_leaf: 10
@@ -186,17 +186,17 @@ leaves:
   theme: Page 10
   pockets:
   - position: 1
-    card_id: emolga-36
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_10.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-32
+    placement: {status: confirmed, evidence: {type: owner-statement, source: 'docs/ledger.md', observed_on: '2027-01-02'}}
   - position: 2
-    card_id: emolga-37
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_10.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-33
+    placement: {status: confirmed, evidence: {type: owner-statement, source: 'docs/ledger.md', observed_on: '2027-01-02'}}
   - position: 3
-    card_id: emolga-38
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_10.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-34
+    placement: {status: confirmed, evidence: {type: owner-statement, source: 'docs/ledger.md', observed_on: '2027-01-02'}}
   - position: 4
-    card_id: emolga-39
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_10.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-35
+    placement: {status: confirmed, evidence: {type: owner-statement, source: 'docs/ledger.md', observed_on: '2027-01-02'}}
 - id: em-11
   kind: cards
   physical_leaf: 11
@@ -205,14 +205,40 @@ leaves:
   theme: Page 11
   pockets:
   - position: 1
-    card_id: emolga-40
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_11.webp', observed_on: '2026-09-24'}}
+    card_id: emolga-36
+    placement:
+      status: pending
+      observed_card_id: emolga-40
+      evidence:
+        type: owner-statement
+        source: docs/ledger.md
+        observed_on: '2027-01-02'
   - position: 2
-    card_id: emolga-41
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_11.webp', observed_on: '2026-09-24'}}
-  - position: 3
     card_id: emolga-42
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_11.webp', observed_on: '2026-09-24'}}
+    placement:
+      status: pending
+      observed_card_id: emolga-41
+      evidence:
+        type: owner-statement
+        source: docs/ledger.md
+        observed_on: '2027-01-02'
+  - position: 3
+    card_id: emolga-38
+    placement:
+      status: pending
+      observed_card_id: emolga-42
+      evidence:
+        type: owner-statement
+        source: docs/ledger.md
+        observed_on: '2027-01-02'
   - position: 4
-    card_id: emolga-43
-    placement: {status: confirmed, evidence: {type: published-photo, source: 'docs/evidence/2026-09-24/emolga-masterset/emolga_11.webp', observed_on: '2026-09-24'}}
+    empty: true
+    evidence:
+      type: owner-statement
+      source: docs/ledger.md
+      observed_on: '2027-01-02'
+  caption: Three retained Chinese cards in owner-stated sequence; displayed pocket positions are not physically
+    confirmed.
+note: Owner statement of 2027-01-02 confirms pages 6–10 and duplicate removals. Page 11 keeps three Chinese
+  cards in owner-stated sequence; displayed pocket positions remain unconfirmed. Two reference pockets
+  are not owned cards.

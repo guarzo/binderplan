@@ -513,6 +513,9 @@ assert.equal(trainer.afterLocationEvent.hash, "#leaf-v1-04", "Trainer deep links
     "owned Emolga cards are not described as wanted");
   cards[0].setAttribute("data-placeholder-wanted", "025/BW-P");
   cards[0].dispatchEvent({ type: "click" });
+  assert.equal(imageNote.textContent, "Placeholder, never released · not owned.");
+  cards[0].setAttribute("data-placeholder-wanted", "081/BW-P");
+  cards[0].dispatchEvent({ type: "click" });
   assert.equal(imageNote.textContent, "Reference image · wanted print, not owned; finish unverified.",
     "wanted Emolga references state that the card is not owned");
 }
@@ -585,4 +588,10 @@ assert.equal(trainer.afterLocationEvent.hash, "#leaf-v1-04", "Trainer deep links
   assert.equal(fields.find((field) => field.dataset.cardInspectorField === "set-number").textContent,
     "Custom piece, not an official card");
   assert.equal(printedName.getAttribute("lang"), null);
+  for (const id of ["elesa-01", "elesa-02", "elesa-03", "elesa-04"]) {
+    card.setAttribute("data-card-id", id);
+    card.dispatchEvent({ type: "click" });
+    assert.equal(fields.find((field) => field.dataset.cardInspectorField === "set-number").textContent,
+      id === "elesa-04" ? "Unresolved" : "Custom piece, not an official card");
+  }
 }

@@ -111,8 +111,8 @@ def test_public_binder_preserves_pockets_and_wanted_separation_in_both_builds(tm
     assert 'data-pocket-rows="2" data-pocket-columns="2"' in html
     assert re.findall(r'data-binder-leaf="em-(\d+)"', html) == [f"{n:02d}" for n in range(1, 12)]
     assert len(re.findall(r'\bdata-pocket-position="[1-4]"', html)) == 44
-    assert len(re.findall(r'\bdata-card-id="emolga-\d{2}"', html)) == 42
-    assert len(re.findall(r'data-card-confidence="photo"', html)) == 40
+    assert len(re.findall(r'\bdata-card-id="emolga-\d{2}"', html)) == 41
+    assert len(re.findall(r'data-card-confidence="photo"', html)) == 39
     assert len(re.findall(r'data-card-confidence="uncertain"', html)) == 2
     assert html.count('class="pocket-uncertainty-mark"') == 2
     assert 'data-binder-legend' in html
@@ -121,7 +121,10 @@ def test_public_binder_preserves_pockets_and_wanted_separation_in_both_builds(tm
     assert html.index('class="emolga-image-note"') < html.index('data-binder="emolga-masterset"')
     assert 'TCGdex or DoubleHolo' in html and 'Select a card for its image source' in html
     assert 'Catalog scan</span>' not in html
-    assert 'class="pocket-states"' not in html  # Uncertainty uses corner marks, never art-covering pills.
+    assert html.count('class="pocket-states"') == 3  # Pending page eleven only.
+    assert "025/BW-P · Placeholder, never released" in html
+    assert "081/BW-P · wanted, not owned" in html
+    assert "025/BW-P · wanted" not in html
     assert len(re.findall(r'data-placeholder-wanted="(?:025|081)/BW-P"', html)) == 2
     assert len(re.findall(r'data-card-inspector-trigger[^>]+data-placeholder-wanted=', html)) == 2
     for wanted, width, height in (("025/BW-P", 712, 998), ("081/BW-P", 718, 994)):
@@ -145,7 +148,7 @@ def test_public_binder_preserves_pockets_and_wanted_separation_in_both_builds(tm
     assert 'data-binder="emolga-masterset"' in gallery
     assert 'data-publication-status="published"' in gallery
     assert 'data-pocket-rows="2" data-pocket-columns="2"' in gallery
-    assert len(re.findall(r'\bdata-card-id="emolga-\d{2}"', gallery)) == 42
+    assert len(re.findall(r'\bdata-card-id="emolga-\d{2}"', gallery)) == 41
     assert len(re.findall(r'data-placeholder-wanted="(?:025|081)/BW-P"', gallery)) == 2
     assert 'data-wanted-section' in gallery
     assert 'Draft preview · not published' not in gallery
@@ -240,10 +243,14 @@ def test_crops_are_traced_to_unchanged_archived_photographs():
     for leaf in manifest["leaves"]:
         assert len(leaf["pockets"]) == 4
         for pocket in leaf["pockets"]:
-            if pocket.get("placeholder"):
+            if pocket.get("placeholder") or pocket.get("empty"):
                 assert "card_id" not in pocket
                 continue
             record = images[pocket["card_id"]]
+            if pocket["card_id"] == "emolga-46":
+                assert record["classification"] == "missing" and record["reviewed"]
+                assert not record["asset_path"]
+                continue
             assert (ROOT / record["asset_path"]).is_file()
             if record["provider"] == "evidence-crop":
                 assert record["classification"] == "photo-crop"
@@ -261,20 +268,47 @@ def test_crops_are_traced_to_unchanged_archived_photographs():
                 assert record["reviewed"] is True
                 if record["classification"] == "proxy":
                     assert record["note"]
-    assert len(provider_ids) == 36
-    for fallback in ("emolga-11", "emolga-19", "emolga-36", "emolga-38", "emolga-42", "emolga-43"):
+    assert len(provider_ids) == 35
+    for fallback in ("emolga-11", "emolga-19", "emolga-36", "emolga-38", "emolga-42"):
         assert images[fallback]["provider"] == "evidence-crop"
     receipts = json.loads((ROOT / "docs/evidence/2026-09-25/emolga-provider-sources/receipts.json").read_text())
     provider_archive = ROOT / "docs/evidence/2026-09-25/emolga-provider-sources"
     assert len(receipts) == 34
     receipt_ids = set()
+    replacements = {"emolga-24": "24932", "emolga-25": "69712", "emolga-27": "68416", "emolga-44": "11008"}
     for receipt in receipts:
         source = provider_archive / receipt["filename"]
         assert hashlib.sha256(source.read_bytes()).hexdigest() == receipt["sha256"]
         for card_id in receipt["card_ids"]:
             receipt_ids.add(card_id)
-            assert images[card_id]["source_url"] == receipt["url"]
-    assert receipt_ids == provider_ids
+            if card_id in replacements:
+                assert images[card_id]["upstream_id"] == replacements[card_id]
+                assert images[card_id]["source_url"].endswith(f"/{replacements[card_id]}/primary.webp")
+                assert images[card_id]["classification"] == "exact"
+            else:
+                assert images[card_id]["source_url"] == receipt["url"]
+    assert receipt_ids == {f"emolga-{n:02d}" for n in range(3, 45)} - {
+        "emolga-11", "emolga-19", "emolga-36", "emolga-38", "emolga-42", "emolga-43"}
     for source in (ROOT / "static/images/binder/emolga-masterset").iterdir():
         if source.is_file():
             assert hashlib.sha256(source.read_bytes()).digest() == hashlib.sha256((archive / source.name).read_bytes()).digest()
+
+
+def test_owner_page_order_retains_reverse_copy_and_honest_pending_chinese_pockets():
+    manifest = yaml.safe_load((ROOT / "data/binders/emolga-masterset.yaml").read_text())
+    leaves = manifest["leaves"]
+    expected = [
+        ["emolga-20", "emolga-21", "emolga-40", "emolga-23"],
+        ["emolga-45", "emolga-46", "emolga-47", "emolga-48"],
+        ["emolga-24", "emolga-25", "emolga-26", "emolga-27"],
+        ["emolga-28", "emolga-29", "emolga-30", "emolga-31"],
+        ["emolga-32", "emolga-33", "emolga-34", "emolga-35"],
+        ["emolga-36", "emolga-42", "emolga-38", None],
+    ]
+    assert [[p.get("card_id") for p in leaf["pockets"]] for leaf in leaves[5:]] == expected
+    for pocket, observed in zip(leaves[10]["pockets"][:3], ("emolga-40", "emolga-41", "emolga-42")):
+        assert pocket["placement"]["status"] == "pending"
+        assert pocket["placement"]["observed_card_id"] == observed
+    assert leaves[10]["pockets"][3]["empty"] is True
+    assert leaves[0]["pockets"][2]["wanted_id"] == "081/BW-P"
+    assert leaves[1]["pockets"][0]["wanted_id"] == "025/BW-P"

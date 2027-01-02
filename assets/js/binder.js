@@ -273,9 +273,6 @@
 
       function placementText(button) {
         if (button.dataset.inspectorPlacement) return button.dataset.inspectorPlacement;
-        if (button.dataset.cardIdentityConfidence && button.dataset.placementStatus === "pending") {
-          return "PDF-order digital page";
-        }
         if (button.dataset.placementStatus !== "pending") {
           return button.dataset.cardIdentityConfidence
             ? "Photographed pocket (placement observed)"
@@ -315,6 +312,7 @@
           return "Photo crop · shown at its own resolution, not as a high-resolution scan.";
         }
         if (button.dataset.classification === "proxy") {
+          if (button.dataset.placeholderWanted === "025/BW-P") return "Placeholder, never released · not owned.";
           return button.dataset.placeholderWanted
             ? "Reference image · wanted print, not owned; finish unverified."
             : "Reference image · not proof of the physical printing.";
@@ -360,7 +358,7 @@
         const location = locationText(button);
         inspectorPosition.textContent = [collectionLabel(button), location].join(" · ");
         setField("language", languageText(button.dataset.cardLanguage));
-        const customPiece = button.dataset.cardId === "empoleon-08";
+        const customPiece = ["empoleon-08", "elesa-01", "elesa-02", "elesa-03"].includes(button.dataset.cardId);
         const setNumber = [button.dataset.cardSet, button.dataset.cardNumber]
           .filter((value) => value && value.trim())
           .join(" · ");
